@@ -13,6 +13,25 @@ import { gameRegistry } from "./games/registry.js";
 import { connectTikFinity } from "./providers/tikfinity.js";
 import { connectTikTokLive, fetchTikTokAvatar } from "./providers/tiktok.js";
 import { getTikTokTTS, TIKTOK_VOICES } from "./providers/tts.js";
+import {
+  initSpotify,
+  isSpotifyConfigured,
+  getRedirectUri,
+  getLoginUrl,
+  handleCallback as handleSpotifyCallback,
+  disconnectSpotify,
+  getCurrentPlayback as getSpotifyPlayback,
+  getSpotifyStatus,
+  getSpotifySyncPayload,
+  setSpotifySkin,
+  updateSpotifySettings,
+  searchAndQueueTrack,
+  removeFromQueue,
+  clearQueue,
+  skipTrack,
+  isSpotifyCommand,
+  handleSpotifyChatCommand
+} from "./providers/spotify.js";
 
 dotenv.config();
 
@@ -70,6 +89,7 @@ express.response.sendFile = function (filePath, ...args) {
 };
 
 const app = express();
+app.set("trust proxy", 1);
 const server = http.createServer(app);
 const io = new SocketIOServer(server, {
   cors: { origin: "*" }
@@ -386,6 +406,13 @@ function startTimerLoop() {
 
 // Handle an incoming viewer guess
 function handleIncomingGuess(username, nickname, text, avatar = null) {
+  if (isSpotifyCommand(text)) {
+    handleSpotifyChatCommand({ username, nickname, text, avatar, isModerator: false }).catch((err) => {
+      console.error("[Spotify] Chat command error:", err?.message || err);
+    });
+    return;
+  }
+
   const result = gameRegistry.processGuess(username, nickname, text, avatar);
   if (!result.valid) return;
 
@@ -723,6 +750,89 @@ app.get("/api/tts-voices", (_req, res) => {
   res.json({ ok: true, voices: TIKTOK_VOICES });
 });
 
+// Spotify Winamp Overlay & OAuth Routes
+app.get(["/spotify", "/spotify.html"], (_req, res) => {
+  res.sendFile(path.join(__dirname, "public", "spotify.html"));
+});
+
+app.get("/api/spotify/login", (req, res) => {
+  if (!isSpotifyConfigured()) {
+    const redirectUri = getRedirectUri(req);
+    return res.status(400).send(`
+      <html>
+      <body style="background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;padding:24px;">
+        <div style="max-width:520px;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;">
+          <h2 style="color:#fbbf24;margin-top:0;">Spotify App Setup Needed</h2>
+          <p>Add <code>SPOTIFY_CLIENT_ID</code> and <code>SPOTIFY_CLIENT_SECRET</code> to your server <code>.env</code> file, then restart the server.</p>
+          <p>In your Spotify Developer Dashboard, add this Redirect URI:</p>
+          <pre style="background:#0f172a;padding:10px;border-radius:8px;overflow:auto;color:#38bdf8;">${redirectUri}</pre>
+        </div>
+      </body>
+      </html>
+    `);
+  }
+  res.redirect(getLoginUrl(req));
+});
+
+app.get("/api/spotify/callback", async (req, res) => {
+  const { code, error, state } = req.query;
+  if (error) {
+    return res.status(400).send(`<html><body style="background:#0f172a;color:#f87171;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;"><div style="text-align:center;"><h2>Spotify Login Cancelled</h2><p>${String(error)}</p></div></body></html>`);
+  }
+  if (!code) {
+    return res.status(400).send("No authorization code provided by Spotify.");
+  }
+
+  const result = await handleSpotifyCallback(String(code), String(state || ""), req);
+  if (result.success) {
+    const displayName = result.userProfile?.displayName || "Spotify Account";
+    return res.send(`
+      <html>
+      <body style="background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;">
+        <div style="text-align:center;background:#1e293b;border:1px solid #1db954;border-radius:16px;padding:28px 36px;">
+          <h2 style="color:#1db954;margin-top:0;">Spotify Authenticated!</h2>
+          <p>Connected as <strong>${displayName.replace(/[<>&"]/g, "")}</strong>.</p>
+          <p style="color:#94a3b8;font-size:13px;">This window will close automatically...</p>
+          <script>
+            try {
+              if (window.opener) {
+                window.opener.postMessage({ type: "spotify_auth_success" }, "*");
+              }
+            } catch (e) {}
+            setTimeout(() => window.close(), 1500);
+          </script>
+        </div>
+      </body>
+      </html>
+    `);
+  }
+
+  return res.status(400).send(`<html><body style="background:#0f172a;color:#f87171;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;"><div style="text-align:center;"><h2>Spotify Authentication Failed</h2><p>${String(result.error || "Unknown error")}</p></div></body></html>`);
+});
+
+app.post("/api/spotify/disconnect", (_req, res) => {
+  disconnectSpotify();
+  res.json({ ok: true, status: getSpotifyStatus() });
+});
+
+app.get("/api/spotify/status", (_req, res) => {
+  res.json({ ok: true, ...getSpotifyStatus() });
+});
+
+app.post("/api/spotify/settings", (req, res) => {
+  const status = updateSpotifySettings(req.body || {});
+  res.json({ ok: true, status });
+});
+
+app.get("/api/spotify/playback", async (_req, res) => {
+  try {
+    const playback = await getSpotifyPlayback();
+    res.json(playback || { is_playing: false });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
 // Slideshow Overlay Route (Dedicated OBS Browser Source)
 app.get(["/slideshow", "/slideshow.html", "/banner", "/banner.html"], (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "slideshow.html"));
@@ -783,6 +893,8 @@ io.on("connection", (socket) => {
   });
   socket.emit("audioSettings", currentAudioSettings);
   socket.emit("slideshowUpdated", getSlideshowData());
+  socket.emit("spotifyStatus", getSpotifyStatus());
+  socket.emit("spotify_sync", getSpotifySyncPayload());
 
   socket.on("manualGuess", (code) => {
     if (code) handleIncomingGuess("Host", "Host", code);
@@ -809,6 +921,10 @@ io.on("connection", (socket) => {
     io.emit("audioSettings", currentAudioSettings);
     adminNSP.emit("audioSettings", currentAudioSettings);
   });
+
+  socket.on("request_spotify_sync", () => {
+    socket.emit("spotify_sync", getSpotifySyncPayload());
+  });
 });
 
 // Socket.IO: Admin Namespace
@@ -829,6 +945,8 @@ adminNSP.on("connection", (socket) => {
   });
   socket.emit("audioSettings", currentAudioSettings);
   socket.emit("slideshowUpdated", getSlideshowData());
+  socket.emit("spotifyStatus", getSpotifyStatus());
+  socket.emit("spotify_sync", getSpotifySyncPayload());
 
   socket.on("setAudioSettings", ({ volume, muted }) => {
     if (typeof volume === "number") currentAudioSettings.volume = Math.max(0, Math.min(100, Math.round(volume)));
@@ -915,10 +1033,31 @@ adminNSP.on("connection", (socket) => {
   socket.on("disconnectTikfinity", () => {
     disconnectTikFinity();
   });
+
+  socket.on("request_spotify_sync", () => {
+    socket.emit("spotify_sync", getSpotifySyncPayload());
+    socket.emit("spotifyStatus", getSpotifyStatus());
+  });
+
+  socket.on("spotify_action", async (data) => {
+    if (!data || !data.action) return;
+    if (data.action === "set_skin" && data.skin) {
+      setSpotifySkin(data.skin);
+    } else if (data.action === "skip") {
+      await skipTrack("Host", true);
+    } else if (data.action === "remove" && data.id) {
+      await removeFromQueue(data.id, "Host", true);
+    } else if (data.action === "clear_queue") {
+      await clearQueue();
+    } else if (data.action === "test_request" && data.query) {
+      await searchAndQueueTrack(data.query, data.username || "Host", null, { isMod: true });
+    }
+  });
 });
 
 // Start timer loop and initial connections
 startTimerLoop();
+initSpotify(io);
 
 // Note: TikFinity does NOT auto-connect on boot. Connect via the Dashboard button when needed.
 
@@ -933,6 +1072,7 @@ server.listen(PORT, () => {
   console.log(`  🎮 Hub Dashboard   : http://localhost:${PORT}/`);
   console.log(`  📺 Universal Overlay: http://localhost:${PORT}/overlay`);
   console.log(`  🏆 Leaderboard Overlay: http://localhost:${PORT}/leaderboard`);
+  console.log(`  🎵 Spotify Overlay : http://localhost:${PORT}/spotify`);
   console.log(`  🧩 Odd One Out     : http://localhost:${PORT}/games/odd-one-out/overlay.html`);
   console.log(`  💡 Think Like Ally : http://localhost:${PORT}/games/think-like-ally/overlay.html`);
   console.log(`  💜 Think & Link    : http://localhost:${PORT}/games/think-and-link/overlay.html`);

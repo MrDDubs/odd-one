@@ -13,6 +13,8 @@
   const isOverlay =
     path === "/overlay" || path === "/overlay.html" ||
     path === "/leaderboard" || path === "/leaderboard.html" ||
+    path === "/spotify" || path === "/spotify.html" ||
+    path === "/slideshow" || path === "/slideshow.html" ||
     path.startsWith("/games/") ||
     urlParams.has("obs") || urlParams.has("overlay");
 

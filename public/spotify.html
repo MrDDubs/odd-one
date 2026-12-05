@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Winamp Queue Overlay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/socket.io/socket.io.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.socket.io/4.7.5/socket.io.min.js';document.head.appendChild(s);"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Share+Tech+Mono&family=VT323&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ------------------------------------------------------------- */
+        /* WINAMP RETRO STREAMLINED & 6 COLOR VARIANTS                   */
+        /* ------------------------------------------------------------- */
+        :root,
+        .skin-winamp {
+            --winamp-chassis-top: #2c2e38;
+            --winamp-chassis-bot: #20222a;
+            --winamp-border-light: #464958;
+            --winamp-border-dark: #121318;
+            --lcd-bg: #0b150c;
+            --lcd-border-light: #334433;
+            --lcd-green: #29f24d;
+            --lcd-green-glow: rgba(41, 242, 77, 0.7);
+            --winamp-slider-start: #10b981;
+            --winamp-slider-end: #29f24d;
+            --winamp-slider-glow: rgba(41, 242, 77, 0.5);
+            --eq-off: #113311;
+            --eq-low: #29f24d;
+            --eq-mid: #fbbf24;
+            --eq-high: #ef4444;
+            --winamp-badge-bg: #153315;
+            --winamp-hover: rgba(41, 242, 77, 0.08);
+            --winamp-subaccent: #fbbf24;
+            --winamp-pl-accent: #67e8f9;
+        }
+
+        .skin-winamp-blue {
+            --winamp-chassis-top: #1e293b;
+            --winamp-chassis-bot: #0f172a;
+            --winamp-border-light: #3b82f6;
+            --winamp-border-dark: #060b16;
+            --lcd-bg: #04101f;
+            --lcd-border-light: #1e40af;
+            --lcd-green: #38bdf8;
+            --lcd-green-glow: rgba(56, 189, 248, 0.75);
+            --winamp-slider-start: #2563eb;
+            --winamp-slider-end: #38bdf8;
+            --winamp-slider-glow: rgba(56, 189, 248, 0.55);
+            --eq-off: #0c243d;
+            --eq-low: #38bdf8;
+            --eq-mid: #60a5fa;
+            --eq-high: #f43f5e;
+            --winamp-badge-bg: #0c2a4d;
+            --winamp-hover: rgba(56, 189, 248, 0.12);
+            --winamp-subaccent: #93c5fd;
+            --winamp-pl-accent: #38bdf8;
+        }
+
+        .skin-winamp-purple {
+            --winamp-chassis-top: #2a1f3d;
+            --winamp-chassis-bot: #171026;
+            --winamp-border-light: #8b5cf6;
+            --winamp-border-dark: #0a0612;
+            --lcd-bg: #110620;
+            --lcd-border-light: #5b21b6;
+            --lcd-green: #c084fc;
+            --lcd-green-glow: rgba(192, 132, 252, 0.75);
+            --winamp-slider-start: #7c3aed;
+            --winamp-slider-end: #d946ef;
+            --winamp-slider-glow: rgba(192, 132, 252, 0.55);
+            --eq-off: #261142;
+            --eq-low: #a855f7;
+            --eq-mid: #e879f9;
+            --eq-high: #fb7185;
+            --winamp-badge-bg: #2e1065;
+            --winamp-hover: rgba(192, 132, 252, 0.12);
+            --winamp-subaccent: #f0abfc;
+            --winamp-pl-accent: #c084fc;
+        }
+
+        .skin-winamp-amber {
+            --winamp-chassis-top: #332a1e;
+            --winamp-chassis-bot: #1f1912;
+            --winamp-border-light: #b45309;
+            --winamp-border-dark: #0f0b07;
+            --lcd-bg: #140d04;
+            --lcd-border-light: #78350f;
+            --lcd-green: #fbbf24;
+            --lcd-green-glow: rgba(251, 191, 36, 0.75);
+            --winamp-slider-start: #d97706;
+            --winamp-slider-end: #fde047;
+            --winamp-slider-glow: rgba(251, 191, 36, 0.55);
+            --eq-off: #332008;
+            --eq-low: #f59e0b;
+            --eq-mid: #fde047;
+            --eq-high: #ef4444;
+            --winamp-badge-bg: #451a03;
+            --winamp-hover: rgba(251, 191, 36, 0.12);
+            --winamp-subaccent: #fde68a;
+            --winamp-pl-accent: #fbbf24;
+        }
+
+        .skin-winamp-pink {
+            --winamp-chassis-top: #361d32;
+            --winamp-chassis-bot: #1f0e1c;
+            --winamp-border-light: #ec4899;
+            --winamp-border-dark: #0d050c;
+            --lcd-bg: #170412;
+            --lcd-border-light: #9d174d;
+            --lcd-green: #ff4da6;
+            --lcd-green-glow: rgba(255, 77, 166, 0.75);
+            --winamp-slider-start: #db2777;
+            --winamp-slider-end: #f472b6;
+            --winamp-slider-glow: rgba(255, 77, 166, 0.55);
+            --eq-off: #3b0d26;
+            --eq-low: #ec4899;
+            --eq-mid: #f472b6;
+            --eq-high: #22d3ee;
+            --winamp-badge-bg: #500724;
+            --winamp-hover: rgba(255, 77, 166, 0.12);
+            --winamp-subaccent: #fbcfe8;
+            --winamp-pl-accent: #f472b6;
+        }
+
+        .skin-winamp-red {
+            --winamp-chassis-top: #351d21;
+            --winamp-chassis-bot: #1d0e11;
+            --winamp-border-light: #ef4444;
+            --winamp-border-dark: #0c0506;
+            --lcd-bg: #170507;
+            --lcd-border-light: #991b1b;
+            --lcd-green: #fb7185;
+            --lcd-green-glow: rgba(251, 113, 133, 0.75);
+            --winamp-slider-start: #dc2626;
+            --winamp-slider-end: #fb7185;
+            --winamp-slider-glow: rgba(251, 113, 133, 0.55);
+            --eq-off: #3b0d12;
+            --eq-low: #ef4444;
+            --eq-mid: #fb923c;
+            --eq-high: #fde047;
+            --winamp-badge-bg: #450a0a;
+            --winamp-hover: rgba(251, 113, 133, 0.12);
+            --winamp-subaccent: #fecaca;
+            --winamp-pl-accent: #fb7185;
+        }
+
+        #app-container {
+            width: 496px !important;
+        }
+
+        #winamp-player-layout {
+            display: flex;
+            width: 496px;
+            position: relative;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .winamp-chassis {
+            background: linear-gradient(180deg, var(--winamp-chassis-top) 0%, var(--winamp-chassis-bot) 100%);
+            border: 2px solid;
+            border-color: var(--winamp-border-light) var(--winamp-border-dark) var(--winamp-border-dark) var(--winamp-border-light);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85), inset 1px 1px 0 rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+        }
+
+        .winamp-inner-inset {
+            background: #111217;
+            border: 2px solid;
+            border-color: var(--winamp-border-dark) var(--winamp-border-light) var(--winamp-border-light) var(--winamp-border-dark);
+        }
+
+        .lcd-display {
+            background-color: var(--lcd-bg);
+            border: 2px solid;
+            border-color: #000 var(--lcd-border-light) var(--lcd-border-light) #000;
+            font-family: 'VT323', 'Share Tech Mono', monospace;
+            color: var(--lcd-green);
+            text-shadow: 0 0 5px var(--lcd-green-glow);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9);
+            position: relative;
+        }
+
+        .lcd-display::after {
+            content: " ";
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 2.5px;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .eq-bar {
+            width: 3px;
+            height: 100%;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 1px;
+        }
+
+        .eq-seg {
+            width: 100%;
+            height: 2px;
+            background-color: var(--eq-off);
+            border-radius: 0.5px;
+            transition: background-color 0.08s ease;
+        }
+
+        .eq-seg.active-green {
+            background-color: var(--eq-low);
+            box-shadow: 0 0 3px var(--eq-low);
+        }
+        .eq-seg.active-yellow {
+            background-color: var(--eq-mid);
+            box-shadow: 0 0 3px var(--eq-mid);
+        }
+        .eq-seg.active-red {
+            background-color: var(--eq-high);
+            box-shadow: 0 0 4px var(--eq-high);
+        }
+
+        .winamp-slider-track {
+            height: 5px;
+            background: #0a0b0e;
+            border: 1px solid;
+            border-color: #000 #3a3d4a #3a3d4a #000;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .winamp-slider-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--winamp-slider-start), var(--winamp-slider-end));
+            box-shadow: 0 0 6px var(--winamp-slider-glow);
+            transition: width 1s linear;
+        }
+
+        .winamp-slider-thumb {
+            width: 10px;
+            height: 9px;
+            position: absolute;
+            top: -2.5px;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, #8c90a3 0%, #464855 100%);
+            border: 1px solid;
+            border-color: #c0c3d4 #1a1b22 #1a1b22 #c0c3d4;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.8);
+            border-radius: 1.5px;
+        }
+
+        .pl-row {
+            font-family: 'Share Tech Mono', monospace;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+            transition: background 0.15s;
+        }
+        .pl-row:hover {
+            background: var(--winamp-hover);
+        }
+
+        .led-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--eq-off);
+            border: 1px solid #000;
+        }
+        .led-dot.on-green {
+            background: var(--lcd-green);
+            box-shadow: 0 0 5px var(--lcd-green);
+        }
+
+        .winamp-accent-text { color: var(--lcd-green); }
+        .winamp-subaccent-text { color: var(--winamp-subaccent); }
+        .winamp-pl-accent-text { color: var(--winamp-pl-accent); }
+        .winamp-accent-dot { background-color: var(--lcd-green); box-shadow: 0 0 6px var(--lcd-green-glow); }
+        .winamp-badge-pill { background-color: var(--winamp-badge-bg); color: var(--lcd-green); }
+    </style>
+</head>
+<body class="skin-winamp flex flex-col justify-start items-start p-8 h-screen w-screen box-border">
+
+    <div id="app-container" class="relative transition-opacity duration-500 opacity-0 flex flex-col gap-2">
+        <!-- WINAMP RETRO STREAMLINED LAYOUT -->
+        <div id="winamp-player-layout" class="flex flex-col gap-[3px] w-full select-none">
+            <!-- 1. TOP MESSAGE & INSTRUCTIONS BANNER -->
+            <div class="winamp-chassis p-0.5 px-2 flex items-center justify-between text-[10px] font-mono shadow-sm">
+                <div class="flex items-center gap-1.5">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full winamp-accent-dot animate-pulse"></span>
+                    <span class="text-gray-400 font-bold uppercase text-[8px] tracking-wider">AUDIO</span>
+                </div>
+                <div class="flex-1 mx-2 overflow-hidden whitespace-nowrap text-center relative h-4 flex items-center justify-center">
+                    <div id="winamp-message-ticker" class="winamp-subaccent-text font-bold tracking-wide transition-all duration-300 text-[10px]">
+                        🎵 REQUEST: <span class="text-white bg-black/40 px-1 py-0.2 rounded border border-white/10 font-bold">!play &lt;song&gt;</span> &bull; CANCEL: <span class="text-white bg-black/40 px-1 py-0.2 rounded border border-white/10 font-bold">!revoke</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 text-[9px] text-gray-400 font-bold">
+                    <span class="winamp-accent-text">ONLINE</span>
+                </div>
+            </div>
+
+            <!-- 2. MAIN PLAYER BODY -->
+            <div class="winamp-chassis w-full p-1.5 relative select-none">
+                <div class="flex gap-2 items-center">
+                    <!-- Album Art Vinyl Sleeve Box (60px × 60px) -->
+                    <div class="w-[60px] h-[60px] winamp-inner-inset p-0.5 flex-shrink-0 flex flex-col items-center justify-center relative bg-black rounded-sm">
+                        <img id="winamp-album-art" src="" alt="Cover" class="w-full h-full object-cover rounded shadow" />
+                        <div id="winamp-vinyl-icon" class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-black/90 border border-white/20 flex items-center justify-center shadow-md animate-spin" style="animation-duration: 4s;">
+                            <span class="text-[7px]">💿</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Stack: Digital LCD + Sliders & Requester -->
+                    <div class="flex-1 flex flex-col justify-between h-[60px] min-w-0">
+                        <div class="lcd-display px-1.5 py-0.5 flex flex-col justify-between h-[38px] rounded-sm">
+                            <!-- LCD Row 1: Equalizer + Bitrate + Digital Timer -->
+                            <div class="flex items-center justify-between gap-1 leading-none">
+                                <div class="flex items-center gap-0.5 h-3 px-0.5 py-0.5 bg-black/40 border border-white/5 rounded" id="winamp-eq-container"></div>
+                                <div class="flex items-center gap-0.5 text-[8px] font-mono tracking-tighter opacity-90">
+                                    <span class="winamp-accent-text font-bold">320<span class="text-[7px]">K</span></span>
+                                    <span class="text-gray-400">44<span class="text-[7px]">K</span></span>
+                                    <span class="winamp-badge-pill px-0.5 rounded text-[7px] font-bold">ST</span>
+                                </div>
+                                <div class="flex items-baseline gap-1 font-mono leading-none">
+                                    <span id="winamp-lcd-timer" class="text-sm font-bold tracking-wider tabular-nums leading-none">00:00</span>
+                                    <span id="winamp-lcd-duration" class="text-[9px] opacity-60 tabular-nums">/ 00:00</span>
+                                </div>
+                            </div>
+                            <!-- LCD Row 2: Title & Artist -->
+                            <div class="w-full overflow-hidden whitespace-nowrap flex items-center relative h-4 border-t border-white/5 pt-0.5">
+                                <div id="winamp-marquee-wrapper" class="flex items-center gap-2 text-[11px] tracking-wide font-bold leading-tight">
+                                    <span id="winamp-song-title">NOT PLAYING</span>
+                                    <span class="opacity-40 text-[9px]">***</span>
+                                    <span id="winamp-artist-title" class="winamp-subaccent-text text-[9px]">SPOTIFY</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar & Requester Badge Bar -->
+                        <div class="flex flex-col gap-0.5">
+                            <div class="winamp-slider-track my-0.5">
+                                <div id="winamp-progress" class="winamp-slider-fill" style="width: 0%;"></div>
+                                <div id="winamp-thumb" class="winamp-slider-thumb" style="left: 0%;"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[9px] leading-none">
+                                <div id="winamp-req-badge" class="flex items-center gap-1 bg-black/60 border border-white/10 px-1 py-0.5 rounded leading-none">
+                                    <span class="text-[7px] text-gray-400 uppercase font-mono font-bold">REQ:</span>
+                                    <img id="winamp-req-avatar" src="" class="w-2.5 h-2.5 rounded-full object-cover hidden" />
+                                    <span id="winamp-req-user" class="winamp-subaccent-text font-bold font-mono text-[8px]">Auto</span>
+                                </div>
+                                <div class="flex items-center gap-1.5 font-mono text-[8px] text-gray-400 leading-none">
+                                    <div class="flex items-center gap-1">
+                                        <div class="led-dot on-green" id="winamp-led-play"></div>
+                                        <span>PLAY</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <div class="led-dot" id="winamp-led-clean"></div>
+                                        <span class="winamp-accent-text font-bold">CLEAN</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. COMPACT PLAYLIST WINDOW -->
+            <div id="winamp-playlist-box" class="winamp-chassis w-full p-1.5 relative select-none">
+                <div class="bg-black border border-zinc-800 rounded-sm p-1 flex flex-col justify-between">
+                    <div class="flex items-center justify-between px-1 pb-1 mb-0.5 border-b border-zinc-800 text-[8px] font-mono uppercase tracking-wider text-gray-400">
+                        <span class="w-5">#</span>
+                        <span class="flex-1">UP NEXT (<span id="winamp-pl-count" class="winamp-pl-accent-text font-bold">0 TRACKS</span>)</span>
+                        <span class="w-20 text-right pr-2">REQUESTER</span>
+                        <span class="w-10 text-right" id="winamp-pl-eta">--</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5" id="winamp-playlist-rows"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+
+        // Positioning param (top / bottom)
+        const posParam = urlParams.get('pos') || urlParams.get('align') || 'top';
+        if (posParam === 'bottom') {
+            document.body.classList.remove('justify-start');
+            document.body.classList.add('justify-end');
+        } else {
+            document.body.classList.remove('justify-end');
+            document.body.classList.add('justify-start');
+        }
+
+        // Winamp Equalizer State
+        const NUM_BARS = 10;
+        const NUM_SEGS = 4;
+        const winampEqBars = [];
+
+        let isPlaying = false;
+        let currentProgress = 0;
+        let currentDuration = 0;
+        let currentQueue = [];
+        let localTickInterval = null;
+        let lastQueueString = '';
+
+        function initWinampEqualizer() {
+            const container = document.getElementById('winamp-eq-container');
+            if (!container || container.children.length > 0) return;
+            container.innerHTML = '';
+            winampEqBars.length = 0;
+            for (let b = 0; b < NUM_BARS; b++) {
+                const bar = document.createElement('div');
+                bar.className = 'eq-bar';
+                const segs = [];
+                for (let s = 0; s < NUM_SEGS; s++) {
+                    const seg = document.createElement('div');
+                    seg.className = 'eq-seg';
+                    bar.appendChild(seg);
+                    segs.push(seg);
+                }
+                container.appendChild(bar);
+                winampEqBars.push(segs);
+            }
+        }
+
+        // 6 Winamp Themes Only
+        const VALID_SKINS = ['winamp', 'winamp-blue', 'winamp-purple', 'winamp-amber', 'winamp-pink', 'winamp-red'];
+        let currentSkin = urlParams.get('skin') || urlParams.get('theme') || 'winamp';
+
+        function applySkin(skinName) {
+            const cleanSkin = String(skinName || 'winamp').toLowerCase();
+            VALID_SKINS.forEach(s => document.body.classList.remove(`skin-${s}`));
+            if (VALID_SKINS.includes(cleanSkin)) {
+                document.body.classList.add(`skin-${cleanSkin}`);
+                currentSkin = cleanSkin;
+            } else {
+                document.body.classList.add('skin-winamp');
+                currentSkin = 'winamp';
+            }
+            initWinampEqualizer();
+        }
+        applySkin(currentSkin);
+
+        // Equalizer animation ticker
+        setInterval(() => {
+            if (!isPlaying) {
+                winampEqBars.forEach(segs => segs.forEach(s => s.className = 'eq-seg'));
+                return;
+            }
+            winampEqBars.forEach(segs => {
+                const level = Math.floor(Math.random() * (NUM_SEGS + 1));
+                segs.forEach((seg, sIndex) => {
+                    seg.className = 'eq-seg';
+                    if (sIndex < level) {
+                        if (sIndex >= 3) seg.classList.add('active-red');
+                        else if (sIndex >= 2) seg.classList.add('active-yellow');
+                        else seg.classList.add('active-green');
+                    }
+                });
+            });
+        }, 120);
+
+        const socket = (typeof io !== 'undefined') ? io() : null;
+        const appContainer = document.getElementById('app-container');
+        let popupTimeout = null;
+
+        function showNotificationPopup(text) {
+            const ticker = document.getElementById('winamp-message-ticker');
+            if (!ticker) return;
+            ticker.style.opacity = '0';
+            setTimeout(() => {
+                ticker.textContent = text;
+                ticker.className = 'text-green-300 font-bold tracking-wide transition-all duration-300 bg-green-950/60 px-1.5 py-0.2 rounded border border-green-500/40 text-[10px]';
+                ticker.style.opacity = '1';
+            }, 150);
+
+            if (popupTimeout) clearTimeout(popupTimeout);
+            popupTimeout = setTimeout(() => {
+                ticker.style.opacity = '0';
+                setTimeout(() => {
+                    ticker.innerHTML = '🎵 REQUEST: <span class="text-white bg-black/40 px-1 py-0.2 rounded border border-white/10 font-bold">!play &lt;song&gt;</span> &bull; CANCEL: <span class="text-white bg-black/40 px-1 py-0.2 rounded border border-white/10 font-bold">!revoke</span>';
+                    ticker.className = 'winamp-subaccent-text font-bold tracking-wide transition-all duration-300 text-[10px]';
+                    ticker.style.opacity = '1';
+                }, 150);
+            }, 4500);
+        }
+
+        function formatTime(ms) {
+            if (ms < 0) ms = 0;
+            const totalSeconds = Math.floor(ms / 1000);
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function formatETA(ms) {
+            if (ms < 0) ms = 0;
+            const totalSeconds = Math.floor(ms / 1000);
+            const mins = Math.floor(totalSeconds / 60);
+            if (mins === 0) return 'Next';
+            return `in ${mins}m`;
+        }
+
+        function escHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function startLocalTick() {
+            if (localTickInterval) clearInterval(localTickInterval);
+            localTickInterval = setInterval(() => {
+                if (isPlaying && currentProgress < currentDuration) {
+                    currentProgress += 1000;
+                    updatePlayerVisuals();
+                    updateQueueVisuals();
+                }
+            }, 1000);
+        }
+
+        function updatePlayerVisuals() {
+            if (currentDuration > 0) {
+                const percent = (currentProgress / currentDuration) * 100;
+                const winampProg = document.getElementById('winamp-progress');
+                const winampThumb = document.getElementById('winamp-thumb');
+                const winampTimer = document.getElementById('winamp-lcd-timer');
+                const winampDur = document.getElementById('winamp-lcd-duration');
+                if (winampProg) winampProg.style.width = `${Math.min(percent, 100)}%`;
+                if (winampThumb) winampThumb.style.left = `${Math.min(percent, 100)}%`;
+                if (winampTimer) winampTimer.textContent = formatTime(currentProgress);
+                if (winampDur) winampDur.textContent = `/ ${formatTime(currentDuration)}`;
+            }
+        }
+
+        function updateQueueVisuals() {
+            const winampRows = document.getElementById('winamp-playlist-rows');
+            const winampCount = document.getElementById('winamp-pl-count');
+            const winampEta = document.getElementById('winamp-pl-eta');
+
+            if (winampCount) {
+                winampCount.textContent = `${currentQueue.length} ${currentQueue.length === 1 ? 'TRACK' : 'TRACKS'}`;
+            }
+
+            if (currentQueue.length === 0) {
+                if (winampEta) winampEta.textContent = '--';
+                if (winampRows) {
+                    winampRows.innerHTML = '<div class="py-1.5 text-center text-gray-500 font-mono text-[9px] tracking-wide">NO REQUESTS IN QUEUE &bull; TYPE !PLAY</div>';
+                }
+                lastQueueString = '';
+                return;
+            }
+
+            const newQueueString = currentQueue.map(q => q.uri || q.name).join(',');
+            const queueChanged = newQueueString !== lastQueueString;
+            if (queueChanged) {
+                lastQueueString = newQueueString;
+                if (winampRows) winampRows.innerHTML = '';
+            }
+
+            let accumulatedMs = Math.max(0, currentDuration - currentProgress);
+            let totalAccum = accumulatedMs;
+            currentQueue.forEach(q => totalAccum += (q.duration_ms || 180000));
+            const totalM = Math.ceil(Math.max(totalAccum, 0) / 60000);
+            if (winampEta) winampEta.textContent = `~${totalM}M`;
+
+            currentQueue.forEach((track, index) => {
+                if (queueChanged && winampRows) {
+                    const row = document.createElement('div');
+                    row.className = 'pl-row flex items-center justify-between py-0.5 px-1 rounded text-[11px]';
+                    const numStr = (index + 1).toString().padStart(2, '0') + '.';
+                    const reqUser = track.requestedBy && track.requestedBy !== 'Algorithm' ? `@${escHtml(track.requestedBy)}` : 'Auto';
+                    row.innerHTML = `
+                        <span class="text-gray-400 font-bold font-mono text-[10px] w-5 flex-shrink-0">${numStr}</span>
+                        <div class="truncate text-white font-medium flex-1 pr-1.5 min-w-0">
+                            <span class="font-bold">${escHtml(track.name)}</span>
+                            <span class="text-gray-400 text-[10px] ml-1">- ${escHtml(track.artist)}</span>
+                        </div>
+                        <span class="text-amber-400 text-[9px] font-mono w-20 text-right pr-2 flex-shrink-0 truncate">${reqUser}</span>
+                        <span id="winamp-queue-eta-${index}" class="text-gray-400 text-[9px] font-mono w-10 text-right flex-shrink-0 tabular-nums">${formatETA(accumulatedMs)}</span>
+                    `;
+                    winampRows.appendChild(row);
+                } else {
+                    const winampEtaEl = document.getElementById(`winamp-queue-eta-${index}`);
+                    if (winampEtaEl) winampEtaEl.textContent = formatETA(accumulatedMs);
+                }
+                accumulatedMs += (track.duration_ms || 180000);
+            });
+        }
+
+        function handleSpotifySync(data) {
+            const isPreviewMode = urlParams.get('preview') === 'true' || urlParams.get('mock') === 'true' || urlParams.get('test') === 'true';
+
+            if (data && data.skin && !urlParams.get('skin') && !urlParams.get('theme')) {
+                applySkin(data.skin);
+            }
+
+            if (!data || !data.is_playing || !data.currentTrack) {
+                if (isPreviewMode) return;
+
+                if (urlParams.get('idle') === 'show') {
+                    appContainer.style.opacity = '1';
+                    isPlaying = false;
+                    currentQueue = data?.queue || [];
+                    const winampVinyl = document.getElementById('winamp-vinyl-icon');
+                    const winampLedPlay = document.getElementById('winamp-led-play');
+                    const winampSong = document.getElementById('winamp-song-title');
+                    const winampArtist = document.getElementById('winamp-artist-title');
+                    if (winampVinyl) winampVinyl.style.animationPlayState = 'paused';
+                    if (winampLedPlay) winampLedPlay.className = 'led-dot';
+                    if (winampSong) winampSong.textContent = 'PAUSED / WAITING FOR TRACK';
+                    if (winampArtist) winampArtist.textContent = 'SPOTIFY';
+                    updateQueueVisuals();
+                    return;
+                }
+
+                appContainer.style.opacity = '0';
+                isPlaying = false;
+                const winampVinyl = document.getElementById('winamp-vinyl-icon');
+                const winampLedPlay = document.getElementById('winamp-led-play');
+                if (winampVinyl) winampVinyl.style.animationPlayState = 'paused';
+                if (winampLedPlay) winampLedPlay.className = 'led-dot';
+                return;
+            }
+
+            appContainer.style.opacity = '1';
+            isPlaying = Boolean(data.is_playing);
+            currentProgress = data.progress_ms || 0;
+            currentDuration = data.currentTrack.duration_ms || 0;
+            currentQueue = data.queue || [];
+
+            const winampVinyl = document.getElementById('winamp-vinyl-icon');
+            const winampLedPlay = document.getElementById('winamp-led-play');
+            const winampLedClean = document.getElementById('winamp-led-clean');
+            if (winampVinyl) winampVinyl.style.animationPlayState = isPlaying ? 'running' : 'paused';
+            if (winampLedPlay) winampLedPlay.className = isPlaying ? 'led-dot on-green' : 'led-dot';
+            if (winampLedClean) winampLedClean.className = (!data.currentTrack.explicit) ? 'led-dot on-green' : 'led-dot';
+
+            const winampArt = document.getElementById('winamp-album-art');
+            const winampSong = document.getElementById('winamp-song-title');
+            const winampArtist = document.getElementById('winamp-artist-title');
+            const winampReqUser = document.getElementById('winamp-req-user');
+            const winampReqAvatar = document.getElementById('winamp-req-avatar');
+
+            if (winampArt && data.currentTrack.image) winampArt.src = data.currentTrack.image;
+            if (winampSong) winampSong.textContent = (data.currentTrack.name || 'NOT PLAYING').toUpperCase();
+            if (winampArtist) winampArtist.textContent = (data.currentTrack.artist || 'SPOTIFY').toUpperCase();
+
+            if (winampReqUser) {
+                if (data.currentTrack.requestedBy) {
+                    winampReqUser.textContent = `@${data.currentTrack.requestedBy}`;
+                    if (data.currentTrack.requesterAvatar && winampReqAvatar) {
+                        winampReqAvatar.src = data.currentTrack.requesterAvatar;
+                        winampReqAvatar.classList.remove('hidden');
+                    } else if (winampReqAvatar) {
+                        winampReqAvatar.classList.add('hidden');
+                    }
+                } else {
+                    winampReqUser.textContent = 'Auto';
+                    if (winampReqAvatar) winampReqAvatar.classList.add('hidden');
+                }
+            }
+
+            updatePlayerVisuals();
+            updateQueueVisuals();
+            startLocalTick();
+        }
+
+        if (socket) {
+            socket.on('spotify_notification', (data) => {
+                if (data && data.text) showNotificationPopup(data.text);
+            });
+
+            socket.on('spotify_theme_update', (data) => {
+                if (data && data.skin && !urlParams.get('skin') && !urlParams.get('theme')) {
+                    applySkin(data.skin);
+                }
+            });
+
+            socket.on('spotify_sync', handleSpotifySync);
+
+            socket.on('connect', () => {
+                socket.emit('request_spotify_sync');
+            });
+            if (socket.connected) {
+                socket.emit('request_spotify_sync');
+            }
+        }
+
+        // Preview / Test Mode (?preview=true or ?mock=true)
+        if (urlParams.get('preview') === 'true' || urlParams.get('mock') === 'true' || urlParams.get('test') === 'true') {
+            setTimeout(() => {
+                handleSpotifySync({
+                    is_playing: true,
+                    progress_ms: 138000,
+                    currentTrack: {
+                        name: "Blinding Lights",
+                        artist: "The Weeknd",
+                        duration_ms: 200000,
+                        explicit: false,
+                        image: "https://i.scdn.co/image/ab67616d0000b2738863bc11d2aa12b54f5aeb36",
+                        requestedBy: "streamer"
+                    },
+                    queue: [
+                        { uri: "mock:1", name: "Save Your Tears", artist: "The Weeknd", duration_ms: 215000, requestedBy: "viewer_1" },
+                        { uri: "mock:2", name: "Starboy", artist: "The Weeknd", duration_ms: 230000, requestedBy: "viewer_2" }
+                    ]
+                });
+            }, 200);
+        }
+    </script>
+</body>
+</html>

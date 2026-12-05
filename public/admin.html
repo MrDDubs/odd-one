@@ -138,6 +138,98 @@
           </div>
         </div>
 
+        <!-- 2b. Spotify Player & Song Requests (Winamp) -->
+        <div class="card card-leaf" id="spotifyAdminCard">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🎵 Spotify Player &amp; Song Requests</span>
+              <span id="badgeSpotifyCard" class="tag tag-sky">Disconnected</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <a href="/spotify" target="_blank" class="btn-chip-link">📺 Overlay ↗</a>
+              <a href="/spotify?preview=true" target="_blank" class="btn-chip-link">👁️ Preview ↗</a>
+            </div>
+          </div>
+          <p class="card-desc">
+            Connect your own Spotify account via OAuth so viewers can request tracks with <code>!play &lt;song&gt;</code>, <code>!revoke</code>, and <code>!skip</code> in chat.
+          </p>
+
+          <!-- Auth & Connected User Bar -->
+          <div class="spotify-auth-row">
+            <div id="spotifyUserPill" class="spotify-user-pill">
+              <span id="spotifyUserAvatarWrap" class="spotify-user-avatar-wrap" style="display:none"></span>
+              <span id="spotifyUserName">Not logged into Spotify</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button id="btnSpotifyLogin" class="btn-spotify">🎧 Login with Spotify</button>
+              <button id="btnSpotifyDisconnect" class="btn-danger" style="display:none">Disconnect</button>
+            </div>
+          </div>
+          <div id="spotifyConfigHint" class="spotify-config-hint" style="display:none">
+            Add <code>SPOTIFY_CLIENT_ID</code> &amp; <code>SPOTIFY_CLIENT_SECRET</code> in server <code>.env</code> to enable login.
+          </div>
+
+          <!-- Winamp Theme Picker (6 Winamp Skins Only) -->
+          <div class="form-group">
+            <label>Winamp Overlay Theme</label>
+            <div id="spotifyWinampThemes" class="spotify-theme-grid">
+              <button type="button" class="spotify-theme-btn active" data-skin="winamp">
+                <span class="spotify-theme-dot" style="background:#29f24d"></span>Classic Green
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="winamp-blue">
+                <span class="spotify-theme-dot" style="background:#38bdf8"></span>Cyber Blue
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="winamp-purple">
+                <span class="spotify-theme-dot" style="background:#c084fc"></span>Twilight Purple
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="winamp-amber">
+                <span class="spotify-theme-dot" style="background:#fbbf24"></span>Retro Amber
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="winamp-pink">
+                <span class="spotify-theme-dot" style="background:#ff4da6"></span>Neon Pink
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="winamp-red">
+                <span class="spotify-theme-dot" style="background:#fb7185"></span>Crimson Red
+              </button>
+            </div>
+          </div>
+
+          <!-- Song Request Rules -->
+          <div class="spotify-rules-grid">
+            <label class="spotify-check-label">
+              <input type="checkbox" id="checkSpotifyEnabled" checked />
+              <span>Enable Chat Requests</span>
+            </label>
+            <label class="spotify-check-label">
+              <input type="checkbox" id="checkSpotifyCleanFirst" checked />
+              <span>Prefer Clean Versions</span>
+            </label>
+            <label class="spotify-check-label">
+              <input type="checkbox" id="checkSpotifyAllowExplicit" />
+              <span>Allow Explicit Tracks</span>
+            </label>
+            <div style="display:flex;align-items:center;gap:6px">
+              <label for="inputSpotifyMaxQueue" style="font-size:12px;color:var(--fg-secondary);white-space:nowrap">Max Queue:</label>
+              <input type="number" id="inputSpotifyMaxQueue" min="1" max="50" value="7" class="input-mini" />
+              <button type="button" id="btnSaveSpotifyRules" class="btn-secondary">Save Rules</button>
+            </div>
+          </div>
+
+          <!-- Live Now Playing & Queue -->
+          <div class="spotify-now-playing" id="spotifyLiveNowPlaying">
+            <div style="font-size:11px;color:var(--fg-muted)">No active Spotify playback detected</div>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input type="text" id="inputSpotifyTestSong" placeholder="Queue a song manually (e.g. Blinding Lights)" class="input-field" style="flex:1;min-width:160px" />
+            <button type="button" id="btnSpotifyTestQueue" class="btn-primary">➕ Queue</button>
+            <button type="button" id="btnSpotifySkip" class="btn-secondary">⏭ Skip</button>
+            <button type="button" id="btnSpotifyClearQueue" class="btn-danger">🧹 Clear</button>
+          </div>
+
+          <div id="spotifyQueueList" class="spotify-queue-list"></div>
+        </div>
+
         <!-- 3. TikFinity Connection Settings (Alternative) -->
         <div class="card">
           <div class="card-header">
@@ -277,6 +369,15 @@
                 <code id="linkSlideshow">https://ally.mrddubs.com/slideshow</code>
               </div>
               <button class="btn-secondary copy-btn" data-copy="linkSlideshow">Copy Link</button>
+            </div>
+
+            <div class="link-item">
+              <div>
+                <div class="link-title">🎵 Spotify Winamp Overlay</div>
+                <div class="link-desc">Winamp Now Playing + chat song request queue!</div>
+                <code id="linkSpotify">https://ally.mrddubs.com/spotify</code>
+              </div>
+              <button class="btn-secondary copy-btn" data-copy="linkSpotify">Copy Link</button>
             </div>
 
             <div class="link-item">

@@ -667,3 +667,253 @@ document.querySelectorAll(".copy-btn").forEach((btn) => {
     }
   });
 });
+
+// --------------------------------------------------------------------------
+// Spotify Player & Winamp Overlay Controls
+// --------------------------------------------------------------------------
+const badgeSpotifyCard = document.getElementById("badgeSpotifyCard");
+const spotifyUserAvatarWrap = document.getElementById("spotifyUserAvatarWrap");
+const spotifyUserName = document.getElementById("spotifyUserName");
+const btnSpotifyLogin = document.getElementById("btnSpotifyLogin");
+const btnSpotifyDisconnect = document.getElementById("btnSpotifyDisconnect");
+const spotifyConfigHint = document.getElementById("spotifyConfigHint");
+const spotifyWinampThemes = document.getElementById("spotifyWinampThemes");
+const checkSpotifyEnabled = document.getElementById("checkSpotifyEnabled");
+const checkSpotifyCleanFirst = document.getElementById("checkSpotifyCleanFirst");
+const checkSpotifyAllowExplicit = document.getElementById("checkSpotifyAllowExplicit");
+const inputSpotifyMaxQueue = document.getElementById("inputSpotifyMaxQueue");
+const btnSaveSpotifyRules = document.getElementById("btnSaveSpotifyRules");
+const spotifyLiveNowPlaying = document.getElementById("spotifyLiveNowPlaying");
+const inputSpotifyTestSong = document.getElementById("inputSpotifyTestSong");
+const btnSpotifyTestQueue = document.getElementById("btnSpotifyTestQueue");
+const btnSpotifySkip = document.getElementById("btnSpotifySkip");
+const btnSpotifyClearQueue = document.getElementById("btnSpotifyClearQueue");
+const spotifyQueueList = document.getElementById("spotifyQueueList");
+
+function renderSpotifySkinButtons(activeSkin) {
+  if (!spotifyWinampThemes) return;
+  const cleanSkin = activeSkin || "winamp";
+  spotifyWinampThemes.querySelectorAll(".spotify-theme-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-skin") === cleanSkin);
+  });
+}
+
+function renderSpotifyPlayback(track, queue, isPlaying) {
+  if (spotifyLiveNowPlaying) {
+    if (track && track.name) {
+      const imgHtml = track.image ? `<img src="${esc(track.image)}" alt="Art">` : "";
+      const reqText = track.requestedBy ? ` • Req: @${esc(track.requestedBy)}` : "";
+      spotifyLiveNowPlaying.innerHTML = `
+        ${imgHtml}
+        <div style="min-width:0;flex:1">
+          <div style="font-weight:700;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+            ${isPlaying ? "▶️" : "⏸️"} ${esc(track.name)}
+          </div>
+          <div style="font-size:11px;color:var(--fg-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+            ${esc(track.artist || "")}${reqText}
+          </div>
+        </div>
+      `;
+    } else {
+      spotifyLiveNowPlaying.innerHTML = `<div style="font-size:11px;color:var(--fg-muted)">No active Spotify playback detected</div>`;
+    }
+  }
+
+  if (spotifyQueueList) {
+    const items = Array.isArray(queue) ? queue : [];
+    if (items.length === 0) {
+      spotifyQueueList.innerHTML = `<div style="font-size:11px;color:var(--fg-muted);text-align:center;padding:4px">Queue is empty</div>`;
+    } else {
+      spotifyQueueList.innerHTML = items.map((item, idx) => `
+        <div class="spotify-queue-item">
+          <div style="min-width:0;flex:1">
+            <span style="color:var(--fg-muted);font-weight:700;margin-right:6px">${idx + 1}.</span>
+            <strong style="color:#fff">${esc(item.name)}</strong>
+            <span style="color:var(--fg-muted)"> - ${esc(item.artist)}</span>
+            <span style="color:var(--sunflower-cream);margin-left:6px">@${esc(item.requestedBy || "Viewer")}</span>
+          </div>
+          <button type="button" class="btn-secondary spotify-remove-btn" data-id="${esc(item.id)}" style="padding:3px 8px;font-size:11px">✕</button>
+        </div>
+      `).join("");
+
+      spotifyQueueList.querySelectorAll(".spotify-remove-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          if (id) socket.emit("spotify_action", { action: "remove", id });
+        });
+      });
+    }
+  }
+}
+
+function applySpotifyStatus(status) {
+  if (!status) return;
+
+  if (spotifyConfigHint) {
+    spotifyConfigHint.style.display = status.configured ? "none" : "block";
+  }
+
+  if (badgeSpotifyCard) {
+    if (!status.configured) {
+      badgeSpotifyCard.className = "tag tag-yellow";
+      badgeSpotifyCard.textContent = "Needs .env Setup";
+    } else if (status.connected) {
+      badgeSpotifyCard.className = "tag tag-green";
+      badgeSpotifyCard.textContent = "Connected";
+    } else {
+      badgeSpotifyCard.className = "tag tag-sky";
+      badgeSpotifyCard.textContent = "Disconnected";
+    }
+  }
+
+  if (spotifyUserName && spotifyUserAvatarWrap) {
+    if (status.connected && status.userProfile) {
+      spotifyUserName.textContent = `Logged in as ${status.userProfile.displayName || "Spotify User"}`;
+      if (status.userProfile.avatar) {
+        spotifyUserAvatarWrap.style.display = "inline-block";
+        spotifyUserAvatarWrap.innerHTML = `<img src="${esc(status.userProfile.avatar)}" alt="Avatar">`;
+      } else {
+        spotifyUserAvatarWrap.style.display = "none";
+      }
+    } else if (status.connected) {
+      spotifyUserName.textContent = "Connected to Spotify";
+      spotifyUserAvatarWrap.style.display = "none";
+    } else {
+      spotifyUserName.textContent = "Not logged into Spotify";
+      spotifyUserAvatarWrap.style.display = "none";
+    }
+  }
+
+  if (btnSpotifyLogin) {
+    btnSpotifyLogin.textContent = status.connected ? "🔄 Switch Account" : "🎧 Login with Spotify";
+  }
+  if (btnSpotifyDisconnect) {
+    btnSpotifyDisconnect.style.display = status.connected ? "inline-flex" : "none";
+  }
+
+  if (checkSpotifyEnabled && status.enabled !== undefined) {
+    checkSpotifyEnabled.checked = Boolean(status.enabled);
+  }
+  if (status.rules) {
+    if (checkSpotifyCleanFirst) checkSpotifyCleanFirst.checked = status.rules.cleanFirst !== false;
+    if (checkSpotifyAllowExplicit) checkSpotifyAllowExplicit.checked = Boolean(status.rules.allowExplicit);
+    if (inputSpotifyMaxQueue && document.activeElement !== inputSpotifyMaxQueue) {
+      inputSpotifyMaxQueue.value = status.rules.maxQueueOverall || 7;
+    }
+  }
+
+  renderSpotifySkinButtons(status.skin);
+  renderSpotifyPlayback(status.currentTrack, status.queue, status.is_playing);
+}
+
+async function fetchSpotifyStatus() {
+  try {
+    const res = await fetch("/api/spotify/status");
+    const data = await res.json();
+    if (data && data.ok) applySpotifyStatus(data);
+  } catch (err) {
+    console.warn("[Admin] Could not fetch Spotify status:", err);
+  }
+}
+
+btnSpotifyLogin?.addEventListener("click", () => {
+  const w = 520;
+  const h = 720;
+  const left = window.screenX + Math.max(0, (window.outerWidth - w) / 2);
+  const top = window.screenY + Math.max(0, (window.outerHeight - h) / 2);
+  window.open("/api/spotify/login", "spotify_oauth", `width=${w},height=${h},left=${left},top=${top}`);
+});
+
+window.addEventListener("message", (event) => {
+  if (event?.data?.type === "spotify_auth_success") {
+    showToast("🎵 Spotify Account Connected!");
+    fetchSpotifyStatus();
+  }
+});
+
+btnSpotifyDisconnect?.addEventListener("click", async () => {
+  try {
+    const res = await fetch("/api/spotify/disconnect", { method: "POST" });
+    const data = await res.json();
+    if (data?.status) applySpotifyStatus(data.status);
+    showToast("Spotify Disconnected");
+  } catch {
+    showToast("Failed to disconnect Spotify");
+  }
+});
+
+spotifyWinampThemes?.querySelectorAll(".spotify-theme-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const skin = btn.getAttribute("data-skin");
+    if (!skin) return;
+    renderSpotifySkinButtons(skin);
+    socket.emit("spotify_action", { action: "set_skin", skin });
+    showToast(`🎨 Winamp theme set to ${btn.textContent.trim()}`);
+  });
+});
+
+btnSaveSpotifyRules?.addEventListener("click", async () => {
+  const payload = {
+    enabled: Boolean(checkSpotifyEnabled?.checked),
+    rules: {
+      cleanFirst: Boolean(checkSpotifyCleanFirst?.checked),
+      allowExplicit: Boolean(checkSpotifyAllowExplicit?.checked),
+      maxQueueOverall: parseInt(inputSpotifyMaxQueue?.value, 10) || 7
+    }
+  };
+  try {
+    const res = await fetch("/api/spotify/settings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data?.ok) {
+      applySpotifyStatus(data.status);
+      showToast("💾 Spotify rules saved!");
+    }
+  } catch {
+    showToast("Failed to save Spotify rules");
+  }
+});
+
+btnSpotifyTestQueue?.addEventListener("click", () => {
+  const query = (inputSpotifyTestSong?.value || "").trim();
+  if (!query) return;
+  socket.emit("spotify_action", { action: "test_request", query, username: "Host" });
+  inputSpotifyTestSong.value = "";
+  showToast(`🎵 Queuing "${query}"...`);
+});
+
+inputSpotifyTestSong?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    btnSpotifyTestQueue?.click();
+  }
+});
+
+btnSpotifySkip?.addEventListener("click", () => {
+  socket.emit("spotify_action", { action: "skip" });
+  showToast("⏭️ Skipping track...");
+});
+
+btnSpotifyClearQueue?.addEventListener("click", () => {
+  socket.emit("spotify_action", { action: "clear_queue" });
+  showToast("🧹 Queue cleared");
+});
+
+socket.on("spotifyStatus", (status) => {
+  applySpotifyStatus(status);
+});
+
+socket.on("spotify_sync", (data) => {
+  if (!data) return;
+  renderSpotifyPlayback(data.currentTrack, data.queue, data.is_playing);
+  if (data.skin) renderSpotifySkinButtons(data.skin);
+});
+
+socket.on("spotify_theme_update", (data) => {
+  if (data?.skin) renderSpotifySkinButtons(data.skin);
+});
+
+fetchSpotifyStatus();
