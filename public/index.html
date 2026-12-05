@@ -67,17 +67,17 @@
         📱 Preview Stream
       </button>
       <a href="/overlay" target="_blank" class="btn-field-link btn-desktop-only" title="Open universal overlay in browser">
-        📺 Universal Overlay ↗
+        📺 Overlay ↗
       </a>
       <a href="/slideshow" target="_blank" class="btn-field-link btn-desktop-only" title="Open slideshow overlay in browser">
         🖼️ Slideshow ↗
       </a>
-      <a href="/admin" class="btn-field-link" style="background:linear-gradient(135deg, var(--sunflower-yellow), var(--sunflower-amber)); color:#2e1a02; font-weight:800; border-color:var(--sunflower-yellow);" title="Open Detailed Settings & Tools">
-        ⚙️ Settings &amp; Tools →
+      <a href="/spotify" target="_blank" class="btn-field-link btn-desktop-only" title="Open Spotify Winamp overlay in browser">
+        🎵 Spotify ↗
       </a>
-      <button id="btnCopyUniversalUrl" class="btn-field-link btn-desktop-only" title="Copy Universal Overlay URL">
-        📋 Copy URL
-      </button>
+      <a href="/admin" class="btn-field-link btn-settings-cta" title="Open Detailed Settings & Tools">
+        ⚙️ Settings →
+      </a>
       <button id="btnInstallPwa" class="btn-field-link" style="display:none">
         📲 Install App
       </button>
@@ -193,7 +193,18 @@
         </div>
       </div>
 
-      <!-- 3. Comprehensive Time Controls -->
+      <!-- 3. Live Incoming Guesses Feed (surfaced for live hosting) -->
+      <div class="field-card">
+        <div class="field-card-header">
+          <span class="field-title">💬 Live Incoming Guesses</span>
+          <button id="btnClearFeed" class="btn-subtle-clear">Clear</button>
+        </div>
+        <div class="feed-container" id="guessFeed">
+          <div style="color:var(--fg-muted);text-align:center;padding:20px;font-family:sans-serif">Waiting for viewer guesses in TikTok chat...</div>
+        </div>
+      </div>
+
+      <!-- 4. Comprehensive Time Controls -->
       <div class="field-card">
         <div class="field-card-header">
           <span class="field-title">⏳ Round Timer &amp; Duration</span>
@@ -233,42 +244,20 @@
         </div>
       </div>
 
-      <!-- 4. Master Audio & Volume Controls -->
-      <div class="field-card">
+      <!-- 5. Compact Master Audio & Volume Bar -->
+      <div class="field-card audio-compact-card">
         <div class="field-card-header">
-          <span class="field-title">🔊 Master Audio &amp; Volume</span>
+          <span class="field-title">🔊 Master Audio</span>
           <button class="btn-mute-toggle" id="btnMuteAudio">
             <span id="muteBtnIcon">🔊</span>
             <span id="muteBtnText">Sound ON</span>
           </button>
         </div>
-
-        <!-- Volume Slider -->
         <div class="vol-row">
           <span style="font-size:12px">🔈</span>
           <input type="range" min="0" max="100" value="100" class="vol-slider" id="sliderVolume" />
           <span style="font-size:12px">🔊</span>
           <span class="vol-badge" id="volumePercentText">100%</span>
-        </div>
-
-        <!-- Quick Volume Chips -->
-        <div class="chips-row">
-          <button class="field-chip vol-chip" data-vol="0">🔇 Mute</button>
-          <button class="field-chip vol-chip" data-vol="25">25%</button>
-          <button class="field-chip vol-chip" data-vol="50">50%</button>
-          <button class="field-chip vol-chip" data-vol="75">75%</button>
-          <button class="field-chip active vol-chip" data-vol="100">100%</button>
-        </div>
-      </div>
-
-      <!-- 5. Live Incoming Guesses Feed -->
-      <div class="field-card">
-        <div class="field-card-header">
-          <span class="field-title">💬 Live Incoming Guesses</span>
-          <button id="btnClearFeed" style="background:none;border:none;color:var(--fg-muted);font-size:11px;font-weight:700;cursor:pointer">Clear</button>
-        </div>
-        <div class="feed-container" id="guessFeed">
-          <div style="color:var(--fg-muted);text-align:center;padding:20px;font-family:sans-serif">Waiting for viewer guesses in TikTok chat...</div>
         </div>
       </div>
 

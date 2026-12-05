@@ -489,18 +489,18 @@ function renderSlideshowBuilder() {
 
         <div>
           <label style="font-size:10px;font-weight:700;color:var(--fg-muted);display:block;margin-bottom:3px;">BANNER TEXT (ON SCREEN)</label>
-          <input type="text" class="slide-input-text input-field" value="${esc(slide.text || "")}" placeholder="e.g. Welcome to the show! Tap the screen & share! 💜" />
+          <textarea rows="2" class="slide-input-text input-field" style="resize:vertical;line-height:1.35;" placeholder="e.g. Welcome to the show! Tap the screen & share! 💜">${esc(slide.text || "")}</textarea>
         </div>
 
         <div style="background:rgba(97, 136, 185, 0.08);border:1px solid var(--sky-blue-border);border-radius:8px;padding:8px 10px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;gap:8px;flex-wrap:wrap;">
             <label style="font-size:10px;font-weight:800;color:var(--sky-blue);">TIKTOK TTS VOICE SPEECH</label>
-            <label style="font-size:10px;display:flex;align-items:center;gap:4px;cursor:pointer;color:#cbd5e1;">
+            <label style="font-size:10px;display:flex;align-items:center;gap:4px;cursor:pointer;color:#cbd5e1;white-space:nowrap;">
               <input type="checkbox" class="slide-check-tts" ${isTtsEnabled ? "checked" : ""} />
               <span>Speak Aloud</span>
             </label>
           </div>
-          <input type="text" class="slide-input-tts-text input-field" value="${esc(slide.ttsText || slide.text || "")}" placeholder="What TikTok voice should say aloud when this slide shows..." style="margin-bottom:6px" />
+          <textarea rows="2" class="slide-input-tts-text input-field" style="margin-bottom:6px;resize:vertical;line-height:1.35;" placeholder="What TikTok voice should say aloud when this slide shows...">${esc(slide.ttsText || slide.text || "")}</textarea>
           <div style="display:flex;align-items:center;gap:8px;">
             <span style="font-size:10px;color:var(--fg-muted)">Voice:</span>
             <select class="slide-select-tts-voice select-field" style="padding:4px 8px;font-size:11px;">

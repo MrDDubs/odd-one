@@ -513,7 +513,7 @@ function updateTikTokUI(status) {
     if (badgeTikTok) badgeTikTok.className = "badge-yellow";
     if (dotTikTok) dotTikTok.style.background = "#10b981";
     const displayName = lastTikTokStatus.nickname || `@${lastTikTokStatus.username}` || "Live";
-    if (textTikTok) textTikTok.textContent = displayName;
+    if (textTikTok) textTikTok.textContent = "Live";
 
     if (avatarTikTokMini) {
       if (lastTikTokStatus.avatar) {
@@ -526,7 +526,7 @@ function updateTikTokUI(status) {
 
     if (btnConnectTikTok) btnConnectTikTok.style.display = "none";
     if (btnDisconnectTikTok) btnDisconnectTikTok.style.display = "inline-block";
-    if (inputTikTokUser && lastTikTokStatus.username) {
+    if (inputTikTokUser && lastTikTokStatus.username && document.activeElement !== inputTikTokUser) {
       inputTikTokUser.value = lastTikTokStatus.username;
     }
   } else if (lastTikTokStatus.connecting) {
