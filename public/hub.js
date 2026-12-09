@@ -423,7 +423,7 @@ timePresetButtons.forEach((btn) => {
     if (!isNaN(duration)) {
       timePresetButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      socket.emit("setOptions", { duration });
+      socket.emit("setTime", { sec: duration });
       showToast(`⏱ Duration set to ${duration}s`);
     }
   });
@@ -432,7 +432,7 @@ timePresetButtons.forEach((btn) => {
 btnApplyCustomTime?.addEventListener("click", () => {
   const val = parseInt(inputCustomDuration?.value, 10);
   if (val && val >= 5) {
-    socket.emit("setOptions", { duration: val });
+    socket.emit("setTime", { sec: val });
     showToast(`⏱ Duration set to ${val}s`);
   } else {
     alert("Please enter a valid time of at least 5 seconds.");

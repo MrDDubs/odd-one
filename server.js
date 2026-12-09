@@ -937,6 +937,7 @@ io.on("connection", (socket) => {
   socket.on("reveal", () => executeGameAction(null, "reveal"));
   socket.on("togglePause", () => executeGameAction(null, "togglePause"));
   socket.on("setTime", (options) => executeGameAction(null, "setTime", options));
+  socket.on("setOptions", (options) => executeGameAction(null, "setOptions", options));
   socket.on("adjustTime", (options) => executeGameAction(null, "adjustTime", options));
 
   socket.on("setAudioSettings", ({ volume, muted }) => {
@@ -1025,6 +1026,7 @@ adminNSP.on("connection", (socket) => {
   socket.on("reveal", () => executeGameAction(null, "reveal"));
   socket.on("togglePause", () => executeGameAction(null, "togglePause"));
   socket.on("setTime", (options) => executeGameAction(null, "setTime", options));
+  socket.on("setOptions", (options) => executeGameAction(null, "setOptions", options));
   socket.on("adjustTime", (options) => executeGameAction(null, "adjustTime", options));
 
   socket.on("toggleInGameLeaderboard", ({ hide }) => {
