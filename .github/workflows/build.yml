@@ -29,16 +29,35 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
-      - name: Build Windows Executable
+      - name: Write Bundled Env from Secrets
+        run: |
+          node -e '
+            const fs = require("fs");
+            const keys = ["SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SITE_PASSWORD", "ADMIN_PASSWORD", "ADMIN_KEY"];
+            const lines = keys.filter(k => process.env[k]).map(k => `${k}=${process.env[k]}`);
+            if (lines.length) fs.writeFileSync("bundled.env", lines.join("\n") + "\n");
+          '
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+
+      - name: Build Windows Executables (Local & Cloud)
         if: matrix.os == 'windows-latest'
-        run: npm run build-exe
+        run: |
+          npm run build-exe
+          npm run build-exe-cloud
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CI: false
 
-      - name: Build Mac Universal (Intel + Apple Silicon) DMG & ZIP
+      - name: Build Mac Universal DMGs (Local & Cloud)
         if: matrix.os == 'macos-latest'
-        run: npm run build-mac
+        run: |
+          npm run build-mac
+          npm run build-mac-cloud
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: false

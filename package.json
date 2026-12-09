@@ -9,8 +9,10 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "electron": "electron .",
-    "build-exe": "electron-builder --win",
-    "build-mac": "electron-builder --mac -c.mac.identity=null",
+    "build-exe": "node -e \"try{require('fs').unlinkSync('app-mode.json')}catch{}\" && electron-builder --win",
+    "build-exe-cloud": "node -e \"require('fs').writeFileSync('app-mode.json', JSON.stringify({mode:'cloud',url:'https://ally.mrddubs.com/'}))\" && electron-builder --win -c.appId=com.mrddubs.allystreamhub.cloud -c.productName=\"Allys Stream Hub Cloud\" -c.portable.artifactName=allys-stream-hub-cloud.exe && node -e \"try{require('fs').unlinkSync('app-mode.json')}catch{}\"",
+    "build-mac": "node -e \"try{require('fs').unlinkSync('app-mode.json')}catch{}\" && electron-builder --mac -c.mac.identity=null",
+    "build-mac-cloud": "node -e \"require('fs').writeFileSync('app-mode.json', JSON.stringify({mode:'cloud',url:'https://ally.mrddubs.com/'}))\" && electron-builder --mac -c.mac.identity=null -c.appId=com.mrddubs.allystreamhub.cloud -c.productName=\"Allys Stream Hub Cloud\" && node -e \"try{require('fs').unlinkSync('app-mode.json')}catch{}\"",
     "build-all": "electron-builder -mw"
   },
   "build": {

@@ -35,14 +35,14 @@ fi
 PORT="${PORT:-4000}"
 
 echo "🚀 Starting Ally's Stream Hub Server on port ${PORT}..."
-echo "🕹️  Admin Overlay: http://localhost:${PORT}/admin-overlay"
+echo "🕹️  Studio Cockpit: http://localhost:${PORT}/"
 echo "📺 Stream Overlay: http://localhost:${PORT}/overlay"
 echo ""
 echo "💡 TIP: To stop the server at any time, press Ctrl + C or close this window."
 echo ""
 
 # Automatically open Admin Overlay and Stream Overlay in default browser
-(sleep 2 && open "http://localhost:${PORT}/admin-overlay" && open "http://localhost:${PORT}/overlay") &
+(sleep 2 && open "http://localhost:${PORT}/" && open "http://localhost:${PORT}/overlay") &
 
 # Start server
 node server.js

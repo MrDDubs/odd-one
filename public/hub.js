@@ -1,4 +1,6 @@
 // public/hub.js - Ally's Stream Hub — Sunflower Studio Cockpit (ESM)
+import { initLegacySidebarPanels } from "./hub-legacy-panels.js";
+
 const socket = io("/admin");
 
 // --------------------------------------------------------------------------
@@ -18,9 +20,16 @@ const inputTikTokUser = document.getElementById("inputTikTokUser");
 const btnConnectTikTok = document.getElementById("btnConnectTikTok");
 const btnDisconnectTikTok = document.getElementById("btnDisconnectTikTok");
 
-// Header Quick Actions
+// Header Quick Actions & Stream Set Up Modal
 const btnCopyUniversalUrl = document.getElementById("btnCopyUniversalUrl");
 const btnInstallPwa = document.getElementById("btnInstallPwa");
+const btnStreamSetup = document.getElementById("btnStreamSetup");
+const streamSetupModal = document.getElementById("streamSetupModal");
+const btnCloseStreamSetup = document.getElementById("btnCloseStreamSetup");
+const streamSetupEnvBadge = document.getElementById("streamSetupEnvBadge");
+const setupUrlOverlay = document.getElementById("setupUrlOverlay");
+const setupUrlSpotify = document.getElementById("setupUrlSpotify");
+const setupUrlSlideshow = document.getElementById("setupUrlSlideshow");
 
 // Viewport & Phone Mockup
 const btnVpPhone = document.getElementById("btnVpPhone");
@@ -67,6 +76,7 @@ const volChips = document.querySelectorAll(".vol-chip");
 const guessFeed = document.getElementById("guessFeed");
 const btnClearFeed = document.getElementById("btnClearFeed");
 const btnResetLeaderboard = document.getElementById("btnResetLeaderboard");
+const btnResetGame = document.getElementById("btnResetGame");
 const toast = document.getElementById("toast");
 
 // --------------------------------------------------------------------------
@@ -116,6 +126,15 @@ function sendGameAction(action, options = {}) {
     options
   });
 }
+
+const legacyPanels = initLegacySidebarPanels({
+  socket,
+  sendGameAction,
+  showToast,
+  esc,
+  getCurrentGameState: () => currentGameState
+});
+legacyPanels.updateCardVisibility(currentActiveGameId);
 
 // --------------------------------------------------------------------------
 // Viewport & Scale Controls
@@ -177,6 +196,48 @@ if (obsUrlCode) {
   obsUrlCode.textContent = `${window.location.origin}/overlay`;
 }
 
+// Stream Set Up Modal (populates Cloud or Local URLs dynamically from origin)
+function populateStreamSetupUrls() {
+  const origin = window.location.origin;
+  const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(origin);
+  if (streamSetupEnvBadge) {
+    streamSetupEnvBadge.textContent = isLocal ? `Local • ${origin}` : `Cloud • ${origin}`;
+  }
+  if (setupUrlOverlay) setupUrlOverlay.textContent = `${origin}/overlay`;
+  if (setupUrlSpotify) setupUrlSpotify.textContent = `${origin}/spotify`;
+  if (setupUrlSlideshow) setupUrlSlideshow.textContent = `${origin}/slideshow`;
+}
+
+btnStreamSetup?.addEventListener("click", () => {
+  populateStreamSetupUrls();
+  if (streamSetupModal) streamSetupModal.style.display = "flex";
+});
+
+btnCloseStreamSetup?.addEventListener("click", () => {
+  if (streamSetupModal) streamSetupModal.style.display = "none";
+});
+
+streamSetupModal?.addEventListener("click", (e) => {
+  if (e.target === streamSetupModal) {
+    streamSetupModal.style.display = "none";
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && streamSetupModal?.style.display === "flex") {
+    streamSetupModal.style.display = "none";
+  }
+});
+
+streamSetupModal?.querySelectorAll(".btn-setup-copy").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const targetEl = document.getElementById(btn.getAttribute("data-target"));
+    if (targetEl?.textContent) {
+      copyToClipboard(targetEl.textContent, "📋 Overlay URL Copied!");
+    }
+  });
+});
+
 // --------------------------------------------------------------------------
 // 1-Click Game Switcher
 // --------------------------------------------------------------------------
@@ -204,6 +265,7 @@ function updateActiveGameBadge(gameId) {
   gameCuteButtons.forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-game") === gameId);
   });
+  legacyPanels.updateCardVisibility(gameId);
 }
 
 // --------------------------------------------------------------------------
@@ -294,6 +356,7 @@ function renderState(data) {
 
   // Update Cheat Sheet
   updateHostCheatSheet(data);
+  legacyPanels.syncState(data);
 
   // TikTok connection status
   updateTikTokUI({
@@ -496,10 +559,16 @@ btnClearFeed?.addEventListener("click", () => {
 // Reset Leaderboard & Community Streak
 // --------------------------------------------------------------------------
 btnResetLeaderboard?.addEventListener("click", () => {
-  if (confirm("Reset all community leaderboard scores and current win streak to 0?")) {
+  if (confirm("Reset all community leaderboard scores to 0?")) {
     socket.emit("resetLeaderboard");
+    showToast("🏆 Leaderboard Reset Successfully");
+  }
+});
+
+btnResetGame?.addEventListener("click", () => {
+  if (confirm("Reset current game and win streak to 0?")) {
     socket.emit("resetGame");
-    showToast("🔄 Leaderboard & Streak Reset Successfully");
+    showToast("🔄 Game & Streak Reset Successfully");
   }
 });
 

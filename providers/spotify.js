@@ -7,7 +7,8 @@ import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const SPOTIFY_DATA_PATH = path.join(__dirname, "..", "data", "spotify.json");
+const BASE_DATA_DIR = process.env.ALLY_USER_DATA_DIR || path.join(__dirname, "..");
+const SPOTIFY_DATA_PATH = path.join(BASE_DATA_DIR, "data", "spotify.json");
 
 export const VALID_WINAMP_SKINS = [
   "winamp",

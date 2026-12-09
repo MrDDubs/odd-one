@@ -33,11 +33,23 @@ import {
   handleSpotifyChatCommand
 } from "./providers/spotify.js";
 
-dotenv.config();
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const envPath = path.join(__dirname, ".env");
+const userDataDir = process.env.ALLY_USER_DATA_DIR || __dirname;
+const bundledEnvPath = path.join(__dirname, "bundled.env");
+const localEnvPath = path.join(__dirname, ".env");
+const envPath = path.join(userDataDir, ".env");
+
+if (fs.existsSync(bundledEnvPath)) {
+  dotenv.config({ path: bundledEnvPath });
+}
+if (fs.existsSync(localEnvPath)) {
+  dotenv.config({ path: localEnvPath, override: true });
+}
+if (envPath !== localEnvPath && fs.existsSync(envPath)) {
+  dotenv.config({ path: envPath, override: true });
+}
+
 const PORT = process.env.PORT || 4000;
 
 // Stream Hub Authentication Helpers
@@ -163,6 +175,10 @@ function updateEnvFile(key, value) {
     if (!found) {
       newLines.push(`${key}=${value}`);
     }
+    const envDir = path.dirname(envPath);
+    if (!fs.existsSync(envDir)) {
+      fs.mkdirSync(envDir, { recursive: true });
+    }
     fs.writeFileSync(envPath, newLines.join("\n"), "utf8");
     process.env[key] = value;
   } catch (err) {
@@ -170,13 +186,20 @@ function updateEnvFile(key, value) {
   }
 }
 
+function resolveReadableDataPath(filename) {
+  const userPath = path.join(userDataDir, "data", filename);
+  if (fs.existsSync(userPath)) return userPath;
+  return path.join(__dirname, "data", filename);
+}
+
 // Speech Messages persistence
-const speechMessagesPath = path.join(__dirname, "data", "speech-messages.json");
+const speechMessagesPath = path.join(userDataDir, "data", "speech-messages.json");
 
 function getSpeechMessages() {
   try {
-    if (fs.existsSync(speechMessagesPath)) {
-      const data = fs.readFileSync(speechMessagesPath, "utf8");
+    const readPath = resolveReadableDataPath("speech-messages.json");
+    if (fs.existsSync(readPath)) {
+      const data = fs.readFileSync(readPath, "utf8");
       return JSON.parse(data);
     }
   } catch (err) {
@@ -213,12 +236,13 @@ function broadcastSpeechMessages(payload) {
 }
 
 // Slideshow / Banner Persistence & Broadcasts
-const slideshowsPath = path.join(__dirname, "data", "slideshows.json");
+const slideshowsPath = path.join(userDataDir, "data", "slideshows.json");
 
 function getSlideshowData() {
   try {
-    if (fs.existsSync(slideshowsPath)) {
-      return JSON.parse(fs.readFileSync(slideshowsPath, "utf8"));
+    const readPath = resolveReadableDataPath("slideshows.json");
+    if (fs.existsSync(readPath)) {
+      return JSON.parse(fs.readFileSync(readPath, "utf8"));
     }
   } catch (err) {
     console.error("[Slideshow] Error reading slideshows.json:", err.message);
@@ -275,12 +299,13 @@ function broadcastSlideshowData(data) {
 }
 
 // Audio Settings persistence
-const audioSettingsPath = path.join(__dirname, "data", "audio-settings.json");
+const audioSettingsPath = path.join(userDataDir, "data", "audio-settings.json");
 
 function getAudioSettings() {
   try {
-    if (fs.existsSync(audioSettingsPath)) {
-      const data = fs.readFileSync(audioSettingsPath, "utf8");
+    const readPath = resolveReadableDataPath("audio-settings.json");
+    if (fs.existsSync(readPath)) {
+      const data = fs.readFileSync(readPath, "utf8");
       return JSON.parse(data);
     }
   } catch (err) {
@@ -853,9 +878,9 @@ app.get(["/mobile", "/mobile.html"], (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "mobile.html"));
 });
 
-// Admin Overlay Route (Live Overlay Viewport + Control Side Panel)
+// Legacy Admin Overlay route redirects to Studio Cockpit (/)
 app.get(["/admin-overlay", "/admin-overlay.html", "/host-overlay"], (_req, res) => {
-  res.sendFile(path.join(__dirname, "public", "admin-overlay.html"));
+  res.redirect("/");
 });
 
 // Admin / Dashboard alias

@@ -61,20 +61,14 @@
       </span>
     </div>
 
-    <!-- Quick Browser Source Shortcuts -->
+    <!-- Quick Stream Setup & Settings -->
     <div class="header-actions">
       <button id="btnToggleMobilePreview" class="btn-field-link btn-mobile-preview-toggle" title="Toggle live stream overlay preview">
         📱 Preview Stream
       </button>
-      <a href="/overlay" target="_blank" class="btn-field-link btn-desktop-only" title="Open universal overlay in browser">
-        📺 Overlay ↗
-      </a>
-      <a href="/slideshow" target="_blank" class="btn-field-link btn-desktop-only" title="Open slideshow overlay in browser">
-        🖼️ Slideshow ↗
-      </a>
-      <a href="/spotify" target="_blank" class="btn-field-link btn-desktop-only" title="Open Spotify Winamp overlay in browser">
-        🎵 Spotify ↗
-      </a>
+      <button id="btnStreamSetup" class="btn-field-link" title="View OBS / Stream Setup overlay links">
+        📡 Stream Set Up
+      </button>
       <a href="/admin" class="btn-field-link btn-settings-cta" title="Open Detailed Settings & Tools">
         ⚙️ Settings →
       </a>
@@ -135,34 +129,42 @@
           <button class="game-cute-btn active" data-game="odd-one-out">
             <span class="game-icon">🧩</span>
             <span class="game-name">Odd One</span>
+            <span class="game-count">∞</span>
           </button>
           <button class="game-cute-btn" data-game="think-like-ally">
             <span class="game-icon">💡</span>
             <span class="game-name">Think Like</span>
+            <span class="game-count">86</span>
           </button>
           <button class="game-cute-btn" data-game="think-and-link">
             <span class="game-icon">💜</span>
             <span class="game-name">Think Link</span>
+            <span class="game-count">1,000</span>
           </button>
           <button class="game-cute-btn" data-game="word-finder">
             <span class="game-icon">🔍</span>
             <span class="game-name">Word Finder</span>
+            <span class="game-count">1,000</span>
           </button>
           <button class="game-cute-btn" data-game="crowd-says">
             <span class="game-icon">⚔️</span>
             <span class="game-name">Chat Feud</span>
+            <span class="game-count">1,000</span>
           </button>
           <button class="game-cute-btn" data-game="unscramble">
             <span class="game-icon">🔤</span>
             <span class="game-name">Unscramble</span>
+            <span class="game-count">1,000</span>
           </button>
           <button class="game-cute-btn" data-game="rebus">
             <span class="game-icon">🎭</span>
             <span class="game-name">Rebus</span>
+            <span class="game-count">551</span>
           </button>
           <button class="game-cute-btn" data-game="riddle">
             <span class="game-icon">🧙</span>
             <span class="game-name">Riddles</span>
+            <span class="game-count">577</span>
           </button>
         </div>
       </div>
@@ -190,6 +192,363 @@
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
           <button class="btn-action-secondary" id="btnTogglePause">⏸ Pause Timer</button>
           <button class="btn-action-secondary" id="btnResetRound" style="border-color:rgba(220,38,38,0.4);color:#fca5a5;background:rgba(220,38,38,0.1)">🔄 Reset Round</button>
+        </div>
+      </div>
+
+      <!-- 2.5 Per-Game Settings & Packs (Auto-switched by active game) -->
+      <div class="panel-card odd-settings-card" id="oddOneOutSettingsCard" style="display: none;">
+        <div class="card-header">
+          <h3>⚙️ Odd One Out Settings</h3>
+        </div>
+        <div class="settings-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="selectLevel" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Level Mode</label>
+            <select id="selectLevel" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="auto">Auto (Streak)</option>
+              <option value="1">Level 1 - Easy</option>
+              <option value="2">Level 2 - Medium</option>
+              <option value="3">Level 3 - Hard</option>
+              <option value="4">Level 4 - Expert</option>
+              <option value="5">Level 5 - Chaos</option>
+            </select>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="selectCategory" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Category</label>
+            <select id="selectCategory" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="random">Random (Auto)</option>
+              <option value="fruit">🍓 Fruit</option>
+              <option value="bear">🐻 Bear</option>
+              <option value="cloud">☁️ Cloud</option>
+              <option value="flower">🌸 Flower</option>
+              <option value="boba">🧋 Boba</option>
+              <option value="cupcake">🧁 Cupcake</option>
+              <option value="controller">🎮 Controller</option>
+              <option value="star">⭐ Star</option>
+              <option value="pizza">🍕 Pizza</option>
+              <option value="donut">🍩 Donut</option>
+              <option value="cat">🐱 Cat</option>
+              <option value="diamond">💎 Diamond</option>
+              <option value="coffee">☕ Coffee</option>
+              <option value="icecream">🍦 Ice Cream</option>
+              <option value="avocado">🥑 Avocado</option>
+              <option value="cookie">🍪 Cookie</option>
+              <option value="ghost">👻 Ghost</option>
+              <option value="crown">👑 Crown</option>
+              <option value="planet">🪐 Planet</option>
+              <option value="balloon">🎈 Balloon</option>
+              <option value="butterfly">🦋 Butterfly</option>
+              <option value="mushroom">🍄 Mushroom</option>
+              <option value="camera">📷 Camera</option>
+              <option value="heart">💖 Heart</option>
+            </select>
+          </div>
+        </div>
+        <button id="btnApplySettings" class="btn-apply-time" style="width: 100%; padding: 8px 10px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;">
+          <span>💾</span>
+          <span>Apply Settings</span>
+        </button>
+      </div>
+
+      <div class="panel-card tal-settings-card" id="thinkAndLinkSettingsCard" style="display: none;">
+        <div class="card-header">
+          <h3>💜 Think &amp; Link Topics</h3>
+          <span class="card-tag" id="talOverlayPuzzleCountBadge">1,000 Topics</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="talOverlayCategoryFilter" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">📁 Category Filter</label>
+            <select id="talOverlayCategoryFilter" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="ALL">🌟 All Categories (1,000)</option>
+            </select>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="talOverlaySearchInput" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">🔍 Quick Search Topic / Word</label>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="text" id="talOverlaySearchInput" placeholder="Filter by name (e.g. Mario, Pizza, Disney)..." style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 26px 6px 8px; font-size: 11px; outline: none; width: 100%; box-sizing: border-box;" />
+              <button id="talOverlayBtnClearSearch" type="button" style="position: absolute; right: 5px; height: 18px; width: 18px; padding: 0; font-size: 10px; background: rgba(255,255,255,0.18); border: none; border-radius: 50%; color: #fff; cursor: pointer; display: none; align-items: center; justify-content: center;" title="Clear search">✕</button>
+            </div>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="talOverlayPuzzleSelect" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Select Topic</label>
+              <span id="talOverlayFilteredCountText" style="font-size: 10px; color: #c084fc; font-weight: 700;">1,000 available</span>
+            </div>
+            <select id="talOverlayPuzzleSelect" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="">Loading topics...</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button id="talOverlayBtnLoadPuzzle" class="ctrl-btn" style="background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; padding: 7px 10px; font-size: 11.5px;">
+            <span>📚</span><span>Load Topic</span>
+          </button>
+          <button id="talOverlayBtnRandomPuzzle" class="ctrl-btn" style="background: linear-gradient(135deg, #ec4899, #db2777); color: #fff; padding: 7px 10px; font-size: 11.5px;">
+            <span>🎲</span><span>Random Topic</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card wf-settings-card" id="wordFinderSettingsCard" style="display: none;">
+        <div class="card-header">
+          <h3>🔍 Word Finder Puzzles</h3>
+          <span class="card-tag" id="wfOverlayPuzzleCountBadge">1,000 Puzzles</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="wfOverlayGridSize" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">📐 Grid Size</label>
+            <select id="wfOverlayGridSize" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="6">6x6 Grid (Standard • 3-6 letter words)</option>
+              <option value="8">8x8 Grid (Medium • up to 8-letter words)</option>
+              <option value="10">10x10 Grid (Large • up to 10-letter words)</option>
+            </select>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="wfOverlayCategoryFilter" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">📁 Category Filter</label>
+            <select id="wfOverlayCategoryFilter" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="ALL">🌟 All Categories (1,000)</option>
+            </select>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="wfOverlaySearchInput" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">🔍 Quick Search Puzzle / Word</label>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="text" id="wfOverlaySearchInput" placeholder="Filter by word or topic (e.g. Pets, Breakfast, Space)..." style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 26px 6px 8px; font-size: 11px; outline: none; width: 100%; box-sizing: border-box;" />
+              <button id="wfOverlayBtnClearSearch" type="button" style="position: absolute; right: 5px; height: 18px; width: 18px; padding: 0; font-size: 10px; background: rgba(255,255,255,0.18); border: none; border-radius: 50%; color: #fff; cursor: pointer; display: none; align-items: center; justify-content: center;" title="Clear search">✕</button>
+            </div>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="wfOverlayPuzzleSelect" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Select Topic</label>
+              <span id="wfOverlayFilteredCountText" style="font-size: 10px; color: #c084fc; font-weight: 700;">1,000 available</span>
+            </div>
+            <select id="wfOverlayPuzzleSelect" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="">Loading topics...</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button id="wfOverlayBtnLoadPuzzle" class="ctrl-btn" style="background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; padding: 7px 10px; font-size: 11.5px;">
+            <span>📚</span><span>Load Topic</span>
+          </button>
+          <button id="wfOverlayBtnRandomPuzzle" class="ctrl-btn" style="background: linear-gradient(135deg, #ec4899, #db2777); color: #fff; padding: 7px 10px; font-size: 11.5px;">
+            <span>🎲</span><span>Random Topic</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card tla-settings-card" id="thinkLikeAllySettingsCard" style="display: none;">
+        <div class="card-header">
+          <h3>💡 Think Like Ally Packs</h3>
+          <span class="card-tag" id="tlaOverlayPackCountBadge">86 Questions</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="tlaOverlayPackSelect" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Select Question Pack</label>
+              <span id="tlaOverlayActivePackText" style="font-size: 10px; color: #facc15; font-weight: 700;">Official Pack</span>
+            </div>
+            <select id="tlaOverlayPackSelect" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="">Loading question packs...</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button id="tlaOverlayBtnLoadPack" class="ctrl-btn" style="background: linear-gradient(135deg, #eab308, #ca8a04); color: #000; font-weight: 700; padding: 7px 10px; font-size: 11.5px;">
+            <span>📚</span><span>Load Pack</span>
+          </button>
+          <button id="tlaOverlayBtnImportPack" class="ctrl-btn" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; padding: 7px 10px; font-size: 11.5px;">
+            <span>📥</span><span>Import Questions</span>
+          </button>
+        </div>
+        <input type="file" id="tlaOverlayFileInput" accept=".json,.csv,.txt" style="display:none" />
+      </div>
+
+      <div class="panel-card cs-settings-card" id="crowdSaysSettingsCard" style="display: none;">
+        <div class="card-header">
+          <h3>⚔️ Ally's Chat Feud Surveys</h3>
+          <span class="card-tag" id="csOverlayQuestionsCountBadge">1,000 Surveys</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="csOverlayQuestionSelect" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Select Survey Question</label>
+              <span id="csOverlayFoundProgressText" style="font-size: 10px; color: #4ade80; font-weight: 700;">0/5 Found</span>
+            </div>
+            <select id="csOverlayQuestionSelect" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="">Loading questions...</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button id="csOverlayBtnLoadQuestion" class="ctrl-btn" style="background: linear-gradient(135deg, #eab308, #ca8a04); color: #000; font-weight: 700; padding: 7px 10px; font-size: 11.5px;">
+            <span>📚</span><span>Load Survey</span>
+          </button>
+          <button id="csOverlayBtnRandomQuestion" class="ctrl-btn" style="background: linear-gradient(135deg, #ec4899, #db2777); color: #fff; padding: 7px 10px; font-size: 11.5px;">
+            <span>🎲</span><span>Random</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card u-settings-card" id="unscrambleSettingsCard" style="display: none;">
+        <div class="card-header">
+          <h3>🔤 Ally's Unscramble Words</h3>
+          <span class="card-tag" id="uOverlayWordsCountBadge">1,000 Words</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="uOverlayLengthFilter" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Word Length Filter</label>
+            <select id="uOverlayLengthFilter" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="ALL">All Lengths (4–9 Letters)</option>
+              <option value="4">4 Letters</option>
+              <option value="5">5 Letters</option>
+              <option value="6">6 Letters</option>
+              <option value="7">7 Letters</option>
+              <option value="8">8 Letters</option>
+              <option value="9">9 Letters</option>
+            </select>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="uOverlaySearchInput" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">🔍 Quick Search Word / Topic</label>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="text" id="uOverlaySearchInput" placeholder="Filter words or topics..." style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 26px 6px 8px; font-size: 11px; outline: none; width: 100%; box-sizing: border-box;" />
+              <button id="uOverlayBtnClearSearch" type="button" style="position: absolute; right: 5px; height: 18px; width: 18px; padding: 0; font-size: 10px; background: rgba(255,255,255,0.18); border: none; border-radius: 50%; color: #fff; cursor: pointer; display: none; align-items: center; justify-content: center;" title="Clear search">✕</button>
+            </div>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="uOverlayWordSelect" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Select Word</label>
+              <span id="uOverlayFilteredCountText" style="font-size: 10px; color: #c084fc; font-weight: 700;">1,000 available</span>
+            </div>
+            <select id="uOverlayWordSelect" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="">Loading words...</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button id="uOverlayBtnLoadWord" class="ctrl-btn" style="background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; padding: 7px 10px; font-size: 11.5px;">
+            <span>📚</span><span>Load Word</span>
+          </button>
+          <button id="uOverlayBtnRandomWord" class="ctrl-btn" style="background: linear-gradient(135deg, #ec4899, #db2777); color: #fff; padding: 7px 10px; font-size: 11.5px;">
+            <span>🎲</span><span>Random</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card reb-settings-card" id="rebusSettingsCard" style="display: none;">
+        <div class="card-header">
+          <h3>🎭 Ally's Rebus Puzzles</h3>
+          <span class="card-tag" id="rebOverlayCountBadge">551 Puzzles</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="rebOverlayCategoryFilter" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Category Filter</label>
+            <select id="rebOverlayCategoryFilter" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="ALL">All Categories</option>
+              <option value="Idioms">Idioms</option>
+              <option value="Sayings">Sayings</option>
+              <option value="Phrases">Phrases</option>
+              <option value="Pop Culture">Pop Culture</option>
+              <option value="Everyday">Everyday</option>
+            </select>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="rebOverlayDifficultyFilter" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Difficulty Filter</label>
+            <select id="rebOverlayDifficultyFilter" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="ALL">All Difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="rebOverlaySearchInput" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">🔍 Quick Search Puzzle / Clue</label>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="text" id="rebOverlaySearchInput" placeholder="Filter by phrase or keyword..." style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 26px 6px 8px; font-size: 11px; outline: none; width: 100%; box-sizing: border-box;" />
+              <button id="rebOverlayBtnClearSearch" type="button" style="position: absolute; right: 5px; height: 18px; width: 18px; padding: 0; font-size: 10px; background: rgba(255,255,255,0.18); border: none; border-radius: 50%; color: #fff; cursor: pointer; display: none; align-items: center; justify-content: center;" title="Clear search">✕</button>
+            </div>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="rebOverlayPuzzleSelect" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Select Puzzle</label>
+              <span id="rebOverlayFilteredCountText" style="font-size: 10px; color: #c084fc; font-weight: 700;">551 available</span>
+            </div>
+            <select id="rebOverlayPuzzleSelect" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="">Loading puzzles...</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button id="rebOverlayBtnLoadPuzzle" class="ctrl-btn" style="background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; padding: 7px 10px; font-size: 11.5px;">
+            <span>🎭</span><span>Load Puzzle</span>
+          </button>
+          <button id="rebOverlayBtnRandomPuzzle" class="ctrl-btn" style="background: linear-gradient(135deg, #ec4899, #db2777); color: #fff; padding: 7px 10px; font-size: 11.5px;">
+            <span>🎲</span><span>Random</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card rid-settings-card" id="riddleSettingsCard" style="display: none;">
+        <div class="card-header">
+          <h3>🧙‍♂️ Ally's Riddles Controls</h3>
+          <span class="card-tag" id="ridOverlayCountBadge">577 Riddles</span>
+        </div>
+        <div id="ridOverlayGraceStatusBadge" style="display: none; align-items: center; justify-content: space-between; background: linear-gradient(135deg, rgba(234, 179, 8, 0.25), rgba(249, 115, 22, 0.25)); border: 1px solid rgba(234, 179, 8, 0.6); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #fef08a;">
+          <span>⚡ SPEED GRACE ACTIVE:</span>
+          <span id="ridOverlayGraceTimeText">5s (50 PTS Bonus)</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="ridOverlayCategoryFilter" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Category Filter</label>
+            <select id="ridOverlayCategoryFilter" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="ALL">All Categories (577)</option>
+              <option value="Classic Riddles">Classic Riddles</option>
+              <option value="What Am I?">What Am I?</option>
+              <option value="Wordplay & Puns">Wordplay &amp; Puns</option>
+              <option value="Everyday Objects">Everyday Objects</option>
+              <option value="Nature & Elements">Nature &amp; Elements</option>
+              <option value="Logic & Brain Teasers">Logic &amp; Brain Teasers</option>
+            </select>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="ridOverlayDifficultyFilter" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Difficulty Filter</label>
+            <select id="ridOverlayDifficultyFilter" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="ALL">All Difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <label for="ridOverlaySearchInput" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">🔍 Quick Search Riddle / Answer</label>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="text" id="ridOverlaySearchInput" placeholder="Filter by riddle text or answer..." style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 26px 6px 8px; font-size: 11px; outline: none; width: 100%; box-sizing: border-box;" />
+              <button id="ridOverlayBtnClearSearch" type="button" style="position: absolute; right: 5px; height: 18px; width: 18px; padding: 0; font-size: 10px; background: rgba(255,255,255,0.18); border: none; border-radius: 50%; color: #fff; cursor: pointer; display: none; align-items: center; justify-content: center;" title="Clear search">✕</button>
+            </div>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="ridOverlayRiddleSelect" style="font-size: 10px; color: var(--fg-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Select Riddle</label>
+              <span id="ridOverlayFilteredCountText" style="font-size: 10px; color: #c084fc; font-weight: 700;">577 available</span>
+            </div>
+            <select id="ridOverlayRiddleSelect" style="background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; width: 100%;">
+              <option value="">Loading riddles...</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button id="ridOverlayBtnLoadRiddle" class="ctrl-btn" style="background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; padding: 7px 10px; font-size: 11.5px;">
+            <span>🧙‍♂️</span><span>Load Riddle</span>
+          </button>
+          <button id="ridOverlayBtnRandomRiddle" class="ctrl-btn" style="background: linear-gradient(135deg, #ec4899, #db2777); color: #fff; padding: 7px 10px; font-size: 11.5px;">
+            <span>🎲</span><span>Random</span>
+          </button>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button id="ridOverlayBtnHint" class="ctrl-btn" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #facc15; padding: 6px 10px; font-size: 11px;">
+            <span>💡</span><span>Reveal Letter</span>
+          </button>
+          <button id="ridOverlayBtnToggleClue" class="ctrl-btn" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #38bdf8; padding: 6px 10px; font-size: 11px;">
+            <span>🔎</span><span>Toggle Clue</span>
+          </button>
         </div>
       </div>
 
@@ -261,19 +620,113 @@
         </div>
       </div>
 
-      <!-- 6. Leaderboard & Streak Reset Action Strip -->
-      <div class="reset-strip">
-        <div>
-          <div style="font-size:11px;font-weight:700;color:#fca5a5">Leaderboard &amp; Streak</div>
-          <div style="font-size:10px;color:var(--fg-muted)">Reset viewer points &amp; winning streak</div>
+      <!-- 5.5 Avatar Speech Bubble Messages -->
+      <div class="panel-card speech-card">
+        <div class="card-header">
+          <h3>💬 Avatar Speech Bubble Messages</h3>
+          <span class="card-tag">Header Talking Head</span>
         </div>
-        <button id="btnResetLeaderboard" class="btn-reset-cute">
-          <span>🔄</span>
-          <span>Reset All</span>
-        </button>
+        <div style="font-size: 11px; color: var(--fg-muted);">
+          Messages Ally speaks in the overlay header. Viewers see these cycle in real-time.
+        </div>
+        <div style="display: flex; gap: 6px;">
+          <input type="text" id="inputNewSpeechMsg" placeholder="New speech message..." style="flex: 1; min-width: 0; background: var(--card-inner); border: 1px solid var(--border-card); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 11px;" maxlength="100" />
+          <button id="btnAddSpeechMsg" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;">➕ Add</button>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; background: var(--card-inner); border-radius: 8px;">
+          <span style="font-size: 11px; color: var(--fg-muted);">Rotate every:</span>
+          <div style="display: flex; align-items: center; gap: 4px;">
+            <input type="number" id="inputSpeechCycleSeconds" min="3" max="120" value="8" style="width: 48px; background: rgba(0,0,0,0.4); border: 1px solid var(--border-card); color: #fff; border-radius: 4px; padding: 3px 6px; font-size: 11px; text-align: center;" />
+            <span style="font-size: 11px; color: var(--fg-muted);">s</span>
+            <button id="btnSaveCycleSeconds" style="background: #334155; color: #fff; border: none; border-radius: 4px; padding: 3px 8px; font-size: 10px; cursor: pointer;">Save</button>
+          </div>
+        </div>
+        <div id="speechMessagesList" style="display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto;"></div>
+      </div>
+
+      <!-- 5.6 Test Guess Simulator -->
+      <div class="panel-card simulate-card">
+        <div class="card-header">
+          <h3>💬 Test Guess Simulator</h3>
+          <span class="card-tag">Test Gameplay</span>
+        </div>
+        <div class="simulate-row">
+          <input type="text" id="inputSimulateGuess" placeholder="Test guess (e.g. B2, pineapple, pizza)" />
+          <button id="btnSimulateGuess" class="btn-simulate">Simulate</button>
+        </div>
+      </div>
+
+      <!-- 6. Leaderboard & Game Reset -->
+      <div class="panel-card reset-card">
+        <div class="card-header">
+          <h3>🏆 Leaderboard &amp; Reset</h3>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button id="btnResetLeaderboard" class="btn-reset-cute" style="justify-content:center;">
+            <span>🏆</span>
+            <span>Reset Leaderboard</span>
+          </button>
+          <button id="btnResetGame" class="btn-reset-cute" style="justify-content:center;">
+            <span>🔄</span>
+            <span>Reset Game &amp; Streak</span>
+          </button>
+        </div>
       </div>
 
     </aside>
+  </div>
+
+  <!-- Stream Set Up Modal -->
+  <div id="streamSetupModal" class="stream-setup-backdrop" style="display:none" role="dialog" aria-modal="true" aria-labelledby="streamSetupTitle">
+    <div class="stream-setup-modal">
+      <div class="stream-setup-header">
+        <div>
+          <h2 id="streamSetupTitle">📡 Stream Set Up</h2>
+          <div class="stream-setup-sub">
+            OBS Browser Source URLs (<span id="streamSetupEnvBadge">Local</span>)
+          </div>
+        </div>
+        <button id="btnCloseStreamSetup" class="stream-setup-close" title="Close">✕</button>
+      </div>
+
+      <div class="stream-setup-list">
+        <div class="stream-setup-row">
+          <div class="stream-setup-label">
+            <span>📺 Main Game Overlay</span>
+            <span class="stream-setup-meta">1080 × 1920 (9:16 Portrait)</span>
+          </div>
+          <div class="stream-setup-url-bar">
+            <code id="setupUrlOverlay"></code>
+            <button class="btn-setup-copy" data-target="setupUrlOverlay" title="Copy URL">📋 Copy</button>
+            <a id="setupOpenOverlay" href="/overlay" target="_blank" class="btn-setup-open" title="Open in browser">↗</a>
+          </div>
+        </div>
+
+        <div class="stream-setup-row">
+          <div class="stream-setup-label">
+            <span>🎵 Spotify Overlay</span>
+            <span class="stream-setup-meta">Winamp Now Playing + Queue</span>
+          </div>
+          <div class="stream-setup-url-bar">
+            <code id="setupUrlSpotify"></code>
+            <button class="btn-setup-copy" data-target="setupUrlSpotify" title="Copy URL">📋 Copy</button>
+            <a id="setupOpenSpotify" href="/spotify" target="_blank" class="btn-setup-open" title="Open in browser">↗</a>
+          </div>
+        </div>
+
+        <div class="stream-setup-row">
+          <div class="stream-setup-label">
+            <span>🖼️ Slideshow Overlay</span>
+            <span class="stream-setup-meta">1080 × 220 Stream Banner</span>
+          </div>
+          <div class="stream-setup-url-bar">
+            <code id="setupUrlSlideshow"></code>
+            <button class="btn-setup-copy" data-target="setupUrlSlideshow" title="Copy URL">📋 Copy</button>
+            <a id="setupOpenSlideshow" href="/slideshow" target="_blank" class="btn-setup-open" title="Open in browser">↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Toast Notification -->
