@@ -54,6 +54,13 @@ const spRoleLabelMax = document.getElementById("spRoleLabelMax");
 const btnSaveRolePermissions = document.getElementById("btnSaveRolePermissions");
 
 const THEMES = [
+  { id: "mini-winamp", name: "Minimal Winamp Bar", desc: "Ultra-clean compact bar: live green EQ, song title & play bar", kind: "mini-winamp" },
+  { id: "mini-ipod-silver", name: "Minimal Silver Wheel", desc: "Ultra-clean compact silver bar: mini wheel, song title & blue play bar", kind: "mini-ipod-silver" },
+  { id: "mini-ipod-dark", name: "Minimal Dark & Red", desc: "Ultra-clean obsidian bar: crimson wheel, song title & red play bar", kind: "mini-ipod-dark" },
+  { id: "mini-wmp-xp", name: "Minimal XP Metallic", desc: "Ultra-clean silver-blue bar: live EQ, song title & lime play bar", kind: "mini-wmp-xp" },
+  { id: "mini-wmp-aero", name: "Minimal Aero Glass", desc: "Ultra-clean dark glass bar: album cover, song title & sapphire play bar", kind: "mini-wmp-aero" },
+  { id: "mini-walkman", name: "Minimal Walkman Cassette", desc: "Ultra-clean retro bar: spinning tape reels, song title & amber play bar", kind: "mini-walkman" },
+
   { id: "winamp", name: "Winamp Classic", desc: "Classic green Winamp chassis with equalizer & playlist", kind: "winamp", color: "#29f24d", bar: "#1d4ed8" },
   { id: "winamp-blue", name: "Winamp Electric Blue", desc: "Deep navy Winamp chassis with ice-blue LCD & glow", kind: "winamp", color: "#38bdf8", bar: "#0369a1" },
   { id: "winamp-purple", name: "Winamp Cyber Purple", desc: "Dark violet Winamp chassis with neon purple LCD", kind: "winamp", color: "#c084fc", bar: "#6d28d9" },
@@ -103,6 +110,57 @@ function showToast(msg) {
 }
 
 function buildMiniPreview(t) {
+  if (t.kind === "mini-winamp") {
+    return `
+      <div style="width:100%;max-width:196px;background:#181c24;border:1.5px solid #4b5563;border-radius:6px;padding:7px 9px;display:flex;align-items:center;gap:8px;font-family:monospace">
+        <div class="mini-eq" style="background:#090d14;padding:3px;border-radius:4px"><span style="height:7px;background:#29f24d"></span><span style="height:13px;background:#29f24d"></span><span style="height:9px;background:#29f24d"></span></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:9px;font-weight:800;color:#29f24d">BLINDING LIGHTS</div>
+          <div style="height:4px;background:#090d14;border-radius:4px;margin-top:5px;overflow:hidden"><div style="width:65%;height:100%;background:#29f24d"></div></div>
+        </div>
+      </div>`;
+  }
+  if (t.kind === "mini-ipod-silver" || t.kind === "mini-ipod-dark") {
+    const dark = t.kind === "mini-ipod-dark";
+    return `
+      <div style="width:100%;max-width:196px;background:${dark ? "linear-gradient(180deg,#1f2937,#09090b)" : "linear-gradient(180deg,#f1f5f9,#cbd5e1)"};border:1.5px solid ${dark ? "#3f3f46" : "#94a3b8"};border-radius:12px;padding:7px 9px;display:flex;align-items:center;gap:8px">
+        <div style="width:26px;height:26px;border-radius:50%;background:${dark ? "#dc2626" : "#fff"};display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:9px;height:9px;border-radius:50%;background:${dark ? "#18181b" : "#cbd5e1"}"></div></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:9px;font-weight:800;color:${dark ? "#fff" : "#0f172a"}">Blinding Lights</div>
+          <div style="height:4px;background:${dark ? "#27272a" : "#94a3b8"};border-radius:4px;margin-top:5px;overflow:hidden"><div style="width:65%;height:100%;background:${dark ? "#ef4444" : "#2563eb"}"></div></div>
+        </div>
+      </div>`;
+  }
+  if (t.kind === "mini-wmp-xp") {
+    return `
+      <div style="width:100%;max-width:196px;background:linear-gradient(180deg,#eef2f7,#94a3b8);border:1.5px solid #475569;border-radius:14px;padding:7px 9px;display:flex;align-items:center;gap:8px">
+        <div class="mini-eq" style="background:#071426;padding:3px;border-radius:4px"><span style="height:8px;background:#a3e635"></span><span style="height:13px;background:#38bdf8"></span><span style="height:10px;background:#a3e635"></span></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:9px;font-weight:800;color:#0f172a">Blinding Lights</div>
+          <div style="height:4px;background:#0f172a;border-radius:4px;margin-top:5px;overflow:hidden"><div style="width:65%;height:100%;background:linear-gradient(90deg,#2563eb,#a3e635)"></div></div>
+        </div>
+      </div>`;
+  }
+  if (t.kind === "mini-wmp-aero") {
+    return `
+      <div style="width:100%;max-width:196px;background:linear-gradient(135deg,#0b162a,#030712);border:1.5px solid rgba(56,189,248,0.5);border-radius:10px;padding:7px 9px;display:flex;align-items:center;gap:8px">
+        <div style="width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#0ea5e9,#1d4ed8);flex-shrink:0"></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:9px;font-weight:800;color:#fff">Blinding Lights</div>
+          <div style="height:4px;background:rgba(56,189,248,0.2);border-radius:4px;margin-top:5px;overflow:hidden"><div style="width:65%;height:100%;background:#38bdf8"></div></div>
+        </div>
+      </div>`;
+  }
+  if (t.kind === "mini-walkman") {
+    return `
+      <div style="width:100%;max-width:196px;background:linear-gradient(135deg,#1d3b66,#0f2138);border:1.5px solid #47688d;border-radius:8px;padding:7px 9px;display:flex;align-items:center;gap:8px">
+        <div style="display:flex;gap:3px;background:#091322;padding:4px;border-radius:5px"><div class="mini-reel" style="width:12px;height:12px"></div><div class="mini-reel" style="width:12px;height:12px"></div></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:9px;font-weight:800;color:#fff">Blinding Lights</div>
+          <div style="height:4px;background:#091322;border-radius:4px;margin-top:5px;overflow:hidden"><div style="width:65%;height:100%;background:#f97316"></div></div>
+        </div>
+      </div>`;
+  }
   if (t.kind === "winamp") {
     return `
       <div class="mini-winamp">

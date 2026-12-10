@@ -410,9 +410,7 @@
       "JACKET",
       "GLOVES",
       "SNOWMAN",
-      "BLIZZARD",
-      "FROST",
-      "SOLSTICE"
+      "BLIZZARD"
     ]
   },
   {
@@ -426,9 +424,7 @@
       "POPSICLE",
       "SUNGLASSES",
       "VACATION",
-      "HEAT",
-      "SUNNY",
-      "OLYMPICS"
+      "HEAT"
     ]
   },
   {
@@ -442,9 +438,7 @@
       "DRUMS",
       "MELODY",
       "HEADPHONES",
-      "SINGER",
-      "INSTRUMENT",
-      "VIDEOS"
+      "SINGER"
     ]
   },
   {
@@ -458,9 +452,7 @@
       "HEADSET",
       "JOYSTICK",
       "AVATAR",
-      "QUEST",
-      "ARCADE",
-      "CASINO"
+      "QUEST"
     ]
   },
   {
@@ -474,9 +466,7 @@
       "WATERING",
       "SEEDS",
       "SHOVEL",
-      "BUTTERFLY",
-      "BLOSSOM",
-      "BOTANIC"
+      "BUTTERFLY"
     ]
   },
   {
@@ -490,9 +480,7 @@
       "RING",
       "BOUQUET",
       "DRESS",
-      "CHAMPAGNE",
-      "BRIDAL",
-      "GOWN"
+      "CHAMPAGNE"
     ]
   },
   {
@@ -506,9 +494,7 @@
       "SWORD",
       "COMPASS",
       "SHIP",
-      "EYEPATCH",
-      "BLACKBEARD",
-      "PIRACY"
+      "EYEPATCH"
     ]
   },
   {
@@ -522,9 +508,7 @@
       "PRESCRIPTION",
       "CHART",
       "MASK",
-      "THERMOMETER",
-      "STETHOSCOPE",
-      "CAUSA"
+      "THERMOMETER"
     ]
   },
   {
@@ -538,9 +522,7 @@
       "HELMET",
       "LADDER",
       "HYDRANT",
-      "ENGINE",
-      "PARAMEDIC",
-      "FIREHOUSE"
+      "ENGINE"
     ]
   },
   {
@@ -554,9 +536,7 @@
       "CRUISER",
       "UNIFORM",
       "WHISTLE",
-      "OFFICER",
-      "SIREN",
-      "POLICING"
+      "OFFICER"
     ]
   },
   {
@@ -570,9 +550,7 @@
       "BAGEL",
       "FLOUR",
       "DONUT",
-      "PASTRY",
-      "PASTRIES",
-      "LOAVES"
+      "PASTRY"
     ]
   },
   {
@@ -586,9 +564,7 @@
       "SEAWEED",
       "WASABI",
       "CHOPSTICKS",
-      "TUNA",
-      "SASHIMI",
-      "TEMPURA"
+      "TUNA"
     ]
   },
   {
@@ -602,9 +578,7 @@
       "GUACAMOLE",
       "SALSA",
       "NACHOS",
-      "TORTILLA",
-      "TAMALE",
-      "CHILI"
+      "TORTILLA"
     ]
   },
   {
@@ -618,9 +592,7 @@
       "CHARCOAL",
       "STEAK",
       "BRISKET",
-      "SMOKE",
-      "SMOKER",
-      "BARBEQUE"
+      "SMOKE"
     ]
   },
   {
@@ -634,9 +606,7 @@
       "SWEET",
       "DARK",
       "CARAMEL",
-      "FUDGE",
-      "TRUFFLE",
-      "HAZELNUT"
+      "FUDGE"
     ]
   },
   {
@@ -650,9 +620,7 @@
       "RAINCOAT",
       "THUNDER",
       "LIGHTNING",
-      "BOOTS",
-      "DOWNPOUR",
-      "DOWNCOME"
+      "BOOTS"
     ]
   },
   {
@@ -661,14 +629,12 @@
     "emoji": "🎡",
     "category": "Entertainment",
     "words": [
-      "ROLLERCOASTER",
+      "ROLLER COASTER",
       "FERRIS",
       "CAROUSEL",
       "TICKETS",
       "COTTON",
-      "GAMES",
-      "COASTER",
-      "FUNFAIR"
+      "GAMES"
     ]
   },
   {
@@ -682,9 +648,7 @@
       "WORKOUT",
       "TRAINER",
       "LOCKER",
-      "BARBELL",
-      "SAUNA",
-      "KICKBOXING"
+      "BARBELL"
     ]
   },
   {
@@ -698,9 +662,7 @@
       "DIVING",
       "CHLORINE",
       "SWIMSUIT",
-      "LANES",
-      "NATATORIUM",
-      "POOLHOUSE"
+      "LANES"
     ]
   },
   {
@@ -714,9 +676,7 @@
       "DETERGENT",
       "BASKET",
       "FOLDING",
-      "IRON",
-      "IRONING",
-      "MORTUARY"
+      "IRON"
     ]
   },
   {
@@ -730,9 +690,7 @@
       "WRENCH",
       "PLIERS",
       "NAILS",
-      "DRILL",
-      "MACINTOSH",
-      "TOOLKIT"
+      "DRILL"
     ]
   },
   {
@@ -746,9 +704,7 @@
       "FLASH",
       "TRIPOD",
       "PORTRAIT",
-      "SHUTTER",
-      "FILMING",
-      "WRAPPED"
+      "SHUTTER"
     ]
   },
   {
@@ -762,9 +718,7 @@
       "HOOK",
       "LURE",
       "BOAT",
-      "NET",
-      "ANGLER",
-      "TRAWLER"
+      "NET"
     ]
   },
   {
@@ -778,9 +732,7 @@
       "PALETTE",
       "EASEL",
       "ACRYLIC",
-      "GALLERY",
-      "WATERCOLOR",
-      "GOGH"
+      "GALLERY"
     ]
   },
   {
@@ -794,9 +746,7 @@
       "HAT",
       "CARDS",
       "ILLUSION",
-      "CAPE",
-      "TRICK",
-      "XANTH"
+      "CAPE"
     ]
   },
   {
@@ -810,9 +760,7 @@
       "DUNES",
       "OASIS",
       "SUNSHINE",
-      "LIZARD",
-      "MOJAVE",
-      "SCRUB"
+      "LIZARD"
     ]
   },
   {
@@ -826,9 +774,7 @@
       "CORAL",
       "WHALE",
       "JELLYFISH",
-      "SUBMARINE",
-      "TIDE",
-      "MERIDIAN"
+      "SUBMARINE"
     ]
   },
   {
@@ -842,9 +788,7 @@
       "DEER",
       "RIVER",
       "PINECONE",
-      "TRAIL",
-      "TIMBER",
-      "WILDLIFE"
+      "TRAIL"
     ]
   },
   {
@@ -858,9 +802,7 @@
       "TELESCOPE",
       "ASTRONOMY",
       "COMET",
-      "AURORA",
-      "NIGHTSCAPE",
-      "AIRSCAPE"
+      "AURORA"
     ]
   },
   {
@@ -874,9 +816,7 @@
       "ERUPTION",
       "ASH",
       "CRATER",
-      "ROCKS",
-      "ERUPTIVE",
-      "ERUPT"
+      "ROCKS"
     ]
   },
   {
@@ -890,9 +830,7 @@
       "JUGGLER",
       "TRAPEZE",
       "TENT",
-      "POPCORN",
-      "RINGMASTER",
-      "BARNUM"
+      "POPCORN"
     ]
   },
   {
@@ -906,9 +844,7 @@
       "HERBAL",
       "HONEY",
       "SAUCER",
-      "LEMON",
-      "FOUR",
-      "FIVE"
+      "LEMON"
     ]
   },
   {
@@ -922,9 +858,7 @@
       "VILLAIN",
       "POWERS",
       "COSTUME",
-      "SHIELD",
-      "MARVEL",
-      "COMICS"
+      "SHIELD"
     ]
   },
   {
@@ -938,9 +872,7 @@
       "MYSTERY",
       "FINGERPRINT",
       "SUSPECT",
-      "NOTEBOOK",
-      "POIROT",
-      "SHERLOCK"
+      "NOTEBOOK"
     ]
   },
   {
@@ -954,9 +886,7 @@
       "MAILBOX",
       "PACKAGE",
       "POSTMAN",
-      "LETTER",
-      "POSTIQUE",
-      "POSTHOUSE"
+      "LETTER"
     ]
   },
   {
@@ -970,9 +900,7 @@
       "SHAMPOO",
       "STYLING",
       "MIRROR",
-      "COMB",
-      "ALIT",
-      "TUILERIES"
+      "COMB"
     ]
   },
   {
@@ -986,9 +914,7 @@
       "TOOTHBRUSH",
       "BRACES",
       "CAVITY",
-      "CHAIR",
-      "HYGIENIST",
-      "DENTAL"
+      "CHAIR"
     ]
   },
   {
@@ -1002,9 +928,7 @@
       "SNACKS",
       "MAPS",
       "GAS",
-      "SCENIC",
-      "RANDONNE",
-      "RANGE"
+      "SCENIC"
     ]
   },
   {
@@ -1018,9 +942,7 @@
       "TRACKS",
       "CONDUCTOR",
       "CARRIAGE",
-      "PLATFORM",
-      "RAILS",
-      "DERAILED"
+      "PLATFORM"
     ]
   },
   {
@@ -1034,9 +956,7 @@
       "MOAT",
       "KNIGHT",
       "TOWER",
-      "THRONE",
-      "DUNGEON",
-      "MOTTE"
+      "THRONE"
     ]
   },
   {
@@ -1050,9 +970,7 @@
       "TEE",
       "GREEN",
       "CADDIE",
-      "FAIRWAY",
-      "SOFTBALL",
-      "COURSE"
+      "FAIRWAY"
     ]
   },
   {
@@ -1066,9 +984,7 @@
       "SERVE",
       "MATCH",
       "COURT",
-      "VOLLEY",
-      "CROQUET",
-      "RACQUET"
+      "VOLLEY"
     ]
   },
   {
@@ -1082,9 +998,7 @@
       "STRIKE",
       "SPARE",
       "LANE",
-      "SHOES",
-      "TENPIN",
-      "ALLEYS"
+      "SHOES"
     ]
   },
   {
@@ -1098,9 +1012,7 @@
       "RAMP",
       "HELMET",
       "GRIND",
-      "OLLIE",
-      "THRASHER",
-      "MULLEN"
+      "OLLIE"
     ]
   },
   {
@@ -1114,9 +1026,7 @@
       "SLOPES",
       "POLES",
       "CHALET",
-      "SNOWBOARD",
-      "SKIFIELD",
-      "SKIING"
+      "SNOWBOARD"
     ]
   },
   {
@@ -1130,9 +1040,7 @@
       "CRIB",
       "PACIFIER",
       "STROLLER",
-      "RATTLE",
-      "BOOMER",
-      "BABIES"
+      "RATTLE"
     ]
   },
   {
@@ -1146,9 +1054,7 @@
       "GRASS",
       "FRUIT",
       "LEMONADE",
-      "BLANKET",
-      "TABLES",
-      "PLAYGROUND"
+      "BLANKET"
     ]
   },
   {
@@ -1162,9 +1068,7 @@
       "AQUARIUM",
       "COLLAR",
       "LEASH",
-      "TREATS",
-      "FOODSTORE",
-      "TOYSHOP"
+      "TREATS"
     ]
   },
   {
@@ -1178,9 +1082,7 @@
       "TESTTUBE",
       "CHEMISTRY",
       "COAT",
-      "FORMULA",
-      "LABORATORY",
-      "SCIENTIST"
+      "FORMULA"
     ]
   },
   {
@@ -1194,9 +1096,7 @@
       "COUNTDOWN",
       "CONFETTI",
       "RESOLUTION",
-      "CHEERS",
-      "EPOCH",
-      "PERIOD"
+      "CHEERS"
     ]
   },
   {
@@ -1210,9 +1110,7 @@
       "CUPID",
       "CHOCOLATE",
       "CARD",
-      "ROMANCE",
-      "PROTEUS",
-      "SILVIA"
+      "ROMANCE"
     ]
   },
   {
@@ -1226,9 +1124,7 @@
       "GRAVY",
       "CRANBERRY",
       "STUFFING",
-      "FEAST",
-      "PARADE",
-      "DINNER"
+      "FEAST"
     ]
   },
   {
@@ -1242,9 +1138,7 @@
       "POKER",
       "CHIPS",
       "SLOTS",
-      "DEALER",
-      "JACKPOT",
-      "ROYALE"
+      "DEALER"
     ]
   },
   {
@@ -1258,9 +1152,7 @@
       "ORANGE",
       "GRAPES",
       "STRAWBERRY",
-      "MANGO",
-      "FRUITCAKE",
-      "FRUITINESS"
+      "MANGO"
     ]
   },
   {
@@ -1274,9 +1166,7 @@
       "SPINACH",
       "POTATO",
       "CUCUMBER",
-      "ONION",
-      "CARROTS",
-      "ZUCCHINI"
+      "ONION"
     ]
   },
   {
@@ -1290,9 +1180,7 @@
       "TURBULENCE",
       "ATTENDANT",
       "WINGS",
-      "COCKPIT",
-      "OVERBOOK",
-      "PATTERN"
+      "COCKPIT"
     ]
   },
   {
@@ -1306,9 +1194,7 @@
       "TOKEN",
       "COMMUTE",
       "ESCALATOR",
-      "SCHEDULE",
-      "STILE",
-      "STOP"
+      "SCHEDULE"
     ]
   },
   {
@@ -1322,9 +1208,7 @@
       "PORT",
       "ANCHOR",
       "CAPTAIN",
-      "OCEAN",
-      "CITYSHIP",
-      "HOTEL"
+      "OCEAN"
     ]
   },
   {
@@ -1338,9 +1222,7 @@
       "PRINTER",
       "KEYBOARD",
       "STAPLER",
-      "EMAIL",
-      "DESKWORK",
-      "TASKWORK"
+      "EMAIL"
     ]
   },
   {
@@ -1354,9 +1236,7 @@
       "OXYGEN",
       "GRAVITY",
       "MISSION",
-      "SHUTTLE",
-      "ALDRIN",
-      "DEKE"
+      "SHUTTLE"
     ]
   },
   {
@@ -1370,9 +1250,7 @@
       "ENGINE",
       "OIL",
       "BRAKES",
-      "BATTERY",
-      "LOANER",
-      "LABOR"
+      "BATTERY"
     ]
   },
   {
@@ -1386,9 +1264,7 @@
       "DESIGNER",
       "OUTFIT",
       "ACCESSORIES",
-      "LIGHTS",
-      "MODELING",
-      "WEAR"
+      "LIGHTS"
     ]
   },
   {
@@ -1402,9 +1278,7 @@
       "NECKLACE",
       "BRACELET",
       "EARRINGS",
-      "SILVER",
-      "JEWELERS",
-      "JEWELER"
+      "SILVER"
     ]
   },
   {
@@ -1418,9 +1292,7 @@
       "WATER",
       "SPONGE",
       "SHINE",
-      "VACUUM",
-      "CARWASHING",
-      "MITTER"
+      "VACUUM"
     ]
   },
   {
@@ -1434,9 +1306,7 @@
       "PARK",
       "TREATS",
       "BARK",
-      "FETCH",
-      "DOGCART",
-      "WORKDOG"
+      "FETCH"
     ]
   },
   {
@@ -1450,9 +1320,7 @@
       "YARN",
       "PURR",
       "WHISKERS",
-      "CATNIP",
-      "FAMILY",
-      "LICK"
+      "CATNIP"
     ]
   },
   {
@@ -1466,9 +1334,7 @@
       "FARE",
       "STREETS",
       "TRAFFIC",
-      "RECEIPT",
-      "JITNEY",
-      "TAXIMETER"
+      "RECEIPT"
     ]
   },
   {
@@ -1482,9 +1348,7 @@
       "SWEATER",
       "HARVEST",
       "CIDER",
-      "WIND",
-      "DALL",
-      "FALLS"
+      "WIND"
     ]
   },
   {
@@ -1498,9 +1362,7 @@
       "BIRDS",
       "BEES",
       "RAINBOW",
-      "TULIPS",
-      "LILAC",
-      "TULIP"
+      "TULIPS"
     ]
   },
   {
@@ -1514,9 +1376,7 @@
       "DRIVETHRU",
       "COMBO",
       "STRAW",
-      "SAUCE",
-      "FASTFOOD",
-      "FASTGANG"
+      "SAUCE"
     ]
   },
   {
@@ -1530,9 +1390,7 @@
       "MACARON",
       "ECLAIR",
       "PUDDING",
-      "TART",
-      "MENU",
-      "BISTRO"
+      "TART"
     ]
   },
   {
@@ -1546,9 +1404,7 @@
       "SPARKS",
       "SMORE",
       "GUITAR",
-      "STORY",
-      "EERIE",
-      "EMBER"
+      "STORY"
     ]
   },
   {
@@ -1562,9 +1418,7 @@
       "TOKENS",
       "RULES",
       "TURN",
-      "WINNER",
-      "BOARDGAME",
-      "GAMEBOARD"
+      "WINNER"
     ]
   },
   {
@@ -1578,9 +1432,7 @@
       "OXYGEN",
       "CORAL",
       "REEF",
-      "FISH",
-      "AQUALUNG",
-      "SNORKEL"
+      "FISH"
     ]
   },
   {
@@ -1594,9 +1446,7 @@
       "STAGE",
       "SONGS",
       "APPLAUSE",
-      "SPOTLIGHT",
-      "AMATEUR",
-      "MIKE"
+      "SPOTLIGHT"
     ]
   },
   {
@@ -1610,25 +1460,7 @@
       "JELLY",
       "MILK",
       "SUGAR",
-      "ICE",
-      "DRINK",
-      "BLACK"
-    ]
-  },
-  {
-    "id": "p-102",
-    "topic": "AMUSEMENT PARK",
-    "emoji": "🎢",
-    "category": "Entertainment",
-    "words": [
-      "ROLLERCOASTER",
-      "CAROUSEL",
-      "COTTONCANDY",
-      "FERRISWHEEL",
-      "TICKET",
-      "ARCADE",
-      "COASTER",
-      "FUNFAIR"
+      "ICE"
     ]
   },
   {
@@ -1642,9 +1474,7 @@
       "SKELETON",
       "CREAK",
       "DARKNESS",
-      "SCREAM",
-      "SPOOKHOUSE",
-      "HELLHOUSE"
+      "SCREAM"
     ]
   },
   {
@@ -1658,9 +1488,7 @@
       "HONEY",
       "STALLS",
       "ORGANIC",
-      "BASKET",
-      "FISHMARKET",
-      "FARMLAND"
+      "BASKET"
     ]
   },
   {
@@ -1671,28 +1499,10 @@
     "words": [
       "JOYSTICK",
       "TOKENS",
-      "PACMAN",
+      "PAC MAN",
       "PINBALL",
-      "HIGHSCORE",
-      "CABINET",
-      "NEON",
-      "COIN"
-    ]
-  },
-  {
-    "id": "p-106",
-    "topic": "ROAD TRIP",
-    "emoji": "🚗",
-    "category": "Travel",
-    "words": [
-      "HIGHWAY",
-      "PLAYLIST",
-      "SNACKS",
-      "MAP",
-      "MOTEL",
-      "SUNSET",
-      "RANDONNE",
-      "RANGE"
+      "HIGH SCORE",
+      "CABINET"
     ]
   },
   {
@@ -1706,9 +1516,7 @@
       "CLEANING",
       "BRACES",
       "CAVITY",
-      "MIRROR",
-      "DENTISTRY",
-      "ENDODONTIA"
+      "MIRROR"
     ]
   },
   {
@@ -1722,9 +1530,7 @@
       "WAVEPOOL",
       "TUBE",
       "LIFEGUARD",
-      "SWIMSUIT",
-      "OASIS",
-      "LORD"
+      "SWIMSUIT"
     ]
   },
   {
@@ -1738,25 +1544,7 @@
       "BARK",
       "TREATS",
       "RESCUE",
-      "CUDDLE",
-      "FETCH",
-      "NESTLE"
-    ]
-  },
-  {
-    "id": "p-110",
-    "topic": "POST OFFICE",
-    "emoji": "📦",
-    "category": "Everyday",
-    "words": [
-      "PARCEL",
-      "STAMP",
-      "ENVELOPE",
-      "MAILBOX",
-      "TRACKING",
-      "POSTCARD",
-      "POSTIQUE",
-      "POSTHOUSE"
+      "CUDDLE"
     ]
   },
   {
@@ -1770,9 +1558,7 @@
       "DOME",
       "GALAXY",
       "PLANET",
-      "STARGAZING",
-      "PROJECTOR",
-      "ORRERY"
+      "STARGAZING"
     ]
   },
   {
@@ -1786,9 +1572,7 @@
       "RINGMASTER",
       "TIGHTROPE",
       "CLOWN",
-      "POPCORN",
-      "TENTLIKE",
-      "TENTING"
+      "POPCORN"
     ]
   },
   {
@@ -1802,9 +1586,7 @@
       "CANVAS",
       "EASEL",
       "EXHIBIT",
-      "FRAMES",
-      "ARTROOM",
-      "SHOWROOM"
+      "FRAMES"
     ]
   },
   {
@@ -1818,9 +1600,7 @@
       "PINS",
       "SHOES",
       "GUTTER",
-      "LANE",
-      "LANES",
-      "POOLHALL"
+      "LANE"
     ]
   },
   {
@@ -1834,9 +1614,7 @@
       "STEAMER",
       "SHUMAI",
       "TEAPOT",
-      "CHOPSTICKS",
-      "SUBGUM",
-      "CAIXIN"
+      "CHOPSTICKS"
     ]
   },
   {
@@ -1850,9 +1628,7 @@
       "GLIDE",
       "SPIN",
       "MITTENS",
-      "FROST",
-      "SKATE",
-      "ICEBOATING"
+      "FROST"
     ]
   },
   {
@@ -1866,9 +1642,7 @@
       "TOPHAT",
       "ILLUSION",
       "DECK",
-      "CAPE",
-      "POOF",
-      "BOOK"
+      "CAPE"
     ]
   },
   {
@@ -1882,9 +1656,7 @@
       "SHAMPOO",
       "COLOR",
       "MIRROR",
-      "COMB",
-      "SHOP",
-      "BOOKSHOP"
+      "COMB"
     ]
   },
   {
@@ -1898,9 +1670,7 @@
       "SAUNA",
       "CUCUMBER",
       "FACIAL",
-      "CANDLE",
-      "MANICURE",
-      "PEEL"
+      "CANDLE"
     ]
   },
   {
@@ -1914,9 +1684,7 @@
       "EGG",
       "NORI",
       "CHASHU",
-      "BOWL",
-      "IPPUDO",
-      "TSUKEMEN"
+      "BOWL"
     ]
   },
   {
@@ -1930,9 +1698,7 @@
       "BLACKJACK",
       "CHIPS",
       "JACKPOT",
-      "CARDS",
-      "HALLOWEEN",
-      "FUNDRAISER"
+      "CARDS"
     ]
   },
   {
@@ -1946,9 +1712,7 @@
       "BLANKET",
       "DIAPER",
       "PACIFIER",
-      "LULLABY",
-      "CRADLE",
-      "WAHS"
+      "LULLABY"
     ]
   },
   {
@@ -1962,25 +1726,7 @@
       "CORAL",
       "DOLPHIN",
       "TUNNEL",
-      "TANK",
-      "OCEANARIUM",
-      "ORCA"
-    ]
-  },
-  {
-    "id": "p-124",
-    "topic": "PHOTOGRAPHY",
-    "emoji": "📷",
-    "category": "Hobbies",
-    "words": [
-      "CAMERA",
-      "LENS",
-      "TRIPOD",
-      "FLASH",
-      "PORTRAIT",
-      "SHUTTER",
-      "FILMING",
-      "WRAPPED"
+      "TANK"
     ]
   },
   {
@@ -1994,9 +1740,7 @@
       "WAX",
       "WAVE",
       "BARREL",
-      "TIDE",
-      "HOOK",
-      "HOOKING"
+      "TIDE"
     ]
   },
   {
@@ -2010,9 +1754,7 @@
       "FAIRWAY",
       "BUNKER",
       "GREENS",
-      "CART",
-      "LINKS",
-      "GREEN"
+      "CART"
     ]
   },
   {
@@ -2026,9 +1768,7 @@
       "TRUFFLE",
       "CARAMEL",
       "WRAPPER",
-      "MOLD",
-      "EPIC",
-      "SNAKE"
+      "MOLD"
     ]
   },
   {
@@ -2042,9 +1782,7 @@
       "COMPASS",
       "BOOTS",
       "CANOPY",
-      "PINE",
-      "WALK",
-      "RAMBLE"
+      "PINE"
     ]
   },
   {
@@ -2058,9 +1796,7 @@
       "GUACAMOLE",
       "LIME",
       "TORTILLA",
-      "CARNITAS",
-      "BURRITO",
-      "GUAJOLOTA"
+      "CARNITAS"
     ]
   },
   {
@@ -2074,9 +1810,7 @@
       "TURRET",
       "DUNGEON",
       "DRAWBRIDGE",
-      "THRONE",
-      "KENILWORTH",
-      "RUIN"
+      "THRONE"
     ]
   },
   {
@@ -2090,9 +1824,7 @@
       "DETERGENT",
       "BASKET",
       "FOLDING",
-      "BLEACH",
-      "NIVEA",
-      "LULLABIES"
+      "BLEACH"
     ]
   },
   {
@@ -2106,9 +1838,7 @@
       "TURNTABLE",
       "ALBUM",
       "SLEEVE",
-      "GROOVE",
-      "OLDIE",
-      "ANTIQUE"
+      "GROOVE"
     ]
   },
   {
@@ -2122,9 +1852,7 @@
       "KILN",
       "GLAZE",
       "VASE",
-      "SCULPT",
-      "EWER",
-      "POTTED"
+      "SCULPT"
     ]
   },
   {
@@ -2138,9 +1866,7 @@
       "CHEST",
       "PARROT",
       "DUBLEON",
-      "ANCHOR",
-      "BONES",
-      "KIDD"
+      "ANCHOR"
     ]
   },
   {
@@ -2154,9 +1880,7 @@
       "RIBBON",
       "VASE",
       "BOUQUET",
-      "PETALS",
-      "FLORISTS",
-      "FLORISTRY"
+      "PETALS"
     ]
   },
   {
@@ -2170,9 +1894,7 @@
       "STACK",
       "BERRIES",
       "FLIP",
-      "BATTER",
-      "PANCAKES",
-      "PANCAKED"
+      "BATTER"
     ]
   },
   {
@@ -2184,11 +1906,9 @@
       "NOTEBOOK",
       "STICKERS",
       "HIGHLIGHTER",
-      "WASHITAPE",
+      "WASHI TAPE",
       "PENS",
-      "ERASER",
-      "REAM",
-      "NOTEPAPER"
+      "ERASER"
     ]
   },
   {
@@ -2202,9 +1922,7 @@
       "KETTLE",
       "JASMINE",
       "CUP",
-      "LEAVES",
-      "TSUKUBAI",
-      "BANCHA"
+      "LEAVES"
     ]
   },
   {
@@ -2218,9 +1936,7 @@
       "PROTEIN",
       "LOCKER",
       "SQUAT",
-      "TOWEL",
-      "ACTIVE",
-      "EXERCISING"
+      "TOWEL"
     ]
   },
   {
@@ -2234,9 +1950,7 @@
       "GRIND",
       "HELMET",
       "HALFPIPE",
-      "DECK",
-      "SKATESHOP",
-      "PLAYPARK"
+      "DECK"
     ]
   },
   {
@@ -2250,9 +1964,7 @@
       "SAW",
       "TIMBER",
       "SANDPAPER",
-      "WORKBENCH",
-      "LATHE",
-      "PLANE"
+      "WORKBENCH"
     ]
   },
   {
@@ -2266,9 +1978,7 @@
       "WATERCAN",
       "COMPOST",
       "PRUNING",
-      "GLOVES",
-      "SOIL",
-      "WEED"
+      "GLOVES"
     ]
   },
   {
@@ -2282,9 +1992,7 @@
       "MINERALS",
       "STEAM",
       "YUKATA",
-      "WOODEN",
-      "OFFSEN",
-      "AIKIDO"
+      "WOODEN"
     ]
   },
   {
@@ -2298,9 +2006,7 @@
       "TAIL",
       "SKY",
       "BREEZE",
-      "FLIGHT",
-      "BALLOONING",
-      "PARAKITE"
+      "FLIGHT"
     ]
   },
   {
@@ -2314,25 +2020,7 @@
       "CONSTELLATION",
       "ORBIT",
       "ECLIPSE",
-      "COMET",
-      "MOON",
-      "NOVA"
-    ]
-  },
-  {
-    "id": "p-146",
-    "topic": "PET SHOP",
-    "emoji": "🐹",
-    "category": "Pets",
-    "words": [
-      "HAMSTER",
-      "AQUARIUM",
-      "KIBBLE",
-      "CAGE",
-      "TOYS",
-      "BEDDING",
-      "FOODSTORE",
-      "TOYSHOP"
+      "COMET"
     ]
   },
   {
@@ -2346,9 +2034,7 @@
       "CLAPPERBOARD",
       "CURTAIN",
       "HOLLYWOOD",
-      "REDCARPET",
-      "CINEMA",
-      "MOVIEHOUSE"
+      "RED CARPET"
     ]
   },
   {
@@ -2362,9 +2048,7 @@
       "SANDWICH",
       "LEMONADE",
       "FRISBEE",
-      "ANTS",
-      "RIDE",
-      "TREE"
+      "ANTS"
     ]
   },
   {
@@ -2378,9 +2062,7 @@
       "GUMMIES",
       "BERRIES",
       "DRIZZLE",
-      "SPOON",
-      "SORBET",
-      "YAOURT"
+      "SPOON"
     ]
   },
   {
@@ -2394,9 +2076,7 @@
       "SPIKE",
       "SERVE",
       "SUNSCREEN",
-      "BLOCK",
-      "FOOTVOLLEY",
-      "BEACHBALL"
+      "BLOCK"
     ]
   },
   {
@@ -2410,9 +2090,7 @@
       "CRYSTAL",
       "SPELL",
       "BUBBLES",
-      "FLASK",
-      "NEPENTHES",
-      "MAGICAL"
+      "FLASK"
     ]
   },
   {
@@ -2426,9 +2104,7 @@
       "JEEP",
       "SAVANNA",
       "GUIDE",
-      "CHEETAH",
-      "HUNT",
-      "TRIP"
+      "CHEETAH"
     ]
   },
   {
@@ -2442,9 +2118,7 @@
       "VANILLA",
       "LINER",
       "CHERRY",
-      "SUGAR",
-      "ICING",
-      "TART"
+      "SUGAR"
     ]
   },
   {
@@ -2458,9 +2132,7 @@
       "LEOTARD",
       "TUTU",
       "MUSIC",
-      "RHYTHM",
-      "ATELIER",
-      "DOJANG"
+      "RHYTHM"
     ]
   },
   {
@@ -2474,9 +2146,7 @@
       "CILANTRO",
       "RADISH",
       "CARNITAS",
-      "HOTSAUCE",
-      "SOFT",
-      "CAUSEWAY"
+      "HOTSAUCE"
     ]
   },
   {
@@ -2490,9 +2160,7 @@
       "DISGUISE",
       "NOTEBOOK",
       "TRENCHCOAT",
-      "CLUE",
-      "OPERATIVE",
-      "SHADOW"
+      "CLUE"
     ]
   },
   {
@@ -2506,9 +2174,7 @@
       "CLIPPER",
       "SHAVE",
       "FOAM",
-      "POMADE",
-      "NEXT",
-      "CRIMP"
+      "POMADE"
     ]
   },
   {
@@ -2522,9 +2188,7 @@
       "SASHIMI",
       "WASABI",
       "GINGER",
-      "PLATE",
-      "ALGAE",
-      "FLUKE"
+      "PLATE"
     ]
   },
   {
@@ -2538,9 +2202,7 @@
       "ROOSTER",
       "STALL",
       "BARN",
-      "FEED",
-      "STALLS",
-      "CALF"
+      "FEED"
     ]
   },
   {
@@ -2554,9 +2216,7 @@
       "CHALK",
       "ROPES",
       "HOLDS",
-      "BELAY",
-      "ROCKOVER",
-      "SEND"
+      "BELAY"
     ]
   },
   {
@@ -2570,9 +2230,7 @@
       "BOOTH",
       "PRIZE",
       "PARADE",
-      "LANTERNS",
-      "FAIR",
-      "FETE"
+      "LANTERNS"
     ]
   },
   {
@@ -2586,9 +2244,7 @@
       "IRON",
       "BUTTER",
       "BERRIES",
-      "CRISP",
-      "EGGO",
-      "EGGS"
+      "CRISP"
     ]
   },
   {
@@ -2602,9 +2258,7 @@
       "TREX",
       "BONES",
       "EXHIBIT",
-      "AMBER",
-      "RELIC",
-      "BAROSAURUS"
+      "AMBER"
     ]
   },
   {
@@ -2618,9 +2272,7 @@
       "PARKA",
       "IGLOO",
       "SLED",
-      "GLACIER",
-      "ANTARCTIC",
-      "EXPLORERS"
+      "GLACIER"
     ]
   },
   {
@@ -2634,9 +2286,7 @@
       "DOUGH",
       "WARM",
       "SWIRL",
-      "BAKING",
-      "DOUGHNUTS",
-      "BROWNIES"
+      "BAKING"
     ]
   },
   {
@@ -2650,9 +2300,7 @@
       "PARROT",
       "MACHETE",
       "MONKEY",
-      "FERNS",
-      "SAFARI",
-      "SLOG"
+      "FERNS"
     ]
   },
   {
@@ -2666,9 +2314,7 @@
       "CRACKERS",
       "GRAPES",
       "PROVOLONE",
-      "BOARD",
-      "GOUDA",
-      "SWISS"
+      "BOARD"
     ]
   },
   {
@@ -2682,9 +2328,7 @@
       "LAVENDER",
       "SCENT",
       "FLAME",
-      "JAR",
-      "CHANDLERY",
-      "THIEF"
+      "JAR"
     ]
   },
   {
@@ -2698,9 +2342,7 @@
       "BINDINGS",
       "SLOPE",
       "LIFT",
-      "JACKET",
-      "INJURIES",
-      "EQUIPMENT"
+      "JACKET"
     ]
   },
   {
@@ -2714,9 +2356,7 @@
       "CARPET",
       "LANTERNS",
       "TEA",
-      "SOUVENIRS",
-      "TOWN",
-      "CITY"
+      "SOUVENIRS"
     ]
   },
   {
@@ -2730,9 +2370,7 @@
       "MARINARA",
       "BASIL",
       "GARLIC",
-      "RAVIOLI",
-      "LASAGNA",
-      "LASAGNE"
+      "RAVIOLI"
     ]
   },
   {
@@ -2746,9 +2384,7 @@
       "SATELLITE",
       "WEIGHTLESS",
       "LAB",
-      "MODULE",
-      "STARBASE",
-      "SPACEPORT"
+      "MODULE"
     ]
   },
   {
@@ -2762,9 +2398,7 @@
       "POLISH",
       "FACETS",
       "SETTING",
-      "LOUPE",
-      "NAILMAKING",
-      "FIBERCRAFT"
+      "LOUPE"
     ]
   },
   {
@@ -2778,9 +2412,7 @@
       "FERNS",
       "FOUNTAIN",
       "PETALS",
-      "PATHWAY",
-      "ARBORETUM",
-      "HERBER"
+      "PATHWAY"
     ]
   },
   {
@@ -2794,9 +2426,7 @@
       "WALKMAN",
       "REWIND",
       "HEADPHONES",
-      "RIBBON",
-      "SNOOD",
-      "NAMCO"
+      "RIBBON"
     ]
   },
   {
@@ -2810,9 +2440,7 @@
       "SUGAR",
       "LEMON",
       "CUPS",
-      "COINS",
-      "MARKSTRAT",
-      "CAPITALISM"
+      "COINS"
     ]
   },
   {
@@ -2826,9 +2454,7 @@
       "BUTTER",
       "BAKED",
       "CRUMBS",
-      "MILK",
-      "BREADBOX",
-      "CAMBRO"
+      "MILK"
     ]
   },
   {
@@ -2842,9 +2468,7 @@
       "POTION",
       "BLACKCAT",
       "CRYSTAL",
-      "MOON",
-      "CRONE",
-      "ESBAT"
+      "MOON"
     ]
   },
   {
@@ -2858,9 +2482,7 @@
       "CHOCOLATE",
       "CREAM",
       "CRULLER",
-      "BOX",
-      "DOZENS",
-      "FRITTER"
+      "BOX"
     ]
   },
   {
@@ -2874,9 +2496,7 @@
       "SUNRISE",
       "HORIZON",
       "FLOAT",
-      "COLOURS",
-      "HELIUM",
-      "ASIDE"
+      "COLOURS"
     ]
   },
   {
@@ -2890,9 +2510,7 @@
       "GRILL",
       "LETTUCE",
       "SSAM",
-      "SESAME",
-      "BAGH",
-      "COOKOUT"
+      "SESAME"
     ]
   },
   {
@@ -2906,9 +2524,7 @@
       "COMPASS",
       "WIND",
       "DOLPHIN",
-      "DECK",
-      "CRUISE",
-      "CROSSING"
+      "DECK"
     ]
   },
   {
@@ -2922,9 +2538,7 @@
       "PASTRY",
       "ESPRESSO",
       "OVEN",
-      "LAYERS",
-      "DANISH",
-      "BRIOCHE"
+      "LAYERS"
     ]
   },
   {
@@ -2938,9 +2552,7 @@
       "WOOL",
       "SWEATER",
       "STITCH",
-      "PATTERN",
-      "SHUTTLE",
-      "SLIP"
+      "PATTERN"
     ]
   },
   {
@@ -2954,9 +2566,7 @@
       "RAINCOAT",
       "THUNDER",
       "TEA",
-      "BOOKS",
-      "GRAY",
-      "GRAYS"
+      "BOOKS"
     ]
   },
   {
@@ -2970,9 +2580,7 @@
       "LOOKOUT",
       "PLANK",
       "ROPE",
-      "LANTERN",
-      "NEST",
-      "LIMB"
+      "LANTERN"
     ]
   },
   {
@@ -2986,9 +2594,7 @@
       "CANDLE",
       "SOAP",
       "TOWEL",
-      "WARM",
-      "FIZZIES",
-      "FOOTBATH"
+      "WARM"
     ]
   },
   {
@@ -3002,9 +2608,7 @@
       "CHIMNEY",
       "EMBERS",
       "MANTEL",
-      "WARMTH",
-      "FIRESIDE",
-      "COSY"
+      "WARMTH"
     ]
   },
   {
@@ -3018,9 +2622,7 @@
       "POLLEN",
       "NECTAR",
       "BUZZ",
-      "BEESWAX",
-      "DRONE",
-      "COMB"
+      "BEESWAX"
     ]
   },
   {
@@ -3034,9 +2636,7 @@
       "MOONLIGHT",
       "AURORA",
       "NEBULA",
-      "COSMOS",
-      "TWINKLING",
-      "NOVA"
+      "COSMOS"
     ]
   },
   {
@@ -3050,9 +2650,7 @@
       "BOOKSHELF",
       "SPINE",
       "QUIET",
-      "LEATHER",
-      "BOOK",
-      "SEPIA"
+      "LEATHER"
     ]
   },
   {
@@ -3066,9 +2664,7 @@
       "HANGAR",
       "HYPERDRIVE",
       "LASER",
-      "COCKPIT",
-      "MARINA",
-      "AIRPORT"
+      "COCKPIT"
     ]
   },
   {
@@ -3082,9 +2678,7 @@
       "PINEAPPLE",
       "COCONUT",
       "STRAW",
-      "CHIA",
-      "GUAVA",
-      "ALOE"
+      "CHIA"
     ]
   },
   {
@@ -3094,13 +2688,11 @@
     "category": "Food & Drink",
     "words": [
       "FUDGE",
-      "WHIPPEDCREAM",
+      "WHIPPED CREAM",
       "CHERRY",
       "NUTS",
       "WAFER",
-      "BANANA",
-      "OREO",
-      "CONE"
+      "BANANA"
     ]
   },
   {
@@ -3114,9 +2706,7 @@
       "ARMOR",
       "BANNER",
       "STEED",
-      "HELM",
-      "JOUST",
-      "BARRIER"
+      "HELM"
     ]
   },
   {
@@ -3130,9 +2720,7 @@
       "CREASE",
       "FOLD",
       "LOTUS",
-      "SQUARE",
-      "CRAFT",
-      "BOAT"
+      "SQUARE"
     ]
   },
   {
@@ -3146,9 +2734,7 @@
       "SMORES",
       "SPARKS",
       "WAVES",
-      "STARS",
-      "BLAZE",
-      "FIRE"
+      "STARS"
     ]
   },
   {
@@ -3162,9 +2748,7 @@
       "CATERPILLAR",
       "NECTAR",
       "BLOSSOM",
-      "FLUTTER",
-      "SCALE",
-      "INSECT"
+      "FLUTTER"
     ]
   },
   {
@@ -3178,9 +2762,7 @@
       "CAROLS",
       "RIBBON",
       "TREE",
-      "GINGERBREAD",
-      "CHURCH",
-      "NIGHT"
+      "GINGERBREAD"
     ]
   },
   {
@@ -3194,9 +2776,7 @@
       "CHAMPAGNE",
       "SPARKLER",
       "CONFETTI",
-      "MIDNIGHT",
-      "CHRISTMAS",
-      "YULETIDE"
+      "MIDNIGHT"
     ]
   },
   {
@@ -3210,9 +2790,7 @@
       "PICKAXE",
       "NETHER",
       "OBSIDIAN",
-      "REDSTONE",
-      "MASOCORE",
-      "MACHINEMA"
+      "REDSTONE"
     ]
   },
   {
@@ -3226,9 +2804,7 @@
       "SHIELD",
       "GLIDER",
       "EMOTE",
-      "LLAMA",
-      "FORTNITH",
-      "WEEKE"
+      "LLAMA"
     ]
   },
   {
@@ -3242,9 +2818,7 @@
       "OBBY",
       "TYCOON",
       "BADGE",
-      "SERVER",
-      "GAMEWORLD",
-      "DOORGAME"
+      "SERVER"
     ]
   },
   {
@@ -3258,9 +2832,7 @@
       "TRAINER",
       "EVOLUTION",
       "GYM",
-      "POTION",
-      "ENDEARING",
-      "ANIME"
+      "POTION"
     ]
   },
   {
@@ -3274,9 +2846,7 @@
       "GOOMBA",
       "CASTLE",
       "PRINCESS",
-      "SHELL",
-      "KIRBY",
-      "NINTENDO"
+      "SHELL"
     ]
   },
   {
@@ -3290,9 +2860,7 @@
       "VENT",
       "TASK",
       "EMERGENCY",
-      "SABOTAGE",
-      "INMOST",
-      "HAVEN"
+      "SABOTAGE"
     ]
   },
   {
@@ -3306,9 +2874,7 @@
       "SWORD",
       "SHIELD",
       "TEMPLE",
-      "HYRULE",
-      "FITZGERALD",
-      "SAYRE"
+      "HYRULE"
     ]
   },
   {
@@ -3322,9 +2888,7 @@
       "SUPERCAR",
       "COP",
       "RADIO",
-      "MISSION",
-      "CARNAPPING",
-      "HIJACKING"
+      "MISSION"
     ]
   },
   {
@@ -3338,9 +2902,7 @@
       "GRENADE",
       "RADAR",
       "RESPAWN",
-      "HEADSHOT",
-      "OFFICE",
-      "COMMAND"
+      "HEADSHOT"
     ]
   },
   {
@@ -3354,9 +2916,7 @@
       "FOSSIL",
       "FISHING",
       "NOOK",
-      "VILLAGER",
-      "MIITOPIA",
-      "EARTHBOUND"
+      "VILLAGER"
     ]
   },
   {
@@ -3370,9 +2930,7 @@
       "CHAOS",
       "EMERALD",
       "ROBOT",
-      "TAILS",
-      "GODZILLA",
-      "INAZUMAN"
+      "TAILS"
     ]
   },
   {
@@ -3386,9 +2944,7 @@
       "MAZE",
       "CHERRY",
       "ARCADE",
-      "CHOMP",
-      "GAME",
-      "DEFENSE"
+      "CHOMP"
     ]
   },
   {
@@ -3402,9 +2958,7 @@
       "DEFUSE",
       "ROUND",
       "CLUTCH",
-      "ULTIMATE",
-      "LEVEL",
-      "PLAYER"
+      "ULTIMATE"
     ]
   },
   {
@@ -3418,9 +2972,7 @@
       "SHIELD",
       "HEALER",
       "TANK",
-      "POTG",
-      "SMITE",
-      "TRACER"
+      "POTG"
     ]
   },
   {
@@ -3434,9 +2986,7 @@
       "NEXUS",
       "BARON",
       "MINION",
-      "JUNGLE",
-      "OVERWATCH",
-      "BATTLERITE"
+      "JUNGLE"
     ]
   },
   {
@@ -3450,9 +3000,7 @@
       "ZIPLINE",
       "SHIELD",
       "SQUAD",
-      "RESPAWN",
-      "TITANFALL",
-      "BATTLERITE"
+      "RESPAWN"
     ]
   },
   {
@@ -3466,9 +3014,7 @@
       "CAREER",
       "BUILDING",
       "NEIGHBOR",
-      "MOODLET",
-      "SIMCITY",
-      "SIMTOWN"
+      "MOODLET"
     ]
   },
   {
@@ -3482,9 +3028,7 @@
       "ELEMENTS",
       "TEYVAT",
       "DOMAIN",
-      "STATUE",
-      "CRYSTAR",
-      "MIITOPIA"
+      "STATUE"
     ]
   },
   {
@@ -3498,9 +3042,7 @@
       "CAMERAS",
       "PIZZERIA",
       "NIGHT",
-      "DOOR",
-      "EQUINOX",
-      "FORTNIGHT"
+      "DOOR"
     ]
   },
   {
@@ -3514,9 +3056,7 @@
       "RUNES",
       "BOSS",
       "HORSE",
-      "DODGE",
-      "YOUTHFUL",
-      "JUVENILE"
+      "DODGE"
     ]
   },
   {
@@ -3530,9 +3070,7 @@
       "BOY",
       "VALHALLA",
       "BLADES",
-      "SPARTAN",
-      "MEDIEVIL",
-      "INFAMOUS"
+      "SPARTAN"
     ]
   },
   {
@@ -3546,9 +3084,7 @@
       "GRAB",
       "ELIMINATED",
       "DOOR",
-      "SLIME",
-      "CHUMP",
-      "FOOL"
+      "SLIME"
     ]
   },
   {
@@ -3562,9 +3098,7 @@
       "GOAL",
       "OCTANE",
       "ARENA",
-      "SAVE",
-      "TRACKMANIA",
-      "DRIVECLUB"
+      "SAVE"
     ]
   },
   {
@@ -3578,9 +3112,7 @@
       "COPPER",
       "DUNGEON",
       "SLIME",
-      "NPC",
-      "SANDBOX",
-      "XBOX"
+      "NPC"
     ]
   },
   {
@@ -3594,9 +3126,7 @@
       "FORAGING",
       "FISHING",
       "MINING",
-      "FESTIVAL",
-      "MOUNTAIN",
-      "SIMEARTH"
+      "FESTIVAL"
     ]
   },
   {
@@ -3610,9 +3140,7 @@
       "NETRUNNER",
       "NEON",
       "CHIP",
-      "KATANA",
-      "DYSTOPIA",
-      "STEAMPUNK"
+      "KATANA"
     ]
   },
   {
@@ -3626,9 +3154,7 @@
       "ARROW",
       "SWORD",
       "MAGIC",
-      "DUNGEON",
-      "LEVEL",
-      "PLAYER"
+      "DUNGEON"
     ]
   },
   {
@@ -3637,14 +3163,12 @@
     "emoji": "🪐",
     "category": "Gaming",
     "words": [
-      "MASTERCHIEF",
+      "MASTER CHIEF",
       "ENERGY",
       "SWORD",
       "WARTHOG",
       "COVENANT",
-      "RING",
-      "WAYPOINT",
-      "ARBITER"
+      "RING"
     ]
   },
   {
@@ -3658,9 +3182,7 @@
       "CAKE",
       "COMPANION",
       "CUBE",
-      "PHYSICS",
-      "HEPATIC",
-      "TYMPANUM"
+      "PHYSICS"
     ]
   },
   {
@@ -3674,9 +3196,7 @@
       "SOUL",
       "MERCY",
       "DETERMINATION",
-      "SKELETON",
-      "LEVEL",
-      "PLAYER"
+      "SKELETON"
     ]
   },
   {
@@ -3690,9 +3210,7 @@
       "LINES",
       "CLEAR",
       "SCORE",
-      "MATRIX",
-      "MINO",
-      "LEMMINGS"
+      "MATRIX"
     ]
   },
   {
@@ -3706,9 +3224,7 @@
       "KO",
       "ARCADE",
       "ROUND",
-      "SPECIAL",
-      "TOUGH",
-      "CHESSBOXER"
+      "SPECIAL"
     ]
   },
   {
@@ -3722,9 +3238,7 @@
       "ARENA",
       "SCORPION",
       "SUBZERO",
-      "BLOOD",
-      "ASSASSINS",
-      "DARKMAN"
+      "BLOOD"
     ]
   },
   {
@@ -3738,9 +3252,7 @@
       "CHEST",
       "EMOTE",
       "DECK",
-      "ARENA",
-      "NINJALA",
-      "BATTLERITE"
+      "ARENA"
     ]
   },
   {
@@ -3754,9 +3266,7 @@
       "SHOWDOWN",
       "SUPER",
       "TROPHIES",
-      "BOX",
-      "BATTLERITE",
-      "TITANFALL"
+      "BOX"
     ]
   },
   {
@@ -3770,9 +3280,7 @@
       "SENSOR",
       "AVATAR",
       "IMMERSION",
-      "TRACKING",
-      "VIRCH",
-      "VIRTUALIST"
+      "TRACKING"
     ]
   },
   {
@@ -3786,9 +3294,7 @@
       "CASTER",
       "SPONSOR",
       "CHAMPION",
-      "HEADPHONES",
-      "AISLE",
-      "ALAMO"
+      "HEADPHONES"
     ]
   },
   {
@@ -3799,12 +3305,10 @@
     "words": [
       "JOYSTICK",
       "TOKENS",
-      "HIGHSCORE",
+      "HIGH SCORE",
       "CABINET",
       "BUTTON",
-      "PIXELS",
-      "NEON",
-      "AUTOMAT"
+      "PIXELS"
     ]
   },
   {
@@ -3818,9 +3322,7 @@
       "HEADSET",
       "MOUSEPAD",
       "RGB",
-      "WEBCAM",
-      "TABLE",
-      "ARCADE"
+      "WEBCAM"
     ]
   },
   {
@@ -3834,9 +3336,7 @@
       "RECORD",
       "SPLIT",
       "RESET",
-      "FASTEST",
-      "SPEEDGAME",
-      "FOOTRACING"
+      "FASTEST"
     ]
   },
   {
@@ -3850,9 +3350,7 @@
       "GRYFFINDOR",
       "QUIDDITCH",
       "SPELL",
-      "POTION",
-      "SUPERMAN",
-      "DRACULA"
+      "POTION"
     ]
   },
   {
@@ -3866,9 +3364,7 @@
       "FORCE",
       "GALAXY",
       "DROID",
-      "EMPIRE",
-      "SENSAWUNDA",
-      "STARFIELD"
+      "EMPIRE"
     ]
   },
   {
@@ -3877,14 +3373,12 @@
     "emoji": "🦸",
     "category": "Pop Culture",
     "words": [
-      "IRONMAN",
+      "IRON MAN",
       "THOR",
       "SHIELD",
       "THANOS",
       "INFINITY",
-      "GAUNTLET",
-      "EMMA",
-      "EVEN"
+      "GAUNTLET"
     ]
   },
   {
@@ -3898,9 +3392,7 @@
       "BATMOBILE",
       "CAVE",
       "ROBIN",
-      "SIGNAL",
-      "RIDDLER",
-      "PENNYWORTH"
+      "SIGNAL"
     ]
   },
   {
@@ -3914,9 +3406,7 @@
       "VILLAIN",
       "SKYSCRAPER",
       "COSTUME",
-      "SPIDER",
-      "COMIC",
-      "AMAZING"
+      "SPIDER"
     ]
   },
   {
@@ -3930,9 +3420,7 @@
       "GOWN",
       "FAIRYTALE",
       "MAGIC",
-      "SLIPPER",
-      "DISNEYANA",
-      "BRATZ"
+      "SLIPPER"
     ]
   },
   {
@@ -3946,9 +3434,7 @@
       "MORDOR",
       "WIZARD",
       "VOLCANO",
-      "FELLOWSHIP",
-      "RINGER",
-      "RYNGE"
+      "FELLOWSHIP"
     ]
   },
   {
@@ -3962,9 +3448,7 @@
       "ISLAND",
       "FOSSIL",
       "AMBER",
-      "CARNIVORE",
-      "JAWS",
-      "JUMANJI"
+      "CARNIVORE"
     ]
   },
   {
@@ -3978,9 +3462,7 @@
       "KRABBY",
       "SQUIDWARD",
       "JELLYFISH",
-      "BURGER",
-      "SAID",
-      "CRIED"
+      "BURGER"
     ]
   },
   {
@@ -3994,9 +3476,7 @@
       "ARTIST",
       "SUBTITLES",
       "BADGE",
-      "POSTER",
-      "CONCOM",
-      "EXPOSITION"
+      "POSTER"
     ]
   },
   {
@@ -4010,9 +3490,7 @@
       "DEMOGORGON",
       "BICYCLE",
       "RADIO",
-      "HAWKINS",
-      "ANARBOR",
-      "SWING"
+      "HAWKINS"
     ]
   },
   {
@@ -4026,9 +3504,7 @@
       "BUZZ",
       "NEMO",
       "BALLOONS",
-      "MONSTERS",
-      "STEVE",
-      "BRAVE"
+      "MONSTERS"
     ]
   },
   {
@@ -4042,9 +3518,7 @@
       "FLYING",
       "METROPOLIS",
       "FORTRESS",
-      "CLARK",
-      "ERADICATOR",
-      "KRYPTON"
+      "CLARK"
     ]
   },
   {
@@ -4058,9 +3532,7 @@
       "OUTBREAK",
       "SHELTER",
       "BITE",
-      "ANTIDOTE",
-      "SOCIOCIDE",
-      "ARMAGEDDON"
+      "ANTIDOTE"
     ]
   },
   {
@@ -4074,9 +3546,7 @@
       "VEHICLE",
       "DECEPTICON",
       "MATRIX",
-      "ALLSPARK",
-      "CURRENT",
-      "POWER"
+      "ALLSPARK"
     ]
   },
   {
@@ -4090,9 +3560,7 @@
       "FIONA",
       "OGRE",
       "ONIONS",
-      "DRAGON",
-      "PUSS",
-      "PINOCCHIO"
+      "DRAGON"
     ]
   },
   {
@@ -4106,9 +3574,7 @@
       "CORVETTE",
       "KEN",
       "FASHION",
-      "ROLLERBLADES",
-      "TIARA",
-      "DOLL"
+      "ROLLERBLADES"
     ]
   },
   {
@@ -4122,9 +3588,7 @@
       "ARENA",
       "BOW",
       "DISTRICT",
-      "CANON",
-      "GRABFEST",
-      "BATTLE"
+      "CANON"
     ]
   },
   {
@@ -4138,9 +3602,7 @@
       "FORKS",
       "MOON",
       "FANGS",
-      "SPARKLE",
-      "TALE",
-      "ADAMS"
+      "SPARKLE"
     ]
   },
   {
@@ -4154,9 +3616,7 @@
       "PEARL",
       "KRAKEN",
       "RUM",
-      "CURSE",
-      "ASEA",
-      "BARBARY"
+      "CURSE"
     ]
   },
   {
@@ -4170,9 +3630,7 @@
       "BOULDER",
       "TEMPLE",
       "IDOL",
-      "ARTIFACT",
-      "ADVENTURER",
-      "ARGONAUT"
+      "ARTIFACT"
     ]
   },
   {
@@ -4186,9 +3644,7 @@
       "TRAP",
       "SIREN",
       "MARSHMALLOW",
-      "ECTOMOBILE",
-      "REAL",
-      "PREDATOR"
+      "ECTOMOBILE"
     ]
   },
   {
@@ -4199,12 +3655,10 @@
     "words": [
       "DELOREAN",
       "HOVERBOARD",
-      "FLUXCAPACITOR",
+      "FLUX CAPACITOR",
       "LIGHTNING",
       "DOC",
-      "MARTY",
-      "RESERVE",
-      "RESERVES"
+      "MARTY"
     ]
   },
   {
@@ -4218,9 +3672,7 @@
       "NEO",
       "AGENT",
       "TRENCHCOAT",
-      "CODE",
-      "STARGATE",
-      "INCEPTION"
+      "CODE"
     ]
   },
   {
@@ -4234,9 +3686,7 @@
       "NECKLACE",
       "LIFEBOAT",
       "BOW",
-      "CAPTAIN",
-      "STEAMSHIP",
-      "BERG"
+      "CAPTAIN"
     ]
   },
   {
@@ -4250,9 +3700,7 @@
       "THING",
       "CELLO",
       "DANCE",
-      "BLACK",
-      "FESTER",
-      "CARTOON"
+      "BLACK"
     ]
   },
   {
@@ -4266,9 +3714,7 @@
       "PRANK",
       "JELLO",
       "BOSS",
-      "COFFEE",
-      "NEWSROOM",
-      "RERUN"
+      "COFFEE"
     ]
   },
   {
@@ -4278,13 +3724,11 @@
     "category": "Pop Culture",
     "words": [
       "SOFA",
-      "CENTRALPERK",
+      "CENTRAL PERK",
       "APARTMENT",
       "PIVOT",
       "FOUNTAIN",
-      "GUITAR",
-      "BARNEY",
-      "BOSOM"
+      "GUITAR"
     ]
   },
   {
@@ -4298,9 +3742,7 @@
       "RV",
       "DESERT",
       "CHICKEN",
-      "HAT",
-      "PILOT",
-      "NARCOS"
+      "HAT"
     ]
   },
   {
@@ -4314,9 +3756,7 @@
       "WINTER",
       "CASTLE",
       "SWORD",
-      "CROWN",
-      "NARCOS",
-      "FIREFLY"
+      "CROWN"
     ]
   },
   {
@@ -4330,9 +3770,7 @@
       "RAMEN",
       "KUNAI",
       "HEADBAND",
-      "CHAKRA",
-      "TAKATSUKI",
-      "NARITA"
+      "CHAKRA"
     ]
   },
   {
@@ -4346,9 +3784,7 @@
       "GOKU",
       "DRAGONBALL",
       "NIMBUS",
-      "TAIL",
-      "PROPHECY",
-      "BERSERK"
+      "TAIL"
     ]
   },
   {
@@ -4362,9 +3798,7 @@
       "PIRATE",
       "DEVILFRUIT",
       "BOUNTY",
-      "ANCHOR",
-      "THIN",
-      "SLIM"
+      "ANCHOR"
     ]
   },
   {
@@ -4378,9 +3812,7 @@
       "DEMON",
       "KIMONO",
       "SWORD",
-      "MASK",
-      "BRINKMATE",
-      "FORK"
+      "MASK"
     ]
   },
   {
@@ -4394,9 +3826,7 @@
       "SCOUT",
       "SWORDS",
       "FLIGHT",
-      "DISTRICT",
-      "MASHLE",
-      "MAPS"
+      "DISTRICT"
     ]
   },
   {
@@ -4410,9 +3840,7 @@
       "SMASH",
       "ACADEMY",
       "VILLAIN",
-      "POWER",
-      "MASHLE",
-      "GILGAMESH"
+      "POWER"
     ]
   },
   {
@@ -4426,9 +3854,7 @@
       "APPLE",
       "DETECTIVE",
       "PEN",
-      "JUSTICE",
-      "NOIT",
-      "NOTATION"
+      "JUSTICE"
     ]
   },
   {
@@ -4442,9 +3868,7 @@
       "BISON",
       "TEMPLE",
       "ELEMENTS",
-      "TATTOO",
-      "SOKKA",
-      "CALI"
+      "TATTOO"
     ]
   },
   {
@@ -4458,9 +3882,7 @@
       "DONUT",
       "SKATEBOARD",
       "COUCH",
-      "NUCLEAR",
-      "FUTURAMA",
-      "SEINFELD"
+      "NUCLEAR"
     ]
   },
   {
@@ -4474,9 +3896,7 @@
       "SCIENTIST",
       "SPACESHIP",
       "PICKLE",
-      "GARAGE",
-      "PILOT",
-      "FUTURAMA"
+      "GARAGE"
     ]
   },
   {
@@ -4490,9 +3910,7 @@
       "SWORD",
       "CANDY",
       "TREEHOUSE",
-      "PRINCESS",
-      "CARAVAN",
-      "JACKANORY"
+      "PRINCESS"
     ]
   },
   {
@@ -4506,9 +3924,7 @@
       "GHOST",
       "MASK",
       "CLUES",
-      "MYSTERY",
-      "SEBEC",
-      "MAFIC"
+      "MYSTERY"
     ]
   },
   {
@@ -4522,9 +3938,7 @@
       "DANCE",
       "DUET",
       "TREND",
-      "HASHTAG",
-      "VIMEO",
-      "IGTV"
+      "HASHTAG"
     ]
   },
   {
@@ -4538,9 +3952,7 @@
       "THUMBNAIL",
       "PLAYLIST",
       "VIEWER",
-      "CREATOR",
-      "STREAMER",
-      "STREAMING"
+      "CREATOR"
     ]
   },
   {
@@ -4554,9 +3966,7 @@
       "SUBSCRIBER",
       "MODERATOR",
       "BITS",
-      "DONATION",
-      "ASTRINGENT",
-      "BOUNCE"
+      "DONATION"
     ]
   },
   {
@@ -4570,9 +3980,7 @@
       "CHANNEL",
       "NITRO",
       "ROLES",
-      "PING",
-      "AJAR",
-      "CONTENTION"
+      "PING"
     ]
   },
   {
@@ -4586,9 +3994,7 @@
       "CHARGER",
       "CAMERA",
       "BLUETOOTH",
-      "NOTIFICATION",
-      "USER",
-      "WIFI"
+      "NOTIFICATION"
     ]
   },
   {
@@ -4602,9 +4008,7 @@
       "GUEST",
       "INTERVIEW",
       "SPONSOR",
-      "MICROPHONE",
-      "PODCASTING",
-      "EDITOR"
+      "MICROPHONE"
     ]
   },
   {
@@ -4618,9 +4022,7 @@
       "PHOTOSHOOT",
       "STORY",
       "BRAND",
-      "FILTER",
-      "GENE",
-      "SOURCE"
+      "FILTER"
     ]
   },
   {
@@ -4634,9 +4036,7 @@
       "TRENDING",
       "LAUGH",
       "REACTION",
-      "SHARING",
-      "MEME",
-      "MEMETIC"
+      "SHARING"
     ]
   },
   {
@@ -4650,9 +4050,7 @@
       "RENDER",
       "EFFECTS",
       "KEYFRAME",
-      "CUT",
-      "CUTS",
-      "MONITOR"
+      "CUT"
     ]
   },
   {
@@ -4666,9 +4064,7 @@
       "DELIVERY",
       "TRACKING",
       "DISCOUNT",
-      "PACKAGE",
-      "AISLE",
-      "AMAZON"
+      "PACKAGE"
     ]
   },
   {
@@ -4682,9 +4078,7 @@
       "BASS",
       "VOCALIST",
       "AMPLIFIER",
-      "SOLO",
-      "ARENA",
-      "ROADIE"
+      "SOLO"
     ]
   },
   {
@@ -4698,9 +4092,7 @@
       "PRODUCER",
       "TURNTABLE",
       "FLOW",
-      "SAMPLE",
-      "DISCO",
-      "SCAT"
+      "SAMPLE"
     ]
   },
   {
@@ -4714,9 +4106,7 @@
       "CELLO",
       "SYMPHONY",
       "FLUTE",
-      "BATON",
-      "CONCERTINO",
-      "OPUS"
+      "BATON"
     ]
   },
   {
@@ -4730,9 +4120,7 @@
       "BEATDROP",
       "CROSSFADER",
       "BASSLINE",
-      "LIGHTS",
-      "CLUB",
-      "COMIC"
+      "LIGHTS"
     ]
   },
   {
@@ -4746,9 +4134,7 @@
       "ALBUM",
       "FANDOM",
       "VISUAL",
-      "STAGE",
-      "ADORED",
-      "ANICONIC"
+      "STAGE"
     ]
   },
   {
@@ -4762,9 +4148,7 @@
       "OVERTURE",
       "COSTUME",
       "CHORUS",
-      "ENCORE",
-      "MUSICALS",
-      "THEATRICAL"
+      "ENCORE"
     ]
   },
   {
@@ -4778,9 +4162,7 @@
       "IMPROV",
       "PIANO",
       "SMOKE",
-      "BASS",
-      "COMBO",
-      "TRIO"
+      "BASS"
     ]
   },
   {
@@ -4794,9 +4176,7 @@
       "HIHAT",
       "STICKS",
       "BASSDRUM",
-      "PEDAL",
-      "PLAYSET",
-      "COLLECTION"
+      "PEDAL"
     ]
   },
   {
@@ -4810,9 +4190,7 @@
       "FANBASE",
       "SINGLE",
       "CHART",
-      "WRISTBAND",
-      "CONCERTS",
-      "FESTIVAL"
+      "WRISTBAND"
     ]
   },
   {
@@ -4826,9 +4204,7 @@
       "LEATHER",
       "HEADBANG",
       "RIFF",
-      "SCREAM",
-      "MERCURY",
-      "METTAL"
+      "SCREAM"
     ]
   },
   {
@@ -4842,9 +4218,7 @@
       "CAPO",
       "PICK",
       "TUNER",
-      "CHORD",
-      "GIBSON",
-      "GUITARRON"
+      "CHORD"
     ]
   },
   {
@@ -4858,9 +4232,7 @@
       "CAMPING",
       "TENT",
       "STAGE",
-      "CROWD",
-      "HOOTENANNY",
-      "SONGFEST"
+      "CROWD"
     ]
   },
   {
@@ -4874,9 +4246,7 @@
       "GUACAMOLE",
       "BEEF",
       "CILANTRO",
-      "LIME",
-      "TOSTADA",
-      "BELL"
+      "LIME"
     ]
   },
   {
@@ -4890,9 +4260,7 @@
       "GINGER",
       "CHOPSTICKS",
       "SEAWEED",
-      "SOYSAUCE",
-      "TUNA",
-      "ROLL"
+      "SOYSAUCE"
     ]
   },
   {
@@ -4906,9 +4274,7 @@
       "PORKBELLY",
       "LETTUCE",
       "GARLIC",
-      "TONGS",
-      "RAIN",
-      "SPIT"
+      "TONGS"
     ]
   },
   {
@@ -4922,9 +4288,7 @@
       "MARINARA",
       "MEATBALL",
       "GARLIC",
-      "BASIL",
-      "GRAVY",
-      "LINGUINE"
+      "BASIL"
     ]
   },
   {
@@ -4938,9 +4302,7 @@
       "ECLAIR",
       "BUTTER",
       "MACARON",
-      "PASTRY",
-      "PATISSERIE",
-      "DONUT"
+      "PASTRY"
     ]
   },
   {
@@ -4954,9 +4316,7 @@
       "PICKLES",
       "CHEDDAR",
       "KETCHUP",
-      "FRIES",
-      "BACON",
-      "SLAW"
+      "FRIES"
     ]
   },
   {
@@ -4970,9 +4330,7 @@
       "CHERRY",
       "FUDGE",
       "WAFFLE",
-      "SCOOP",
-      "CONCRETE",
-      "FUDGICLE"
+      "SCOOP"
     ]
   },
   {
@@ -4986,9 +4344,7 @@
       "BAO",
       "SHRIMP",
       "TEAPOT",
-      "SPRINGROLL",
-      "STEAM",
-      "CHINESE"
+      "SPRINGROLL"
     ]
   },
   {
@@ -5002,9 +4358,7 @@
       "TIKKA",
       "SPICES",
       "CHUTNEY",
-      "MASALA",
-      "VINDALOO",
-      "MADRAS"
+      "MASALA"
     ]
   },
   {
@@ -5018,9 +4372,7 @@
       "SMOKE",
       "CHARCOAL",
       "SAUCE",
-      "COLESLAW",
-      "BEEF",
-      "GRASSED"
+      "COLESLAW"
     ]
   },
   {
@@ -5034,9 +4386,7 @@
       "JELLY",
       "BOSTON",
       "FROSTING",
-      "SPRINKLES",
-      "BAGEL",
-      "CRULLER"
+      "SPRINKLES"
     ]
   },
   {
@@ -5050,9 +4400,7 @@
       "NOODLES",
       "TOFU",
       "BEEF",
-      "MUSHROOM",
-      "HOTPOT",
-      "STOVE"
+      "MUSHROOM"
     ]
   },
   {
@@ -5066,9 +4414,7 @@
       "CORN",
       "POTATO",
       "BUTTER",
-      "SHRIMP",
-      "CHOWDER",
-      "BARBECUE"
+      "SHRIMP"
     ]
   },
   {
@@ -5082,9 +4428,7 @@
       "BUTTER",
       "BATTER",
       "IRON",
-      "CREAM",
-      "WAFFLE",
-      "EGGO"
+      "CREAM"
     ]
   },
   {
@@ -5098,9 +4442,7 @@
       "MELTED",
       "SKEWER",
       "DIPPING",
-      "SWEET",
-      "CHOCOLATEY",
-      "CHOCOLATY"
+      "SWEET"
     ]
   },
   {
@@ -5114,9 +4456,7 @@
       "MAYO",
       "LETTUCE",
       "TOMATO",
-      "PROVOLONE",
-      "TASTE",
-      "FLAVOR"
+      "PROVOLONE"
     ]
   },
   {
@@ -5130,9 +4470,7 @@
       "OLIVE",
       "ICE",
       "GARNISH",
-      "STRAINER",
-      "MIXER",
-      "PITCHER"
+      "STRAINER"
     ]
   },
   {
@@ -5146,9 +4484,7 @@
       "CRACKER",
       "GRAPES",
       "CHEDDAR",
-      "FIGS",
-      "TRENCHER",
-      "SWISS"
+      "FIGS"
     ]
   },
   {
@@ -5162,9 +4498,7 @@
       "CHICKEN",
       "SALSA",
       "SOURCREAM",
-      "CORN",
-      "TORTILLA",
-      "TOSTADA"
+      "CORN"
     ]
   },
   {
@@ -5178,9 +4512,7 @@
       "GUACAMOLE",
       "TORTILLA",
       "CRUNCH",
-      "BOWL",
-      "NACHOS",
-      "DIPPER"
+      "BOWL"
     ]
   },
   {
@@ -5194,9 +4526,7 @@
       "OLIVES",
       "SAUSAGE",
       "ONIONS",
-      "PEPPERS",
-      "PIZZAS",
-      "PIZZERIA"
+      "PEPPERS"
     ]
   },
   {
@@ -5210,9 +4540,7 @@
       "DOUGH",
       "WARM",
       "MILK",
-      "BAKING",
-      "OVEN",
-      "CAKE"
+      "BAKING"
     ]
   },
   {
@@ -5226,9 +4554,7 @@
       "ASPARAGUS",
       "MEDIUMRARE",
       "KNIFE",
-      "BUTTER",
-      "MENU",
-      "SALAD"
+      "BUTTER"
     ]
   },
   {
@@ -5237,14 +4563,12 @@
     "emoji": "🎪",
     "category": "Food & Drink",
     "words": [
-      "COTTONCANDY",
+      "COTTON CANDY",
       "FUNNELCAKE",
       "CORNDOG",
       "CARAMELAPPLE",
       "POPCORN",
-      "CHURRO",
-      "GAME",
-      "EATER"
+      "CHURRO"
     ]
   },
   {
@@ -5258,9 +4582,7 @@
       "GIRAFFE",
       "ZEBRA",
       "BINOCULARS",
-      "JEEP",
-      "ORIBI",
-      "TREK"
+      "JEEP"
     ]
   },
   {
@@ -5274,9 +4596,7 @@
       "TURTLE",
       "STARFISH",
       "SPONGE",
-      "POLYP",
-      "ATOLL",
-      "KEYS"
+      "POLYP"
     ]
   },
   {
@@ -5290,9 +4610,7 @@
       "PARROT",
       "TREEFROG",
       "VINES",
-      "WATERFALL",
-      "SELVA",
-      "PAMPAS"
+      "WATERFALL"
     ]
   },
   {
@@ -5306,9 +4624,7 @@
       "ICEBERG",
       "SEAL",
       "WALRUS",
-      "BLIZZARD",
-      "PACK",
-      "FLOE"
+      "BLIZZARD"
     ]
   },
   {
@@ -5322,9 +4638,7 @@
       "TALONS",
       "FEATHERS",
       "NEST",
-      "HAWK",
-      "AUCUPATE",
-      "HARRIER"
+      "HAWK"
     ]
   },
   {
@@ -5338,9 +4652,7 @@
       "ABYSS",
       "TENTACLES",
       "SUBMARINE",
-      "DARKNESS",
-      "DEPTH",
-      "GULF"
+      "DARKNESS"
     ]
   },
   {
@@ -5354,9 +4666,7 @@
       "LADYBUG",
       "COCOON",
       "CATERPILLAR",
-      "CRICKET",
-      "BABBLER",
-      "VIREO"
+      "CRICKET"
     ]
   },
   {
@@ -5370,9 +4680,7 @@
       "BULLDOG",
       "HUSKY",
       "BEAGLE",
-      "CORGI",
-      "NESTLE",
-      "CHOW"
+      "CORGI"
     ]
   },
   {
@@ -5386,9 +4694,7 @@
       "WHISKERS",
       "CATNIP",
       "YARN",
-      "LASER",
-      "RECESS",
-      "COOL"
+      "LASER"
     ]
   },
   {
@@ -5402,9 +4708,7 @@
       "SCALES",
       "IGUANA",
       "GECKO",
-      "HEATLAMP",
-      "REPTILIAN",
-      "REPTILES"
+      "HEATLAMP"
     ]
   },
   {
@@ -5418,9 +4722,7 @@
       "HAYBALE",
       "TRACTOR",
       "PIGLET",
-      "COW",
-      "MANURE",
-      "FARMYARD"
+      "COW"
     ]
   },
   {
@@ -5434,9 +4736,7 @@
       "RATTLESNAKE",
       "CACTUS",
       "COYOTE",
-      "LIZARD",
-      "STING",
-      "ANIMAL"
+      "LIZARD"
     ]
   },
   {
@@ -5450,9 +4750,7 @@
       "VELOCIRAPTOR",
       "PTERODACTYL",
       "BONES",
-      "FOSSIL",
-      "ANCIENT",
-      "SAUROPOD"
+      "FOSSIL"
     ]
   },
   {
@@ -5466,9 +4764,7 @@
       "POLLEN",
       "NECTAR",
       "STINGER",
-      "HIVE",
-      "DRONE",
-      "DRONING"
+      "HIVE"
     ]
   },
   {
@@ -5482,9 +4778,7 @@
       "BLOWHOLE",
       "POD",
       "JUMP",
-      "OCEAN",
-      "COVE",
-      "SWIM"
+      "OCEAN"
     ]
   },
   {
@@ -5498,9 +4792,7 @@
       "EGG",
       "FLIPPER",
       "TUXEDO",
-      "ICE",
-      "ADELIE",
-      "PLUME"
+      "ICE"
     ]
   },
   {
@@ -5514,9 +4806,7 @@
       "DEN",
       "MOON",
       "FUR",
-      "HUNT",
-      "PACKTRAIN",
-      "WILDMAN"
+      "HUNT"
     ]
   },
   {
@@ -5530,9 +4820,7 @@
       "TIRES",
       "HELMET",
       "CIRCUIT",
-      "PODIUM",
-      "FSBK",
-      "FIFA"
+      "PODIUM"
     ]
   },
   {
@@ -5546,9 +4834,7 @@
       "HOOP",
       "REBOUND",
       "BACKBOARD",
-      "HALFTIME",
-      "ARENA",
-      "GUARD"
+      "HALFTIME"
     ]
   },
   {
@@ -5562,9 +4848,7 @@
       "OFFSIDE",
       "CLEATS",
       "JERSEY",
-      "STRIKER",
-      "STADIUMS",
-      "FOOTBALL"
+      "STRIKER"
     ]
   },
   {
@@ -5578,9 +4862,7 @@
       "INTERCEPTION",
       "FIELDGOAL",
       "HELMET",
-      "TACKLE",
-      "RUGBY",
-      "FOOTY"
+      "TACKLE"
     ]
   },
   {
@@ -5594,9 +4876,7 @@
       "SUBMISSION",
       "ROUND",
       "REFEREE",
-      "BELT",
-      "CINDER",
-      "CINDERS"
+      "BELT"
     ]
   },
   {
@@ -5610,9 +4890,7 @@
       "VOLLEY",
       "DEUCE",
       "WIMBLEDON",
-      "BASELINE",
-      "COURT",
-      "GRAF"
+      "BASELINE"
     ]
   },
   {
@@ -5626,9 +4904,7 @@
       "WAX",
       "WETSUIT",
       "CREST",
-      "TIDE",
-      "OCEAN",
-      "OAHU"
+      "TIDE"
     ]
   },
   {
@@ -5642,9 +4918,7 @@
       "GRIND",
       "TRUCKS",
       "WHEELS",
-      "KICKFLIP",
-      "RAMP",
-      "BOARDER"
+      "KICKFLIP"
     ]
   },
   {
@@ -5658,9 +4932,7 @@
       "SLOPE",
       "BINDINGS",
       "CHAIRLIFT",
-      "HELMET",
-      "SLED",
-      "HOME"
+      "HELMET"
     ]
   },
   {
@@ -5674,9 +4946,7 @@
       "TREADMILL",
       "PROTEIN",
       "LOCKER",
-      "BENCH",
-      "ACTIVE",
-      "EXERCISING"
+      "BENCH"
     ]
   },
   {
@@ -5690,9 +4960,7 @@
       "PODIUM",
       "ATHLETE",
       "ANTHEM",
-      "RINGS",
-      "MATHIAS",
-      "LEWIS"
+      "RINGS"
     ]
   },
   {
@@ -5706,9 +4974,7 @@
       "BATTER",
       "INNING",
       "MITT",
-      "BASE",
-      "BOTTOM",
-      "STRAND"
+      "BASE"
     ]
   },
   {
@@ -5722,9 +4988,7 @@
       "CHALK",
       "HOLDS",
       "BELAY",
-      "ROPE",
-      "PITCH",
-      "PITCHED"
+      "ROPE"
     ]
   },
   {
@@ -5738,9 +5002,7 @@
       "GOALIE",
       "ZAMBONI",
       "SKATES",
-      "HELMET",
-      "BOARD",
-      "GLASS"
+      "HELMET"
     ]
   },
   {
@@ -5754,9 +5016,7 @@
       "MEDAL",
       "SNEAKERS",
       "HYDRATION",
-      "PACE",
-      "MARATHONER",
-      "MARATHONS"
+      "PACE"
     ]
   },
   {
@@ -5770,9 +5030,7 @@
       "GEARS",
       "PEDALS",
       "HANDLEBARS",
-      "JERSEY",
-      "OMNIUM",
-      "PURSUIT"
+      "JERSEY"
     ]
   },
   {
@@ -5786,9 +5044,7 @@
       "PLANET",
       "ORBIT",
       "ASTEROID",
-      "CRATER",
-      "MERCURY",
-      "COMET"
+      "CRATER"
     ]
   },
   {
@@ -5802,9 +5058,7 @@
       "AIRLOCK",
       "GRAVITY",
       "SOLAR",
-      "SATELLITE",
-      "USOS",
-      "IIST"
+      "SATELLITE"
     ]
   },
   {
@@ -5818,9 +5072,7 @@
       "CHATBOT",
       "NEURAL",
       "DATA",
-      "CODE",
-      "ALAN",
-      "PROLOG"
+      "CODE"
     ]
   },
   {
@@ -5834,9 +5086,7 @@
       "REACTION",
       "ELEMENT",
       "PIPETTE",
-      "ACID",
-      "CHEMICAL",
-      "TRIAL"
+      "ACID"
     ]
   },
   {
@@ -5850,9 +5100,7 @@
       "HURRICANE",
       "TORNADO",
       "CLOUDS",
-      "SIREN",
-      "CYCLONE",
-      "TYPHOON"
+      "SIREN"
     ]
   },
   {
@@ -5866,9 +5114,7 @@
       "CRATER",
       "ASHCLOUD",
       "TECTONIC",
-      "CRUST",
-      "VOLCANISM",
-      "VOLCANOES"
+      "CRUST"
     ]
   },
   {
@@ -5882,9 +5128,7 @@
       "CHIPSET",
       "MEMORY",
       "COOLING",
-      "SSD",
-      "BIOS",
-      "CHIP"
+      "SSD"
     ]
   },
   {
@@ -5898,9 +5142,7 @@
       "HACKER",
       "ENCRYPTION",
       "VIRUS",
-      "MALWARE",
-      "CHOP",
-      "HACKING"
+      "MALWARE"
     ]
   },
   {
@@ -5914,9 +5156,7 @@
       "NEBULA",
       "LENS",
       "OBSERVATORY",
-      "CONSTELLATION",
-      "PANOPTICON",
-      "HELIOTROPE"
+      "CONSTELLATION"
     ]
   },
   {
@@ -5930,9 +5170,7 @@
       "MOTOR",
       "AUTOPILOT",
       "PLUG",
-      "DISPLAY",
-      "POWERCAR",
-      "AUTOCAR"
+      "DISPLAY"
     ]
   },
   {
@@ -5946,9 +5184,7 @@
       "BAGUETTE",
       "MUSEUM",
       "SEINE",
-      "METRO",
-      "AWAY",
-      "LEAVE"
+      "METRO"
     ]
   },
   {
@@ -5962,9 +5198,7 @@
       "BULLETTRAIN",
       "SHRINE",
       "RAMEN",
-      "CROSSING",
-      "TOKIO",
-      "ASAHIKAWA"
+      "CROSSING"
     ]
   },
   {
@@ -5978,9 +5212,7 @@
       "CENTRALPARK",
       "STATUE",
       "YELLOWCAB",
-      "TIMESSQUARE",
-      "ROME",
-      "MANHATTAN"
+      "TIMESSQUARE"
     ]
   },
   {
@@ -5994,9 +5226,7 @@
       "THAMES",
       "PALACE",
       "BRIDGE",
-      "UNDERGROUND",
-      "TOUR",
-      "TOURING"
+      "UNDERGROUND"
     ]
   },
   {
@@ -6010,9 +5240,7 @@
       "SPHINX",
       "MUMMY",
       "HIEROGLYPH",
-      "NILE",
-      "MASTABA",
-      "SAKKARA"
+      "NILE"
     ]
   },
   {
@@ -6026,9 +5254,7 @@
       "CHARIOT",
       "EMPEROR",
       "TOGA",
-      "FORUM",
-      "ROMAN",
-      "LATIN"
+      "FORUM"
     ]
   },
   {
@@ -6042,9 +5268,7 @@
       "VOLCANO",
       "PINEAPPLE",
       "BEACH",
-      "HULA",
-      "ALOHA",
-      "HILO"
+      "HULA"
     ]
   },
   {
@@ -6058,9 +5282,7 @@
       "FOUNTAIN",
       "JACKPOT",
       "BUFFET",
-      "MARQUEE",
-      "ARIA",
-      "NEON"
+      "MARQUEE"
     ]
   },
   {
@@ -6074,9 +5296,7 @@
       "BRIDGE",
       "MASQUERADE",
       "PALAZZO",
-      "WATER",
-      "REGATTA",
-      "VAPORETTO"
+      "WATER"
     ]
   },
   {
@@ -6090,9 +5310,7 @@
       "PORT",
       "BUFFET",
       "CABIN",
-      "SUNSET",
-      "TITANIC",
-      "ISLE"
+      "SUNSET"
     ]
   },
   {
@@ -6106,9 +5324,7 @@
       "HIKING",
       "SUNRISE",
       "LOOKOUT",
-      "RAFTING",
-      "BURRO",
-      "SCENIC"
+      "RAFTING"
     ]
   },
   {
@@ -6122,9 +5338,7 @@
       "DUNGEON",
       "TOWER",
       "KNIGHT",
-      "THRONE",
-      "KEEP",
-      "DONJON"
+      "THRONE"
     ]
   },
   {
@@ -6138,9 +5352,7 @@
       "CAULDRON",
       "ROBE",
       "POTION",
-      "WAND",
-      "ARCHIMAGE",
-      "ARCHIMAGUS"
+      "WAND"
     ]
   },
   {
@@ -6154,9 +5366,7 @@
       "COMPASS",
       "GALLEON",
       "ANCHOR",
-      "PARROT",
-      "CACHE",
-      "BONES"
+      "PARROT"
     ]
   },
   {
@@ -6170,9 +5380,7 @@
       "GOLDCOINS",
       "WINGS",
       "HOARD",
-      "LAIR",
-      "MASKING",
-      "GEORGE"
+      "LAIR"
     ]
   },
   {
@@ -6186,9 +5394,7 @@
       "TIMER",
       "CIPHER",
       "KEYHOLE",
-      "HIDDENDOOR",
-      "EDIT",
-      "DOPED"
+      "HIDDENDOOR"
     ]
   },
   {
@@ -6202,9 +5408,7 @@
       "PARADOX",
       "FUTURE",
       "PAST",
-      "CIRCUITS",
-      "SPEED",
-      "TACHOGRAPH"
+      "CIRCUITS"
     ]
   },
   {
@@ -6218,9 +5422,7 @@
       "CREAKING",
       "ATTIC",
       "CHANDELIER",
-      "SHADOW",
-      "SPECTER",
-      "SPIRIT"
+      "SHADOW"
     ]
   },
   {
@@ -6234,9 +5436,7 @@
       "CANDY",
       "SKELETON",
       "TRICKORTREAT",
-      "VAMPIRE",
-      "EERIE",
-      "EERY"
+      "VAMPIRE"
     ]
   },
   {
@@ -6250,9 +5450,7 @@
       "PRESENTS",
       "ORNAMENTS",
       "CHIMNEY",
-      "MISTLETOE",
-      "YULETIDE",
-      "AWAY"
+      "MISTLETOE"
     ]
   },
   {
@@ -6266,9 +5464,7 @@
       "CHOCOLATE",
       "EGGHUNT",
       "PASTEL",
-      "SPRING",
-      "EGGS",
-      "SUNDAY"
+      "SPRING"
     ]
   },
   {
@@ -6282,9 +5478,7 @@
       "GRAVY",
       "CRANBERRY",
       "PUMPKINPIE",
-      "GATHERING",
-      "MENU",
-      "COVER"
+      "GATHERING"
     ]
   },
   {
@@ -6298,9 +5492,7 @@
       "CUPID",
       "HEART",
       "BOUQUET",
-      "CARD",
-      "KISS",
-      "OGLE"
+      "CARD"
     ]
   },
   {
@@ -6314,9 +5506,7 @@
       "CHAMPAGNE",
       "CONFETTI",
       "RESOLUTION",
-      "TOAST",
-      "PERENNIAL",
-      "KRAKATOA"
+      "TOAST"
     ]
   },
   {
@@ -6330,9 +5520,7 @@
       "GREEN",
       "RAINBOW",
       "POTOFGOLD",
-      "PARADE",
-      "EIRE",
-      "ERIN"
+      "PARADE"
     ]
   },
   {
@@ -6346,9 +5534,7 @@
       "PARADE",
       "SPARKLERS",
       "FREEDOM",
-      "SUMMER",
-      "HOLIDAY",
-      "BANG"
+      "SUMMER"
     ]
   },
   {
@@ -6362,9 +5548,7 @@
       "PRESENTS",
       "FROSTING",
       "INVITATION",
-      "WISH",
-      "PARTY",
-      "ICING"
+      "WISH"
     ]
   },
   {
@@ -6378,9 +5562,7 @@
       "BOUQUET",
       "CAKE",
       "DANCE",
-      "RINGS",
-      "WEDDINGS",
-      "BANQUETED"
+      "RINGS"
     ]
   },
   {
@@ -6394,9 +5576,7 @@
       "STETHOSCOPE",
       "BANDAGE",
       "SYRINGE",
-      "AMBULANCE",
-      "ROSS",
-      "EXTERN"
+      "AMBULANCE"
     ]
   },
   {
@@ -6410,9 +5590,7 @@
       "HELMET",
       "LADDER",
       "HYDRANT",
-      "AXE",
-      "FIREMAN",
-      "ARSON"
+      "AXE"
     ]
   },
   {
@@ -6426,9 +5604,7 @@
       "CRUISER",
       "RADAR",
       "SIREN",
-      "UNIFORM",
-      "WAGON",
-      "COOP"
+      "UNIFORM"
     ]
   },
   {
@@ -6442,9 +5618,7 @@
       "ALTITUDE",
       "RADAR",
       "THROTTLE",
-      "LANDING",
-      "CAPSULE",
-      "COPILOT"
+      "LANDING"
     ]
   },
   {
@@ -6458,9 +5632,7 @@
       "RECIPE",
       "SKILLET",
       "GARNISH",
-      "SAUTE",
-      "RICER",
-      "CORER"
+      "SAUTE"
     ]
   },
   {
@@ -6474,9 +5646,7 @@
       "MIRROR",
       "CAVITY",
       "DRILL",
-      "SMILE",
-      "EXAM",
-      "ACHE"
+      "SMILE"
     ]
   },
   {
@@ -6490,9 +5660,7 @@
       "FADE",
       "SHAVE",
       "CHAIR",
-      "POMADE",
-      "CLIP",
-      "COMB"
+      "POMADE"
     ]
   },
   {
@@ -6506,9 +5674,7 @@
       "CRANE",
       "CEMENT",
       "SCAFFOLD",
-      "BRICKS",
-      "NEST",
-      "CLAW"
+      "BRICKS"
     ]
   },
   {
@@ -6522,9 +5688,7 @@
       "HOMEWORK",
       "BELL",
       "CAFETERIA",
-      "NOTEBOOK",
-      "PROM",
-      "TRIG"
+      "NOTEBOOK"
     ]
   },
   {
@@ -6538,9 +5702,7 @@
       "PAPERBACK",
       "PAGES",
       "BOOKMARK",
-      "READ",
-      "AISLE",
-      "BOOKSHOP"
+      "READ"
     ]
   },
   {
@@ -6554,9 +5716,7 @@
       "MATTRESS",
       "NIGHTSTAND",
       "ALARMCLOCK",
-      "PAJAMAS",
-      "DINETTE",
-      "ALCOVE"
+      "PAJAMAS"
     ]
   },
   {
@@ -6570,9 +5730,7 @@
       "SUGAR",
       "CREAMER",
       "ROAST",
-      "PASTRY",
-      "DANISH",
-      "BREAKFAST"
+      "PASTRY"
     ]
   },
   {
@@ -6586,9 +5744,7 @@
       "RAINCOAT",
       "THUNDER",
       "HOTCOCOA",
-      "WINDOW",
-      "INDOOR",
-      "TARP"
+      "WINDOW"
     ]
   },
   {
@@ -6602,9 +5758,7 @@
       "POT",
       "WATER",
       "SUNLIGHT",
-      "LEAF",
-      "PLANT",
-      "CINERARIA"
+      "LEAF"
     ]
   },
   {
@@ -6618,9 +5772,7 @@
       "SAUNA",
       "CANDLE",
       "SLIPPERS",
-      "LOTION",
-      "WELLNESS",
-      "HEALTHY"
+      "LOTION"
     ]
   },
   {
@@ -6634,9 +5786,7 @@
       "MILK",
       "TWIST",
       "DUNK",
-      "CRUMB",
-      "OREOS",
-      "COOKIE"
+      "CRUMB"
     ]
   },
   {
@@ -6650,9 +5800,7 @@
       "LATTE",
       "BARISTA",
       "STRAW",
-      "ESPRESSO",
-      "COFFEE",
-      "STORES"
+      "ESPRESSO"
     ]
   },
   {
@@ -6661,14 +5809,12 @@
     "emoji": "🍟",
     "category": "Food & Drink",
     "words": [
-      "BIGMAC",
+      "BIG MAC",
       "NUGGETS",
       "FRIES",
       "MCFLURRY",
       "DRIVETHRU",
-      "HAPPYMEAL",
-      "RESTAURANT",
-      "LOCAL"
+      "HAPPYMEAL"
     ]
   },
   {
@@ -6682,9 +5828,7 @@
       "CRUNCH",
       "COOLRANCH",
       "BAG",
-      "DIP",
-      "EATING",
-      "RANCH"
+      "DIP"
     ]
   },
   {
@@ -6698,9 +5842,7 @@
       "MANUAL",
       "BUILD",
       "TECHNIC",
-      "STUD",
-      "BIONICLE",
-      "PNEUMATICS"
+      "STUD"
     ]
   },
   {
@@ -6714,9 +5856,7 @@
       "LACES",
       "RETRO",
       "SWOOSH",
-      "COLLECTION",
-      "ARCH",
-      "EYELET"
+      "COLLECTION"
     ]
   },
   {
@@ -6730,9 +5870,7 @@
       "CHEWY",
       "SOUR",
       "BAG",
-      "SWEET",
-      "BOWL",
-      "ORANGE"
+      "SWEET"
     ]
   },
   {
@@ -6746,9 +5884,7 @@
       "CHOCOLATE",
       "JAR",
       "SPOON",
-      "CREPE",
-      "COCOA",
-      "POWDER"
+      "CREPE"
     ]
   },
   {
@@ -6762,9 +5898,7 @@
       "POTATO",
       "STACK",
       "SOURCREAM",
-      "CRISP",
-      "PATTISON",
-      "POPCHIPS"
+      "CRISP"
     ]
   },
   {
@@ -6778,9 +5912,7 @@
       "COOKIES",
       "ITALIANHERBS",
       "VEGGIES",
-      "WRAP",
-      "HERO",
-      "LETTUCE"
+      "WRAP"
     ]
   },
   {
@@ -6794,9 +5926,7 @@
       "SNIPER",
       "SMOKE",
       "FLASHBANG",
-      "CLUTCH",
-      "EVOL",
-      "CARTHAGE"
+      "CLUTCH"
     ]
   },
   {
@@ -6810,9 +5940,7 @@
       "PERCENTAGE",
       "KNOCKOUT",
       "ITEM",
-      "FINALSMASH",
-      "BIRDO",
-      "BROKE"
+      "FINALSMASH"
     ]
   },
   {
@@ -6826,9 +5954,7 @@
       "CARTOON",
       "SOUL",
       "BULLET",
-      "RUNANDGUN",
-      "SNAPHEAD",
-      "ROUNDHEAD"
+      "RUNANDGUN"
     ]
   },
   {
@@ -6842,9 +5968,7 @@
       "HORSE",
       "OUTLAW",
       "SALOON",
-      "BANDIT",
-      "DISHONORED",
-      "CRACKDOWN"
+      "BANDIT"
     ]
   },
   {
@@ -6858,9 +5982,7 @@
       "HOVERBOARD",
       "GUARD",
       "MAGNET",
-      "JETPACK",
-      "KILOO",
-      "CLOCKWORK"
+      "JETPACK"
     ]
   },
   {
@@ -6874,9 +5996,7 @@
       "WRAPPED",
       "BOMB",
       "LEVEL",
-      "SUGAR",
-      "CHEW",
-      "NUTS"
+      "SUGAR"
     ]
   },
   {
@@ -6890,9 +6010,7 @@
       "GOBIN",
       "WALLS",
       "BARBARIAN",
-      "RAID",
-      "NINJALA",
-      "EVERDALE"
+      "RAID"
     ]
   },
   {
@@ -6906,9 +6024,7 @@
       "MARINE",
       "COMBO",
       "LEVEL",
-      "SWORD",
-      "ADVANTAGES",
-      "BEAN"
+      "SWORD"
     ]
   },
   {
@@ -6922,9 +6038,7 @@
       "ENDERMAN",
       "SPIDER",
       "CREEPER",
-      "VILLAGER",
-      "LOTS",
-      "MOBOCRACY"
+      "VILLAGER"
     ]
   },
   {
@@ -6938,9 +6052,7 @@
       "RHYTHM",
       "PORTAL",
       "ORB",
-      "LEVEL",
-      "RAYMAN",
-      "TRACKMANIA"
+      "LEVEL"
     ]
   },
   {
@@ -6954,9 +6066,7 @@
       "CHANCE",
       "JAIL",
       "DICE",
-      "BANKRUPT",
-      "SPICE",
-      "CAPITALISM"
+      "BANKRUPT"
     ]
   },
   {
@@ -6970,9 +6080,7 @@
       "KNIGHT",
       "ROOK",
       "BISHOP",
-      "PAWN",
-      "CHESSBOARD",
-      "CHESSMEN"
+      "PAWN"
     ]
   },
   {
@@ -6986,9 +6094,7 @@
       "REDSKULL",
       "HELA",
       "VENOM",
-      "MYSTERIO",
-      "TOJO",
-      "BADGER"
+      "MYSTERIO"
     ]
   },
   {
@@ -7002,9 +6108,7 @@
       "BANE",
       "CATWOMAN",
       "SCARECROW",
-      "TWOFACE",
-      "EGGHEAD",
-      "ANARCHIST"
+      "TWOFACE"
     ]
   },
   {
@@ -7018,9 +6122,7 @@
       "MRKRABS",
       "GARY",
       "PEARL",
-      "SQUIDWARD",
-      "NICK",
-      "DONOVAN"
+      "SQUIDWARD"
     ]
   },
   {
@@ -7034,9 +6136,7 @@
       "URSULA",
       "JAFAR",
       "CRUELLA",
-      "GASTON",
-      "DEER",
-      "IAGO"
+      "GASTON"
     ]
   },
   {
@@ -7050,9 +6150,7 @@
       "OBIWAN",
       "ANAKIN",
       "MACEWINDU",
-      "REY",
-      "EWOK",
-      "SOLO"
+      "REY"
     ]
   },
   {
@@ -7066,9 +6164,7 @@
       "MAUL",
       "DOOKU",
       "KYLOREN",
-      "REDLIGHTSABER",
-      "SOLO",
-      "LUCAS"
+      "REDLIGHTSABER"
     ]
   },
   {
@@ -7082,9 +6178,7 @@
       "LEGOLAS",
       "GIMLI",
       "SAMWISE",
-      "FRODO",
-      "TOLKIEN",
-      "ENTS"
+      "FRODO"
     ]
   },
   {
@@ -7098,9 +6192,7 @@
       "ARENA",
       "OBSTACLES",
       "SENSORS",
-      "BEAM",
-      "PAINTBALL",
-      "TAGBALL"
+      "BEAM"
     ]
   },
   {
@@ -7114,9 +6206,7 @@
       "OBSTACLE",
       "HOLEINONE",
       "SCORECARD",
-      "BALL",
-      "GOLFING",
-      "GOLFBALL"
+      "BALL"
     ]
   },
   {
@@ -7130,9 +6220,7 @@
       "WAVEPOOL",
       "INNERTUBE",
       "SPLASH",
-      "TOWEL",
-      "AQUAPARK",
-      "AQUADROME"
+      "TOWEL"
     ]
   },
   {
@@ -7146,9 +6234,7 @@
       "BARGAIN",
       "CASH",
       "BOOTH",
-      "COLLECTIBLES",
-      "BAZAAR",
-      "STANCE"
+      "COLLECTIBLES"
     ]
   },
   {
@@ -7162,9 +6248,7 @@
       "JACKET",
       "HANGERS",
       "DISCOUNT",
-      "RETRO",
-      "SHOPETTE",
-      "DRUGSTORE"
+      "RETRO"
     ]
   },
   {
@@ -7178,9 +6262,7 @@
       "SOCKS",
       "FLIPS",
       "DODGEBALL",
-      "SPRINGS",
-      "CADDIE",
-      "GLASS"
+      "SPRINGS"
     ]
   },
   {
@@ -7194,9 +6276,7 @@
       "SCREEN",
       "DUET",
       "ECHO",
-      "APPLAUSE",
-      "SANG",
-      "SING"
+      "APPLAUSE"
     ]
   },
   {
@@ -7210,9 +6290,7 @@
       "MASK",
       "BUNKER",
       "SPLATTER",
-      "BARREL",
-      "LEMMINGS",
-      "SOLENOID"
+      "BARREL"
     ]
   },
   {
@@ -7226,9 +6304,7 @@
       "KILN",
       "GLAZE",
       "SCULPT",
-      "APRON",
-      "WARE",
-      "GLUE"
+      "APRON"
     ]
   },
   {
@@ -7242,9 +6318,7 @@
       "SKATES",
       "LACES",
       "GLIDE",
-      "MUSIC",
-      "SKATE",
-      "ROLLERSKI"
+      "MUSIC"
     ]
   },
   {
@@ -7258,9 +6332,7 @@
       "TRAPEZE",
       "TIGHTROPE",
       "RINGMASTER",
-      "CLOWN",
-      "BILLBOARD",
-      "TOPPED"
+      "CLOWN"
     ]
   },
   {
@@ -7274,9 +6346,7 @@
       "GRAVITY",
       "LIGHT",
       "SPACE",
-      "COSMOS",
-      "BLACKHOLE",
-      "LOCKUP"
+      "COSMOS"
     ]
   },
   {
@@ -7290,9 +6360,7 @@
       "NIGHTSKY",
       "SOLARWIND",
       "ARCTIC",
-      "GLOW",
-      "STEVE",
-      "HYPERBOREA"
+      "GLOW"
     ]
   },
   {
@@ -7306,9 +6374,7 @@
       "DUST",
       "CRATER",
       "DRILL",
-      "OXYGEN",
-      "NASA",
-      "ALIEN"
+      "OXYGEN"
     ]
   },
   {
@@ -7322,9 +6388,7 @@
       "PLANES",
       "COMPASS",
       "OCEAN",
-      "LEGEND",
-      "ATLANTIS",
-      "BERMUDAS"
+      "LEGEND"
     ]
   },
   {
@@ -7338,9 +6402,7 @@
       "HANGAR",
       "UFO",
       "SECRET",
-      "BASE",
-      "DREAMLAND",
-      "VEGAS"
+      "BASE"
     ]
   },
   {
@@ -7354,9 +6416,7 @@
       "WAVE",
       "PROTON",
       "ELECTRON",
-      "ENERGY",
-      "QUANTON",
-      "QUANTION"
+      "ENERGY"
     ]
   },
   {
@@ -7370,9 +6430,7 @@
       "GENE",
       "CODE",
       "CELL",
-      "SEQUENCE",
-      "FACTOR",
-      "GENETIC"
+      "SEQUENCE"
     ]
   },
   {
@@ -7386,9 +6444,7 @@
       "LIGHTS",
       "SENSOR",
       "AUTOMATION",
-      "APP",
-      "DOMOTICS",
-      "HOMESET"
+      "APP"
     ]
   },
   {
@@ -7402,9 +6458,7 @@
       "REMOTE",
       "BATTERY",
       "GIMBAL",
-      "HOVER",
-      "BUZZ",
-      "FLIER"
+      "HOVER"
     ]
   },
   {
@@ -7418,9 +6472,7 @@
       "EGG",
       "CHASHU",
       "NORI",
-      "CHOPSTICKS",
-      "UDON",
-      "NOODLE"
+      "CHOPSTICKS"
     ]
   },
   {
@@ -7434,9 +6486,7 @@
       "CHOCOLATE",
       "DIPPED",
       "FRIED",
-      "SWEET",
-      "CHURRO",
-      "ADIOS"
+      "SWEET"
     ]
   },
   {
@@ -7450,9 +6500,7 @@
       "CONE",
       "ARTISAN",
       "CREAMY",
-      "FLAVORS",
-      "BASIL",
-      "RISOTTO"
+      "FLAVORS"
     ]
   },
   {
@@ -7466,9 +6514,7 @@
       "BATTER",
       "SKILLET",
       "FOLDED",
-      "POWDERSUGAR",
-      "ROLLED",
-      "SUZETTE"
+      "POWDERSUGAR"
     ]
   },
   {
@@ -7482,9 +6528,7 @@
       "LAMB",
       "ONIONS",
       "TOMATOES",
-      "FRIES",
-      "GYROSCOPE",
-      "SPIT"
+      "FRIES"
     ]
   },
   {
@@ -7498,9 +6542,7 @@
       "SEAFOOD",
       "MUSSELS",
       "PAN",
-      "CHORIZO",
-      "FLAN",
-      "OLLA"
+      "CHORIZO"
     ]
   },
   {
@@ -7514,9 +6556,7 @@
       "GOCHUJANG",
       "VEGETABLES",
       "SESAME",
-      "BOWL",
-      "ASIAN",
-      "NORTH"
+      "BOWL"
     ]
   },
   {
@@ -7530,9 +6570,7 @@
       "MASCARPONE",
       "COCOA",
       "DESSERT",
-      "LAYER",
-      "PASTA",
-      "CAPPUCCINO"
+      "LAYER"
     ]
   },
   {
@@ -7546,9 +6584,7 @@
       "PITA",
       "HUMMUS",
       "PICKLES",
-      "CRISPY",
-      "CHICKPEA",
-      "EMIR"
+      "CRISPY"
     ]
   },
   {
@@ -7562,9 +6598,7 @@
       "RICE",
       "SESAME",
       "AVOCADO",
-      "PONZU",
-      "ALOHA",
-      "GUAVA"
+      "PONZU"
     ]
   },
   {
@@ -7578,9 +6612,7 @@
       "DOUGH",
       "TWISTED",
       "BEER",
-      "BAKED",
-      "BIER",
-      "FRAU"
+      "BAKED"
     ]
   },
   {
@@ -7594,9 +6626,7 @@
       "MELTED",
       "FORK",
       "GRUYERE",
-      "DIPPING",
-      "FONDU",
-      "BRIE"
+      "DIPPING"
     ]
   },
   {
@@ -7610,9 +6640,7 @@
       "GRAVY",
       "CRISPY",
       "BOWL",
-      "FORK",
-      "CURD",
-      "ACADIA"
+      "FORK"
     ]
   },
   {
@@ -7626,9 +6654,7 @@
       "SALSA",
       "GUACAMOLE",
       "SOURCREAM",
-      "GRIDDLE",
-      "TAMALE",
-      "ACAPULCO"
+      "GRIDDLE"
     ]
   },
   {
@@ -7642,9 +6668,7 @@
       "PASTRY",
       "CHUTNEY",
       "CRISPY",
-      "SPICED",
-      "LENTIL",
-      "UNSAMOSA"
+      "SPICED"
     ]
   },
   {
@@ -7658,9 +6682,7 @@
       "BOX",
       "COCOA",
       "LUXURY",
-      "RIBBON",
-      "RANCE",
-      "BARRIER"
+      "RIBBON"
     ]
   },
   {
@@ -7674,9 +6696,7 @@
       "LATTE",
       "CEREMONY",
       "CERAMIC",
-      "FOAM",
-      "HYSON",
-      "CHANOYU"
+      "FOAM"
     ]
   },
   {
@@ -7690,9 +6710,7 @@
       "CINNAMON",
       "WARM",
       "DOUGH",
-      "BAKERY",
-      "QUILL",
-      "SCHNECKEN"
+      "BAKERY"
     ]
   },
   {
@@ -7706,9 +6724,7 @@
       "TORTILLACHIPS",
       "BEANS",
       "SALSA",
-      "SOURCREAM",
-      "TORTILLA",
-      "AVOCADO"
+      "SOURCREAM"
     ]
   },
   {
@@ -7722,9 +6738,7 @@
       "RIBBON",
       "JUDGES",
       "HYPOTHESIS",
-      "EXPERIMENT",
-      "SCIENTESS",
-      "SCOUTING"
+      "EXPERIMENT"
     ]
   },
   {
@@ -7738,9 +6752,7 @@
       "TAG",
       "JUMPROPE",
       "SLIDE",
-      "BELL",
-      "PLAYTIME",
-      "PLAY"
+      "BELL"
     ]
   },
   {
@@ -7754,9 +6766,7 @@
       "STOPPED",
       "SEATS",
       "ROUTE",
-      "BACKPACK",
-      "PLAYBUS",
-      "POSTBUS"
+      "BACKPACK"
     ]
   },
   {
@@ -7770,9 +6780,7 @@
       "DIPLOMA",
       "TASSEL",
       "SPEECH",
-      "STAGE",
-      "ALUM",
-      "CLAS"
+      "STAGE"
     ]
   },
   {
@@ -7786,9 +6794,7 @@
       "WATERCOLOR",
       "BRUSH",
       "CLAY",
-      "SKETCHBOOK",
-      "PAINTING",
-      "CLASSROOM"
+      "SKETCHBOOK"
     ]
   },
   {
@@ -7802,9 +6808,7 @@
       "SNEAKERS",
       "PUSHUPS",
       "BLEACHERS",
-      "TRACK",
-      "FATSO",
-      "ROOM"
+      "TRACK"
     ]
   },
   {
@@ -7818,9 +6822,7 @@
       "DICTIONARY",
       "TROPHY",
       "LETTERS",
-      "STAGE",
-      "SPELLDOWN",
-      "SPELLATHON"
+      "STAGE"
     ]
   },
   {
@@ -7834,9 +6836,7 @@
       "THERMOMETER",
       "CARRIER",
       "PAW",
-      "BANDAGE",
-      "CLINICS",
-      "HOSPITALS"
+      "BANDAGE"
     ]
   },
   {
@@ -7850,9 +6850,7 @@
       "TOWER",
       "RUNWAY",
       "CLEARANCE",
-      "MONITOR",
-      "DISPATCHER",
-      "AIRPERSON"
+      "MONITOR"
     ]
   },
   {
@@ -7866,9 +6864,7 @@
       "COMPASS",
       "DRAFTING",
       "SCALE",
-      "MODEL",
-      "GROPIUS",
-      "JONES"
+      "MODEL"
     ]
   },
   {
@@ -7882,9 +6878,7 @@
       "HEADLINE",
       "DEADLINE",
       "CAMERA",
-      "INTERVIEW",
-      "EDITOR",
-      "ANCHOR"
+      "INTERVIEW"
     ]
   },
   {
@@ -7898,9 +6892,7 @@
       "MEASURINGTAPE",
       "SKETCH",
       "NEEDLE",
-      "RUNWAY",
-      "COUTURIER",
-      "FASHIONER"
+      "RUNWAY"
     ]
   },
   {
@@ -7914,9 +6906,7 @@
       "NAILS",
       "LUMBER",
       "CHISEL",
-      "SANDPAPER",
-      "CARPENTRY",
-      "LATHE"
+      "SANDPAPER"
     ]
   },
   {
@@ -7930,9 +6920,7 @@
       "VASE",
       "RIBBON",
       "SCISSORS",
-      "WATER",
-      "STEM",
-      "FERN"
+      "WATER"
     ]
   },
   {
@@ -7946,9 +6934,7 @@
       "MONITORS",
       "ACOUSTICS",
       "GUITAR",
-      "TRACKS",
-      "ECHO",
-      "MIXER"
+      "TRACKS"
     ]
   },
   {
@@ -7962,9 +6948,7 @@
       "RINGO",
       "GEORGE",
       "ABBEYROAD",
-      "SUBMARINE",
-      "STRAWBS",
-      "CARE"
+      "SUBMARINE"
     ]
   },
   {
@@ -7978,9 +6962,7 @@
       "RHAPSODY",
       "GUITAR",
       "STADIUM",
-      "MUSTACHE",
-      "SASH",
-      "TIARA"
+      "MUSTACHE"
     ]
   },
   {
@@ -7994,9 +6976,7 @@
       "THRILLER",
       "FEDORA",
       "SMOOTH",
-      "POP",
-      "ELVIS",
-      "TUPAC"
+      "POP"
     ]
   },
   {
@@ -8007,12 +6987,10 @@
     "words": [
       "GRACELAND",
       "GUITAR",
-      "HOUNDDOG",
+      "HOUND DOG",
       "JUKEBOX",
       "KING",
-      "ROCK",
-      "SYLVESTER",
-      "PRINCE"
+      "ROCK"
     ]
   },
   {
@@ -8021,14 +6999,12 @@
     "emoji": "🧣",
     "category": "Music",
     "words": [
-      "ERASTOUR",
+      "ERAS TOUR",
       "MIDNIGHTS",
       "RED",
       "CARDIGAN",
       "GUITAR",
-      "ALBUM",
-      "KESHA",
-      "ADELE"
+      "ALBUM"
     ]
   },
   {
@@ -8037,14 +7013,12 @@
     "emoji": "🐝",
     "category": "Music",
     "words": [
-      "QUEENBEY",
+      "QUEEN BEY",
       "RENAISSANCE",
       "HALFTIME",
       "VOCALS",
       "DANCE",
-      "GRAMMY",
-      "GAGA",
-      "FRAGRANCE"
+      "GRAMMY"
     ]
   },
   {
@@ -8055,12 +7029,10 @@
     "words": [
       "RAPPER",
       "DETROIT",
-      "SLIMSHADY",
+      "SLIM SHADY",
       "HOODIE",
       "RHYME",
-      "MIC",
-      "TRICE",
-      "SHADY"
+      "MIC"
     ]
   },
   {
@@ -8074,9 +7046,7 @@
       "GUITAR",
       "PEACE",
       "ROOTS",
-      "WAILERS",
-      "MELODY",
-      "RHYTHM"
+      "WAILERS"
     ]
   },
   {
@@ -8090,9 +7060,7 @@
       "STADIUM",
       "WRISTBAND",
       "SKY",
-      "ANTHEM",
-      "BAND",
-      "PALACE"
+      "ANTHEM"
     ]
   },
   {
@@ -8106,9 +7074,7 @@
       "DISCO",
       "PYRAMID",
       "SYNTH",
-      "ELECTRONIC",
-      "JUSTICE",
-      "CONTACT"
+      "ELECTRONIC"
     ]
   },
   {
@@ -8122,9 +7088,7 @@
       "BANANAS",
       "JUNGLE",
       "TIE",
-      "HAMMER",
-      "BABOON",
-      "DONKEYSHIT"
+      "HAMMER"
     ]
   },
   {
@@ -8138,9 +7102,7 @@
       "CASTLE",
       "VAMPIRE",
       "CANDLES",
-      "MOON",
-      "DRAKENGARD",
-      "PERSONA"
+      "MOON"
     ]
   },
   {
@@ -8154,9 +7116,7 @@
       "BLUE",
       "HELMET",
       "BOSS",
-      "JUMP",
-      "KATAMARI",
-      "TEKKEN"
+      "JUMP"
     ]
   },
   {
@@ -8170,9 +7130,7 @@
       "CRYSTAL",
       "MAGIC",
       "AIRSHIP",
-      "SUMMON",
-      "CHRONO",
-      "GRANDIA"
+      "SUMMON"
     ]
   },
   {
@@ -8186,9 +7144,7 @@
       "DISNEY",
       "HEART",
       "SHADOW",
-      "DOOR",
-      "QUEEN",
-      "EROS"
+      "DOOR"
     ]
   },
   {
@@ -8202,9 +7158,7 @@
       "ARMOR",
       "TRAP",
       "PALICO",
-      "POTION",
-      "LEVEL",
-      "PLAYER"
+      "POTION"
     ]
   },
   {
@@ -8218,9 +7172,7 @@
       "MASK",
       "SPIN",
       "TNT",
-      "JUNGLE",
-      "RATCHET",
-      "DAXTER"
+      "JUNGLE"
     ]
   },
   {
@@ -8234,9 +7186,7 @@
       "HORNS",
       "WINGS",
       "SPARX",
-      "GLIDE",
-      "SKYBLAZER",
-      "DAXTER"
+      "GLIDE"
     ]
   },
   {
@@ -8250,9 +7200,7 @@
       "ARMOR",
       "ALIEN",
       "MISSILE",
-      "CANNON",
-      "HATCHLING",
-      "ARAN"
+      "CANNON"
     ]
   },
   {
@@ -8266,9 +7214,7 @@
       "HERB",
       "VIRUS",
       "MANSION",
-      "AMMO",
-      "JUGGERNAUT",
-      "DRAKENGARD"
+      "AMMO"
     ]
   },
   {
@@ -8282,9 +7228,7 @@
       "RADIO",
       "FLASHLIGHT",
       "TOWN",
-      "SIREN",
-      "SINISTER",
-      "SPIDER"
+      "SIREN"
     ]
   },
   {
@@ -8298,9 +7242,7 @@
       "SWORD",
       "MEDALLION",
       "POTIONS",
-      "MONSTER",
-      "GOTHIC",
-      "LOKI"
+      "MONSTER"
     ]
   },
   {
@@ -8314,9 +7256,7 @@
       "LEAPOFFAITH",
       "TEMPLAR",
       "EAGLE",
-      "ROOFTOP",
-      "BOND",
-      "BOOTH"
+      "ROOFTOP"
     ]
   },
   {
@@ -8330,9 +7270,7 @@
       "UNDERWATER",
       "PLASMIDS",
       "WRENCH",
-      "CITY",
-      "CRYSIS",
-      "BLACK"
+      "CITY"
     ]
   },
   {
@@ -8346,9 +7284,7 @@
       "CITADEL",
       "SHEPARD",
       "REAPERS",
-      "OMNITOOL",
-      "PSEUDOMASS",
-      "GROWTH"
+      "OMNITOOL"
     ]
   },
   {
@@ -8362,9 +7298,7 @@
       "SHERPA",
       "BLIZZARD",
       "CRAMPONS",
-      "GLACIER",
-      "SAGARMATHA",
-      "HIMALAYA"
+      "GLACIER"
     ]
   },
   {
@@ -8378,9 +7312,7 @@
       "SUN",
       "CARAVAN",
       "DUST",
-      "HEAT",
-      "NAMIB",
-      "KAROO"
+      "HEAT"
     ]
   },
   {
@@ -8394,9 +7326,7 @@
       "BOAT",
       "RAINCOAT",
       "BARREL",
-      "ROAR",
-      "NIAGRA",
-      "IGUAZU"
+      "ROAR"
     ]
   },
   {
@@ -8410,9 +7340,7 @@
       "REFLECTINGPOOL",
       "AGRA",
       "TOMB",
-      "ARCH",
-      "RAAJMAHAL",
-      "SHISHMAHAL"
+      "ARCH"
     ]
   },
   {
@@ -8426,9 +7354,7 @@
       "MOUNTAIN",
       "DYNASTY",
       "STEPS",
-      "BRICKS",
-      "NINGWU",
-      "LONGSHAN"
+      "BRICKS"
     ]
   },
   {
@@ -8442,9 +7368,7 @@
       "BRIDGE",
       "BONDI",
       "KANGAROO",
-      "FERRY",
-      "PITTWATER",
-      "HOKIANGA"
+      "FERRY"
     ]
   },
   {
@@ -8458,9 +7382,7 @@
       "SAMBA",
       "COPACABANA",
       "BEACH",
-      "SUGARLOAF",
-      "SINULOG",
-      "PARIS"
+      "SUGARLOAF"
     ]
   },
   {
@@ -8474,9 +7396,7 @@
       "SKIING",
       "FONDUE",
       "COWBELL",
-      "SNOW",
-      "YODEL",
-      "AARE"
+      "SNOW"
     ]
   },
   {
@@ -8490,9 +7410,7 @@
       "ANDES",
       "LLAMA",
       "TERRACES",
-      "STONE",
-      "PERU",
-      "ASHLAR"
+      "STONE"
     ]
   },
   {
@@ -8506,9 +7424,7 @@
       "GLACIER",
       "HOTSPRING",
       "BASALT",
-      "LAVA",
-      "BATH",
-      "THERMAL"
+      "LAVA"
     ]
   },
   {
@@ -8522,9 +7438,7 @@
       "DOLPHIN",
       "TRIBUTARY",
       "MUDDY",
-      "BOAT",
-      "AMAZONIAN",
-      "IQUITOS"
+      "BOAT"
     ]
   },
   {
@@ -8535,12 +7449,10 @@
     "words": [
       "POWDERSUGAR",
       "BERRIES",
-      "WHIPPEDCREAM",
+      "WHIPPED CREAM",
       "STRAWBERRIES",
       "SYRUP",
-      "CHOCOLATE",
-      "PENSION",
-      "AROMA"
+      "CHOCOLATE"
     ]
   },
   {
@@ -8554,9 +7466,7 @@
       "CHIMICHURRI",
       "GRILL",
       "STEAK",
-      "CARVERY",
-      "VEGAN",
-      "ACRE"
+      "CARVERY"
     ]
   },
   {
@@ -8570,9 +7480,7 @@
       "FRIES",
       "TARTAR",
       "VINEGAR",
-      "LEMON",
-      "CHIP",
-      "SCROD"
+      "LEMON"
     ]
   },
   {
@@ -8586,9 +7494,7 @@
       "CILANTRO",
       "SALSA",
       "CORNTORTILLA",
-      "RADISH",
-      "SOFT",
-      "BALK"
+      "RADISH"
     ]
   },
   {
@@ -8601,10 +7507,8 @@
       "CRUST",
       "SLICED",
       "BAKING",
-      "ICECREAM",
-      "WARM",
-      "NEAT",
-      "ORDER"
+      "ICE CREAM",
+      "WARM"
     ]
   },
   {
@@ -8618,9 +7522,7 @@
       "CAPERS",
       "SESAME",
       "TOASTED",
-      "EVERYTHING",
-      "MANHATTAN",
-      "SYRACUSE"
+      "EVERYTHING"
     ]
   },
   {
@@ -8634,9 +7536,7 @@
       "CHOCOLATE",
       "CHERRY",
       "NUTS",
-      "FUDGE",
-      "SPLITS",
-      "SPLITTING"
+      "FUDGE"
     ]
   },
   {
@@ -8650,9 +7550,7 @@
       "CLAW",
       "LEMON",
       "MAYO",
-      "CELERY",
-      "REEL",
-      "REELING"
+      "CELERY"
     ]
   },
   {
@@ -8666,9 +7564,7 @@
       "JALAPENO",
       "CILANTRO",
       "TOMATO",
-      "SALT",
-      "CHIP",
-      "CHILI"
+      "SALT"
     ]
   },
   {
@@ -8681,10 +7577,8 @@
       "SPRINKLES",
       "LINER",
       "SWEET",
-      "REDVELVET",
-      "SWIRL",
-      "TART",
-      "SUGAR"
+      "RED VELVET",
+      "SWIRL"
     ]
   },
   {
@@ -8698,9 +7592,7 @@
       "CHEESEWHIZ",
       "HOAGIE",
       "PEPPERS",
-      "GRIDDLE",
-      "ONION",
-      "TEMPLE"
+      "GRIDDLE"
     ]
   },
   {
@@ -8714,9 +7606,7 @@
       "CELERY",
       "BLUECHEESE",
       "CRISPY",
-      "BONE",
-      "MILD",
-      "WING"
+      "BONE"
     ]
   },
   {
@@ -8730,9 +7620,7 @@
       "SWEET",
       "CHEWY",
       "STRAWBERRY",
-      "COLD",
-      "RICE",
-      "ADVANCES"
+      "COLD"
     ]
   },
   {
@@ -8746,9 +7634,7 @@
       "DEEPSPACE",
       "SUNSHIELD",
       "COSMOS",
-      "STAR",
-      "ASTROGRAPH",
-      "HUBBLE"
+      "STAR"
     ]
   },
   {
@@ -8762,9 +7648,7 @@
       "CRATERS",
       "AIRLOCK",
       "SOLARPANELS",
-      "REGOLITH",
-      "CRATER",
-      "EAGLE"
+      "REGOLITH"
     ]
   },
   {
@@ -8778,9 +7662,7 @@
       "SENSOR",
       "FACTORY",
       "CONVEYOR",
-      "AUTOMATION",
-      "ROBOT",
-      "ADVANCED"
+      "AUTOMATION"
     ]
   },
   {
@@ -8794,9 +7676,7 @@
       "SERVER",
       "RACKS",
       "SPEED",
-      "PETABYTES",
-      "ALTERNATE",
-      "CORE"
+      "PETABYTES"
     ]
   },
   {
@@ -8810,9 +7690,7 @@
       "MOON",
       "GLASSES",
       "SHADOW",
-      "ORBIT",
-      "SIGN",
-      "SIGNED"
+      "ORBIT"
     ]
   },
   {
@@ -8821,14 +7699,12 @@
     "emoji": "🌠",
     "category": "Science",
     "words": [
-      "SHOOTINGSTAR",
+      "SHOOTING STAR",
       "ATMOSPHERE",
       "COMET",
       "STREAK",
       "DUST",
-      "SKY",
-      "RADIANT",
-      "PERSEID"
+      "SKY"
     ]
   },
   {
@@ -8842,9 +7718,7 @@
       "POPCORN",
       "RADIO",
       "DUSK",
-      "TRUNK",
-      "CINEMAS",
-      "FILM"
+      "TRUNK"
     ]
   },
   {
@@ -8858,9 +7732,7 @@
       "SLEEVE",
       "GROOVE",
       "LP",
-      "CRACKLE",
-      "ALBUM",
-      "DISC"
+      "CRACKLE"
     ]
   },
   {
@@ -8874,9 +7746,7 @@
       "SLOTS",
       "GOAL",
       "AIRBLOWER",
-      "SCORE",
-      "ARCADE",
-      "LEVITATE"
+      "SCORE"
     ]
   },
   {
@@ -8890,9 +7760,7 @@
       "STRIPES",
       "SOLIDS",
       "EIGHTBALL",
-      "POCKET",
-      "FELT",
-      "RAIL"
+      "POCKET"
     ]
   },
   {
@@ -8906,9 +7774,7 @@
       "BOARD",
       "TRIPLE",
       "THROW",
-      "FEATHER",
-      "GAME",
-      "DARTBOARD"
+      "FEATHER"
     ]
   },
   {
@@ -8922,9 +7788,7 @@
       "DEALER",
       "FLOP",
       "FULLHOUSE",
-      "ACES",
-      "TINE",
-      "FELT"
+      "ACES"
     ]
   },
   {
@@ -8938,9 +7802,7 @@
       "DOUBLE",
       "DEALER",
       "HIT",
-      "STAND",
-      "SHOE",
-      "PUSH"
+      "STAND"
     ]
   },
   {
@@ -8954,9 +7816,7 @@
       "REDORBLACK",
       "ZERO",
       "BET",
-      "SPINNER",
-      "TOMBOLA",
-      "CARTWHEEL"
+      "SPINNER"
     ]
   },
   {
@@ -8970,9 +7830,7 @@
       "TARO",
       "JELLY",
       "WIDESTRAW",
-      "SEALED",
-      "SAGO",
-      "CREMA"
+      "SEALED"
     ]
   },
   {
@@ -8986,9 +7844,7 @@
       "LEMONADE",
       "NUGGETS",
       "SAUCE",
-      "CHICKEN",
-      "TASTE",
-      "FLAVOR"
+      "CHICKEN"
     ]
   },
   {
@@ -9002,9 +7858,7 @@
       "BACONATOR",
       "NUGGETS",
       "FRIES",
-      "CHILI",
-      "ELAINE",
-      "BOYS"
+      "CHILI"
     ]
   },
   {
@@ -9018,9 +7872,7 @@
       "TACO",
       "BAJABLAST",
       "CHALUPA",
-      "CHEESE",
-      "TACOTIME",
-      "MCDONALDS"
+      "CHEESE"
     ]
   },
   {
@@ -9034,9 +7886,7 @@
       "WINGS",
       "PANPIZZA",
       "BREADSTICKS",
-      "CHEESE",
-      "MCDONALDS",
-      "SBARRO"
+      "CHEESE"
     ]
   },
   {
@@ -9050,9 +7900,7 @@
       "DELIVERY",
       "CRUST",
       "LAVACAKE",
-      "TRACKER",
-      "ONION",
-      "SLICE"
+      "TRACKER"
     ]
   },
   {
@@ -9066,9 +7914,7 @@
       "BOSTONCREAM",
       "MUNCHKINS",
       "BAGEL",
-      "GLAZE",
-      "DONUT",
-      "RISING"
+      "GLAZE"
     ]
   },
   {
@@ -9082,9 +7928,7 @@
       "DONUTS",
       "BOX",
       "DOZEN",
-      "SWEET",
-      "STARBUCKS",
-      "IHOP"
+      "SWEET"
     ]
   },
   {
@@ -9098,9 +7942,7 @@
       "TWEETY",
       "ACME",
       "CARROT",
-      "ANVIL",
-      "LAUGHY",
-      "CRACKY"
+      "ANVIL"
     ]
   },
   {
@@ -9114,9 +7956,7 @@
       "CHASE",
       "CHEESE",
       "TRAP",
-      "BROOM",
-      "EGGNOG",
-      "TRIO"
+      "BROOM"
     ]
   },
   {
@@ -9130,9 +7970,7 @@
       "BRIAN",
       "COUCH",
       "DOG",
-      "QUAHOG",
-      "MANS",
-      "FUNNYMAN"
+      "QUAHOG"
     ]
   },
   {
@@ -9146,9 +7984,7 @@
       "CARTMAN",
       "KENNY",
       "SNOW",
-      "COLORADO",
-      "GARO",
-      "GRANT"
+      "COLORADO"
     ]
   },
   {
@@ -9160,11 +7996,9 @@
       "PERRY",
       "PLATYPUS",
       "SUMMER",
-      "ROLLERCOASTER",
+      "ROLLER COASTER",
       "INVENTIONS",
-      "BACKYARD",
-      "ANIMANIACS",
-      "GALAVANT"
+      "BACKYARD"
     ]
   },
   {
@@ -9178,9 +8012,7 @@
       "JOURNAL",
       "MYSTERYSHACK",
       "GNOMES",
-      "BILLCIPHER",
-      "DUCKTALES",
-      "RUGRATS"
+      "BILLCIPHER"
     ]
   },
   {
@@ -9194,9 +8026,7 @@
       "EEYORE",
       "PIGLET",
       "WOODS",
-      "BEAR",
-      "BRUIN",
-      "EWOK"
+      "BEAR"
     ]
   },
   {
@@ -9210,9 +8040,7 @@
       "SPLINTER",
       "SHELL",
       "KATANA",
-      "SHREDDER",
-      "MUTANT",
-      "PRETEEN"
+      "SHREDDER"
     ]
   },
   {
@@ -9226,9 +8054,7 @@
       "TRANSFORMATION",
       "CAT",
       "CRYSTAL",
-      "TUXEDOMASK",
-      "INUYASHA",
-      "BARAKAMON"
+      "TUXEDOMASK"
     ]
   },
   {
@@ -9242,9 +8068,7 @@
       "BLOWHOLE",
       "GIGANTIC",
       "SOUNDS",
-      "FLUKES",
-      "MEGAMAMMAL",
-      "BALEEN"
+      "FLUKES"
     ]
   },
   {
@@ -9258,9 +8082,7 @@
       "FLOATING",
       "FUR",
       "ROCK",
-      "WATER",
-      "OTTARIID",
-      "SEALION"
+      "WATER"
     ]
   },
   {
@@ -9274,9 +8096,7 @@
       "CHINA",
       "ROLLING",
       "PAWS",
-      "SLEEP",
-      "BEARCAT",
-      "URSOID"
+      "SLEEP"
     ]
   },
   {
@@ -9290,9 +8110,7 @@
       "MARSUPIAL",
       "POUCH",
       "TREE",
-      "CLAWS",
-      "COALA",
-      "CARBORA"
+      "CLAWS"
     ]
   },
   {
@@ -9306,9 +8124,7 @@
       "SNOW",
       "ORANGE",
       "FOREST",
-      "CUNNING",
-      "VULPINE",
-      "VULPID"
+      "CUNNING"
     ]
   },
   {
@@ -9322,9 +8138,7 @@
       "REEF",
       "NESTING",
       "EGGS",
-      "SAND",
-      "OCEAN",
-      "HAWKSBILL"
+      "SAND"
     ]
   },
   {
@@ -9338,9 +8152,7 @@
       "WATERBOTTLE",
       "SEEDS",
       "CHEEKS",
-      "TUNNEL",
-      "CAGE",
-      "GERBIL"
+      "TUNNEL"
     ]
   },
   {
@@ -9354,9 +8166,7 @@
       "TICKETS",
       "SKEEBALL",
       "TOKENS",
-      "JOYSTICK",
-      "CHANCE",
-      "TILT"
+      "JOYSTICK"
     ]
   },
   {
@@ -9370,9 +8180,7 @@
       "TRACK",
       "HAIRPIN",
       "STEERING",
-      "GASPEDAL",
-      "CIRCUIT",
-      "FORM"
+      "GASPEDAL"
     ]
   },
   {
@@ -9386,9 +8194,7 @@
       "MITTENS",
       "ZAMBONI",
       "GLIDING",
-      "SKATES",
-      "HOCKEY",
-      "EIGHT"
+      "SKATES"
     ]
   },
   {
@@ -9402,9 +8208,7 @@
       "PACKED",
       "THROW",
       "TARGET",
-      "DODGE",
-      "PELTER",
-      "SPLAT"
+      "DODGE"
     ]
   },
   {
@@ -9418,9 +8222,7 @@
       "HILL",
       "MITTENS",
       "SPEED",
-      "RUN",
-      "COAST",
-      "DOWNHILL"
+      "RUN"
     ]
   },
   {
@@ -9434,9 +8236,7 @@
       "CHOCOLATE",
       "ROASTING",
       "STICK",
-      "FIRE",
-      "GOOEY",
-      "CRACKLE"
+      "FIRE"
     ]
   },
   {
@@ -9450,9 +8250,7 @@
       "LOBBY",
       "POOL",
       "VENDINGMACHINE",
-      "PILLOW",
-      "FLAT",
-      "TOUR"
+      "PILLOW"
     ]
   },
   {
@@ -9466,9 +8264,7 @@
       "TAIGA",
       "OCEAN",
       "SWAMP",
-      "BADLANDS",
-      "BASINS",
-      "CHAPARRAL"
+      "BADLANDS"
     ]
   },
   {
@@ -9482,9 +8278,7 @@
       "SHOVEL",
       "AXE",
       "HOE",
-      "SHEARS",
-      "DEVICES",
-      "ESSENTIAL"
+      "SHEARS"
     ]
   },
   {
@@ -9498,9 +8292,7 @@
       "CORNERIA",
       "HYRULE",
       "SMASHVILLE",
-      "STADIUM",
-      "BIRDO",
-      "DASH"
+      "STADIUM"
     ]
   },
   {
@@ -9514,9 +8306,7 @@
       "GRASS",
       "ELECTRIC",
       "PSYCHIC",
-      "DRAGON",
-      "ANIME",
-      "AIRS"
+      "DRAGON"
     ]
   },
   {
@@ -9530,9 +8320,7 @@
       "BULBASAUR",
       "PIKACHU",
       "EEVEE",
-      "CYNDAQUIL",
-      "ANIME",
-      "MAGNETON"
+      "CYNDAQUIL"
     ]
   },
   {
@@ -9546,9 +8334,7 @@
       "REALITY",
       "POWER",
       "MIND",
-      "SOUL",
-      "PLAIN",
-      "PROJECTION"
+      "SOUL"
     ]
   },
   {
@@ -9562,9 +8348,7 @@
       "RAVENCLAW",
       "HUFFLEPUFF",
       "CASTLE",
-      "SORTINGHAT",
-      "TEEN",
-      "ENGLAND"
+      "SORTINGHAT"
     ]
   },
   {
@@ -9578,9 +8362,7 @@
       "RADIATORSPRINGS",
       "PISTONCUP",
       "TIRES",
-      "TRACK",
-      "ROBOT",
-      "SHORTS"
+      "TRACK"
     ]
   },
   {
@@ -9594,9 +8376,7 @@
       "SMOKEBOMB",
       "COWL",
       "BELT",
-      "CAPE",
-      "LETDOWN",
-      "PRESS"
+      "CAPE"
     ]
   },
   {
@@ -9606,13 +8386,11 @@
     "category": "Food & Drink",
     "words": [
       "WHOPPER",
-      "BIGMAC",
+      "BIG MAC",
       "BACONATOR",
-      "INNOUT",
-      "SHACKBURGER",
-      "SLIDER",
-      "COLA",
-      "FRIES"
+      "IN N OUT",
+      "SHACK BURGER",
+      "SLIDER"
     ]
   },
   {
@@ -9621,14 +8399,12 @@
     "emoji": "🥤",
     "category": "Food & Drink",
     "words": [
-      "COCACOLA",
+      "COCA COLA",
       "PEPSI",
       "SPRITE",
       "FANTA",
-      "DRPEPPER",
-      "MOUNTAINDEW",
-      "TONIC",
-      "KOLA"
+      "DR PEPPER",
+      "MOUNTAIN DEW"
     ]
   },
   {
@@ -9642,9 +8418,7 @@
       "AMERICANO",
       "LATTE",
       "MOCHA",
-      "MACCHIATO",
-      "CAFE",
-      "DRINK"
+      "MACCHIATO"
     ]
   },
   {
@@ -9653,14 +8427,12 @@
     "emoji": "🍕",
     "category": "Food & Drink",
     "words": [
-      "NEWYORK",
+      "NEW YORK",
       "DETROIT",
       "CHICAGO",
       "NEAPOLITAN",
       "SICILIAN",
-      "THINCRUST",
-      "ORDER",
-      "SLICED"
+      "THIN CRUST"
     ]
   },
   {
@@ -9670,13 +8442,11 @@
     "category": "Food & Drink",
     "words": [
       "CHEERIOS",
-      "FROSTEDFLAKES",
-      "FROOTLOOPS",
-      "LUCKYCHARMS",
-      "CAPNCRUNCH",
-      "CINNAMONTOASTCRUNCH",
-      "CEREAL",
-      "BREAKFASTS"
+      "FROSTED FLAKES",
+      "FROOT LOOPS",
+      "LUCKY CHARMS",
+      "CAPN CRUNCH",
+      "CINNAMON TOAST CRUNCH"
     ]
   },
   {
@@ -9685,14 +8455,12 @@
     "emoji": "🍦",
     "category": "Food & Drink",
     "words": [
-      "SUGARCONE",
-      "WAFFLECONE",
+      "SUGAR CONE",
+      "WAFFLE CONE",
       "DIP",
       "SPRINKLES",
       "SCOOP",
-      "CHERRY",
-      "HYPERBOLE",
-      "CONE"
+      "CHERRY"
     ]
   },
   {
@@ -9706,9 +8474,7 @@
       "ANDY",
       "REX",
       "SLINKY",
-      "CLAW",
-      "DINOSAUR",
-      "ANTZ"
+      "CLAW"
     ]
   },
   {
@@ -9722,9 +8488,7 @@
       "CLOWNFISH",
       "SHARK",
       "ANEMONE",
-      "CURRENT",
-      "MADAGASCAR",
-      "BOLT"
+      "CURRENT"
     ]
   },
   {
@@ -9738,9 +8502,7 @@
       "OLAF",
       "SNOWMAN",
       "ICE",
-      "CASTLE",
-      "COMA",
-      "LINER"
+      "CASTLE"
     ]
   },
   {
@@ -9754,9 +8516,7 @@
       "SCAR",
       "SAVANNA",
       "TIMON",
-      "PUMBAA",
-      "DINOSAUR",
-      "ANTZ"
+      "PUMBAA"
     ]
   },
   {
@@ -9770,9 +8530,7 @@
       "BOO",
       "DOOR",
       "SCREAM",
-      "FACTORY",
-      "CELIA",
-      "SCARER"
+      "FACTORY"
     ]
   },
   {
@@ -9786,9 +8544,7 @@
       "CARPET",
       "LAMP",
       "WISHES",
-      "SULTAN",
-      "JAFAR",
-      "ANIMATE"
+      "SULTAN"
     ]
   },
   {
@@ -9802,9 +8558,7 @@
       "ROSE",
       "TEAPOT",
       "CASTLE",
-      "CANDLE",
-      "BEAUTE",
-      "BEAUTINESS"
+      "CANDLE"
     ]
   },
   {
@@ -9818,9 +8572,7 @@
       "SEBASTIAN",
       "TRIDENT",
       "FORK",
-      "OCEAN",
-      "THUMBELINA",
-      "PERSINETTE"
+      "OCEAN"
     ]
   },
   {
@@ -9834,9 +8586,7 @@
       "HOOK",
       "OCEAN",
       "ISLAND",
-      "TEFITTI",
-      "ABEL",
-      "FOSTER"
+      "TEFITTI"
     ]
   },
   {
@@ -9850,9 +8600,7 @@
       "BANANA",
       "OVERALLS",
       "GOGGLES",
-      "MOON",
-      "MEGAMIND",
-      "SING"
+      "MOON"
     ]
   },
   {
@@ -9866,9 +8614,7 @@
       "SUPERHERO",
       "SYNDROME",
       "MASK",
-      "CAPE",
-      "MINIONS",
-      "BOLT"
+      "CAPE"
     ]
   },
   {
@@ -9882,9 +8628,7 @@
       "RESTAURANT",
       "KITCHEN",
       "CHEESE",
-      "SOUP",
-      "CONFIT",
-      "PIXAR"
+      "SOUP"
     ]
   },
   {
@@ -9898,9 +8642,7 @@
       "RUSSELL",
       "HOUSE",
       "BADGE",
-      "WILDERNESS",
-      "KISS",
-      "STARLET"
+      "WILDERNESS"
     ]
   },
   {
@@ -9914,9 +8656,7 @@
       "SKELETON",
       "LANDOFDEAD",
       "MUSIC",
-      "ANCESTORS",
-      "CHANEL",
-      "BILL"
+      "ANCESTORS"
     ]
   },
   {
@@ -9930,9 +8670,7 @@
       "DRAGON",
       "TIGER",
       "MASTER",
-      "BAMBOO",
-      "BOLT",
-      "MEGAMIND"
+      "BAMBOO"
     ]
   },
   {
@@ -9946,9 +8684,7 @@
       "GLORIA",
       "MELMAN",
       "PENGUINS",
-      "ISLAND",
-      "CLOVE",
-      "ROMANCE"
+      "ISLAND"
     ]
   },
   {
@@ -9962,9 +8698,7 @@
       "VIKING",
       "SADDLE",
       "FLIGHT",
-      "ISLAND",
-      "SOPHIE",
-      "STARLIGHT"
+      "ISLAND"
     ]
   },
   {
@@ -9978,9 +8712,7 @@
       "DIEGO",
       "SCRAT",
       "ACORN",
-      "GLACIER",
-      "SAHARA",
-      "MASTODON"
+      "GLACIER"
     ]
   },
   {
@@ -9994,9 +8726,7 @@
       "BOOBYTRAP",
       "PIZZA",
       "ATTIC",
-      "BASEMENT",
-      "PIXELS",
-      "BINGO"
+      "BASEMENT"
     ]
   },
   {
@@ -10010,9 +8740,7 @@
       "SANTA",
       "WORKSHOP",
       "SNOWBALL",
-      "NEWYORK",
-      "PERI",
-      "BROWNIE"
+      "NEW YORK"
     ]
   },
   {
@@ -10026,9 +8754,7 @@
       "TREX",
       "FLASHLIGHT",
       "GUARD",
-      "WAX",
-      "MINIONS",
-      "ROBOTS"
+      "WAX"
     ]
   },
   {
@@ -10042,9 +8768,7 @@
       "SUNGLASSES",
       "ALIENS",
       "PUG",
-      "LASER",
-      "MAFIOSO",
-      "FEDERAL"
+      "LASER"
     ]
   },
   {
@@ -10058,9 +8782,7 @@
       "JUNGLE",
       "STAMPEDE",
       "DICE",
-      "TRAP",
-      "BLACKOUT",
-      "DINOTOPIA"
+      "TRAP"
     ]
   },
   {
@@ -10074,9 +8796,7 @@
       "FACTORY",
       "CHOCOLATE",
       "RIVER",
-      "CANDY",
-      "DAHL",
-      "WILDER"
+      "CANDY"
     ]
   },
   {
@@ -10090,9 +8810,7 @@
       "SLEIGH",
       "CHIMNEY",
       "CAVE",
-      "HEART",
-      "GREEN",
-      "MEAN"
+      "HEART"
     ]
   },
   {
@@ -10106,9 +8824,7 @@
       "RUBYSLIPPERS",
       "TINMAN",
       "SCARECROW",
-      "TORNADO",
-      "CINDERELLA",
-      "DUMBO"
+      "TORNADO"
     ]
   },
   {
@@ -10122,9 +8838,7 @@
       "HOOK",
       "FLYING",
       "PIXIEDUST",
-      "SHADOW",
-      "MANBOY",
-      "JUVENILE"
+      "SHADOW"
     ]
   },
   {
@@ -10138,9 +8852,7 @@
       "CHIMNEY",
       "SPOONFUL",
       "KITE",
-      "NANNY",
-      "CINDERELLA",
-      "PINOCCHIO"
+      "NANNY"
     ]
   },
   {
@@ -10154,9 +8866,7 @@
       "HATTER",
       "CHESHIRE",
       "QUEEN",
-      "CARDS",
-      "STRAW",
-      "MYSTIFIED"
+      "CARDS"
     ]
   },
   {
@@ -10170,9 +8880,7 @@
       "GEPPETTO",
       "CRICKET",
       "WHALE",
-      "WOODEN",
-      "STROMBOLI",
-      "CANDLEWICK"
+      "WOODEN"
     ]
   },
   {
@@ -10186,9 +8894,7 @@
       "MIDNIGHT",
       "BALL",
       "FAIRY",
-      "DRESS",
-      "GODMOTHER",
-      "BEANSTALK"
+      "DRESS"
     ]
   },
   {
@@ -10202,9 +8908,7 @@
       "MIRROR",
       "POISON",
       "FOREST",
-      "COTTAGE",
-      "SNOWY",
-      "COLORLESS"
+      "COTTAGE"
     ]
   },
   {
@@ -10218,9 +8922,7 @@
       "CASTLE",
       "DRAGON",
       "KISS",
-      "FOREST",
-      "PINOCCHIO",
-      "CINDERELLA"
+      "FOREST"
     ]
   },
   {
@@ -10234,9 +8936,7 @@
       "SWORD",
       "AVALANCHE",
       "DISGUISE",
-      "ARMY",
-      "MERIDA",
-      "LILO"
+      "ARMY"
     ]
   },
   {
@@ -10250,9 +8950,7 @@
       "VINES",
       "TREEHOUSE",
       "SURFING",
-      "SPEAR",
-      "UNTAMED",
-      "APES"
+      "SPEAR"
     ]
   },
   {
@@ -10266,9 +8964,7 @@
       "HADES",
       "HYDRA",
       "HERO",
-      "STRENGTH",
-      "STEVE",
-      "ALCIDES"
+      "STRENGTH"
     ]
   },
   {
@@ -10282,9 +8978,7 @@
       "HIGHWAY",
       "ROUTE",
       "TIRESHOP",
-      "GARAGE",
-      "HOSE",
-      "WHIP"
+      "GARAGE"
     ]
   },
   {
@@ -10298,9 +8992,7 @@
       "ARROW",
       "SCOTLAND",
       "BEAR",
-      "TARTAN",
-      "LION",
-      "HERO"
+      "TARTAN"
     ]
   },
   {
@@ -10314,9 +9006,7 @@
       "CANDLE",
       "DOORS",
       "FAMILY",
-      "MAGIC",
-      "CINEMA",
-      "CINEMAS"
+      "MAGIC"
     ]
   },
   {
@@ -10330,9 +9020,7 @@
       "POLICE",
       "FOX",
       "CITY",
-      "CARROT",
-      "FAMOUS",
-      "STAR"
+      "CARROT"
     ]
   },
   {
@@ -10346,9 +9034,7 @@
       "BLUESHELL",
       "DRIFT",
       "MUSHROOM",
-      "RAINBOWROAD",
-      "CIAO",
-      "BACK"
+      "RAINBOWROAD"
     ]
   },
   {
@@ -10362,9 +9048,7 @@
       "AIRSHIP",
       "TIARA",
       "FOSSIL",
-      "GLOBE",
-      "BIRDO",
-      "NINTENDO"
+      "GLOBE"
     ]
   },
   {
@@ -10378,9 +9062,7 @@
       "GHOSTS",
       "FLASHLIGHT",
       "PORTRAIT",
-      "BOO",
-      "TESTA",
-      "BALLROOM"
+      "BOO"
     ]
   },
   {
@@ -10394,9 +9076,7 @@
       "LAVA",
       "BLAZE",
       "GHAST",
-      "QUARTZ",
-      "HADES",
-      "HELL"
+      "QUARTZ"
     ]
   },
   {
@@ -10410,9 +9090,7 @@
       "PEARL",
       "PORTAL",
       "PURPUR",
-      "ELYTRA",
-      "ABOLISH",
-      "ABOLITION"
+      "ELYTRA"
     ]
   },
   {
@@ -10426,9 +9104,7 @@
       "TRAINER",
       "ARENA",
       "CHALLENGE",
-      "TROPHY",
-      "FLIES",
-      "STRIP"
+      "TROPHY"
     ]
   },
   {
@@ -10442,9 +9118,7 @@
       "LUGIA",
       "ZAPDOS",
       "MOLTRES",
-      "ARTICUNO",
-      "ANATOMISTS",
-      "ANCESTORS"
+      "ARTICUNO"
     ]
   },
   {
@@ -10458,9 +9132,7 @@
       "MINIS",
       "CHUGJUG",
       "SHOTGUN",
-      "SCAR",
-      "TROVE",
-      "BOOTY"
+      "SCAR"
     ]
   },
   {
@@ -10474,9 +9146,7 @@
       "NURSERY",
       "TRADING",
       "HOUSES",
-      "NEON",
-      "WAIT",
-      "ACCEPT"
+      "NEON"
     ]
   },
   {
@@ -10490,9 +9160,7 @@
       "ROLEPLAY",
       "POLICE",
       "BANK",
-      "ESTATE",
-      "ROBLOXIAN",
-      "UPTON"
+      "ESTATE"
     ]
   },
   {
@@ -10506,9 +9174,7 @@
       "GUARDIAN",
       "STAMINA",
       "KOROK",
-      "MASTERSWORD",
-      "TINGLE",
-      "EARTH"
+      "MASTERSWORD"
     ]
   },
   {
@@ -10522,9 +9188,7 @@
       "MYSTERYBOX",
       "JUGGERNAUT",
       "ROUND",
-      "PERK",
-      "MUSTER",
-      "CLAIM"
+      "PERK"
     ]
   },
   {
@@ -10538,9 +9202,7 @@
       "GIBRALTAR",
       "PATHFINDER",
       "LIFELINE",
-      "OCTANE",
-      "THESEUS",
-      "STORY"
+      "OCTANE"
     ]
   },
   {
@@ -10554,9 +9216,7 @@
       "MERCY",
       "GENJI",
       "WIDOWMAKER",
-      "DVA",
-      "BISHOP",
-      "CHARGE"
+      "DVA"
     ]
   },
   {
@@ -10570,9 +9230,7 @@
       "SAGE",
       "REYNA",
       "SOVA",
-      "OMEN",
-      "ACTORS",
-      "AGENCIES"
+      "OMEN"
     ]
   },
   {
@@ -10586,9 +9244,7 @@
       "SNIPER",
       "MEDIC",
       "SCOUT",
-      "SENTRY",
-      "OVERWATCH",
-      "PORTAL"
+      "SENTRY"
     ]
   },
   {
@@ -10602,9 +9258,7 @@
       "SURVIVOR",
       "KILLER",
       "PALLET",
-      "HATCH",
-      "OUTLAST",
-      "PERCEPTION"
+      "HATCH"
     ]
   },
   {
@@ -10618,9 +9272,7 @@
       "AIRDROP",
       "BASE",
       "SCRAP",
-      "RADIATION",
-      "AUTOECIOUS",
-      "EATS"
+      "RADIATION"
     ]
   },
   {
@@ -10634,9 +9286,7 @@
       "CHEST",
       "KRAKEN",
       "SAILS",
-      "SHROUD",
-      "MEDIEVIL",
-      "SUBNAUTICA"
+      "SHROUD"
     ]
   },
   {
@@ -10650,9 +9300,7 @@
       "REAPER",
       "OXYGEN",
       "TITANIUM",
-      "BASE",
-      "ASEA",
-      "ATLANTIC"
+      "BASE"
     ]
   },
   {
@@ -10666,9 +9314,7 @@
       "GIANT",
       "WIZARD",
       "DRAGON",
-      "PEKKA",
-      "FEUD",
-      "CLASHING"
+      "PEKKA"
     ]
   },
   {
@@ -10682,9 +9328,7 @@
       "DEDEDE",
       "METAKNIGHT",
       "FLOAT",
-      "COPY",
-      "ANIMATE",
-      "BRUNO"
+      "COPY"
     ]
   },
   {
@@ -10698,9 +9342,7 @@
       "EGGS",
       "FEATHERS",
       "BLOCKS",
-      "TNT",
-      "BEJEWELED",
-      "CHUZZLE"
+      "TNT"
     ]
   },
   {
@@ -10714,9 +9356,7 @@
       "WALNUT",
       "LAWNMOWER",
       "ZOMBIE",
-      "CHERRY",
-      "COMMON",
-      "AGAINST"
+      "CHERRY"
     ]
   },
   {
@@ -10730,9 +9370,7 @@
       "ARMOR",
       "BFG",
       "DEMON",
-      "CHAINSAW",
-      "BANE",
-      "GEORGE"
+      "CHAINSAW"
     ]
   },
   {
@@ -10746,9 +9384,7 @@
       "HOLLOW",
       "YOUDIED",
       "SHIELD",
-      "SWORD",
-      "HIDDEN",
-      "DETOUR"
+      "SWORD"
     ]
   },
   {
@@ -10762,9 +9398,7 @@
       "BEAST",
       "CANE",
       "MOON",
-      "BLOOD",
-      "PATHOGENS",
-      "PATHOGEN"
+      "BLOOD"
     ]
   },
   {
@@ -10778,9 +9412,7 @@
       "CHARM",
       "SOUL",
       "BUG",
-      "HALLOWNEST",
-      "HEADLANDER",
-      "INSIDE"
+      "HALLOWNEST"
     ]
   },
   {
@@ -10794,9 +9426,7 @@
       "CARROT",
       "FLOWER",
       "FROG",
-      "PIRATE",
-      "BOWLHEAD",
-      "DISHHEAD"
+      "PIRATE"
     ]
   },
   {
@@ -10810,9 +9440,7 @@
       "RAID",
       "DUNGEON",
       "GUILD",
-      "MOUNT",
-      "FLEET",
-      "AERODROME"
+      "MOUNT"
     ]
   },
   {
@@ -10826,9 +9454,7 @@
       "SEPHIROTH",
       "TIFA",
       "AERITH",
-      "MATERIA",
-      "PATAPON",
-      "PERSONA"
+      "MATERIA"
     ]
   },
   {
@@ -10842,9 +9468,7 @@
       "PROTOSS",
       "MINERALS",
       "GAS",
-      "PYLON",
-      "STARLORE",
-      "ASTROMANCY"
+      "PYLON"
     ]
   },
   {
@@ -10858,9 +9482,7 @@
       "PORTAL",
       "POTIONS",
       "GOLD",
-      "SKELETONS",
-      "WYOMING",
-      "HELL"
+      "SKELETONS"
     ]
   },
   {
@@ -10874,9 +9496,7 @@
       "HEADPHONES",
       "SNEAKERS",
       "DEODORANT",
-      "LOCK",
-      "TALC",
-      "SHOES"
+      "LOCK"
     ]
   },
   {
@@ -10890,9 +9510,7 @@
       "BATTERY",
       "SCISSORS",
       "MATCHES",
-      "PENS",
-      "AROMA",
-      "ODOR"
+      "PENS"
     ]
   },
   {
@@ -10906,9 +9524,7 @@
       "ERASER",
       "CALCULATOR",
       "RULER",
-      "FOLDER",
-      "KNAPSACK",
-      "PACK"
+      "FOLDER"
     ]
   },
   {
@@ -10922,9 +9538,7 @@
       "PASSPORT",
       "BOARDINGPASS",
       "LAPTOP",
-      "SHOES",
-      "LOADMASTER",
-      "JOURNEY"
+      "SHOES"
     ]
   },
   {
@@ -10938,9 +9552,7 @@
       "REGISTRATION",
       "INSURANCE",
       "NAPKINS",
-      "TIREGAUGE",
-      "ABSCESS",
-      "ACCUMULATE"
+      "TIREGAUGE"
     ]
   },
   {
@@ -10954,9 +9566,7 @@
       "GAUZE",
       "SCISSORS",
       "THERMOMETER",
-      "OINTMENT",
-      "IFAK",
-      "START"
+      "OINTMENT"
     ]
   },
   {
@@ -10970,9 +9580,7 @@
       "THERMOS",
       "FRUIT",
       "NAPKINS",
-      "PLATES",
-      "HANDBASKET",
-      "HAMPER"
+      "PLATES"
     ]
   },
   {
@@ -10986,9 +9594,7 @@
       "LAWNMOWER",
       "HOSE",
       "SHEARS",
-      "WHEELBARROW",
-      "TOOLSHED",
-      "TOOLHOUSE"
+      "WHEELBARROW"
     ]
   },
   {
@@ -11002,9 +9608,7 @@
       "SHAMPOO",
       "SOAP",
       "RAZOR",
-      "LOTION",
-      "CUPBOARD",
-      "BATHROOMS"
+      "LOTION"
     ]
   },
   {
@@ -11018,9 +9622,7 @@
       "CHARGER",
       "TOILETRIES",
       "SHOES",
-      "JACKET",
-      "CASE",
-      "PACK"
+      "JACKET"
     ]
   },
   {
@@ -11034,9 +9636,7 @@
       "NOTEPAD",
       "PEN",
       "STAPLER",
-      "LAMP",
-      "DESKTOP",
-      "WORK"
+      "LAMP"
     ]
   },
   {
@@ -11050,9 +9650,7 @@
       "BOOK",
       "WATERGLASS",
       "PHONE",
-      "CHARGER",
-      "DRESSER",
-      "BEDSIDE"
+      "CHARGER"
     ]
   },
   {
@@ -11066,9 +9664,7 @@
       "BASKET",
       "BLEACH",
       "DRYER",
-      "HANGERS",
-      "SCULLERY",
-      "BATHROOM"
+      "HANGERS"
     ]
   },
   {
@@ -11082,9 +9678,7 @@
       "CANSOUP",
       "RICE",
       "FLOUR",
-      "SPICES",
-      "CABINET",
-      "SHELF"
+      "SPICES"
     ]
   },
   {
@@ -11098,9 +9692,7 @@
       "SCREWDRIVER",
       "NAILS",
       "LEVEL",
-      "DRILL",
-      "TOOL",
-      "ATTIC"
+      "DRILL"
     ]
   },
   {
@@ -11114,9 +9706,7 @@
       "COMPASS",
       "ROPE",
       "MATCHES",
-      "TENT",
-      "RUCKSACK",
-      "GEAR"
+      "TENT"
     ]
   },
   {
@@ -11130,9 +9720,7 @@
       "GRINDER",
       "FILTER",
       "SUGAR",
-      "SPOON",
-      "CAFE",
-      "DELI"
+      "SPOON"
     ]
   },
   {
@@ -11146,9 +9734,7 @@
       "CANDY",
       "SODA",
       "PRETZEL",
-      "SLUSHIE",
-      "COMMISSARY",
-      "CANTEEN"
+      "SLUSHIE"
     ]
   },
   {
@@ -11162,9 +9748,7 @@
       "MINIBAR",
       "BALCONY",
       "TOWELS",
-      "KEYCARD",
-      "LOUNGE",
-      "SUITE"
+      "KEYCARD"
     ]
   },
   {
@@ -11176,11 +9760,9 @@
       "SUNSCREEN",
       "TOWEL",
       "SUNGLASSES",
-      "FLIPFLOPS",
+      "FLIP FLOPS",
       "BOOK",
-      "SNACKS",
-      "CARRYALL",
-      "HOLDALL"
+      "SNACKS"
     ]
   },
   {
@@ -11194,9 +9776,7 @@
       "PRUNER",
       "SEEDS",
       "KNEEPAD",
-      "WEEDER",
-      "DEVICE",
-      "GOAT"
+      "WEEDER"
     ]
   },
   {
@@ -11210,9 +9790,7 @@
       "SHARPENER",
       "MARKERS",
       "RULER",
-      "PEN",
-      "PICK",
-      "PAINTING"
+      "PEN"
     ]
   },
   {
@@ -11226,9 +9804,7 @@
       "ID",
       "RECEIPT",
       "COINS",
-      "PHOTO",
-      "MINISTER",
-      "ACCIDENT"
+      "PHOTO"
     ]
   },
   {
@@ -11242,9 +9818,7 @@
       "SCISSORS",
       "THIMBLE",
       "BUTTONS",
-      "PINS",
-      "BASKETRY",
-      "WORKBASKET"
+      "PINS"
     ]
   },
   {
@@ -11258,9 +9832,7 @@
       "BUTTER",
       "EGGS",
       "ROLLINGPIN",
-      "WHISK",
-      "OVEN",
-      "COOK"
+      "WHISK"
     ]
   },
   {
@@ -11274,9 +9846,7 @@
       "BURGERS",
       "HOTDOGS",
       "COOLER",
-      "SPATULA",
-      "BARBECUE",
-      "SPIT"
+      "SPATULA"
     ]
   },
   {
@@ -11290,9 +9860,7 @@
       "TWIX",
       "MILKYWAY",
       "REESES",
-      "BUTTERFINGER",
-      "CANDIES",
-      "CHOCOLATES"
+      "BUTTERFINGER"
     ]
   },
   {
@@ -11302,13 +9870,11 @@
     "category": "Food & Drink",
     "words": [
       "CHEERIOS",
-      "FROOTLOOPS",
+      "FROOT LOOPS",
       "CORNFLAKES",
-      "LUCKYCHARMS",
-      "FROSTEDFLAKES",
-      "RAISINBRAN",
-      "HEAD",
-      "BRAN"
+      "LUCKY CHARMS",
+      "FROSTED FLAKES",
+      "RAISINBRAN"
     ]
   },
   {
@@ -11320,11 +9886,9 @@
       "HOTFUDGE",
       "SPRINKLES",
       "CHERRY",
-      "WHIPPEDCREAM",
+      "WHIPPED CREAM",
       "CARAMEL",
-      "PEANUTS",
-      "SUNDAE",
-      "SPLIT"
+      "PEANUTS"
     ]
   },
   {
@@ -11338,9 +9902,7 @@
       "HONEYMUSTARD",
       "SWEETSOUR",
       "MAYO",
-      "BUFFALO",
-      "DIPS",
-      "QUESO"
+      "BUFFALO"
     ]
   },
   {
@@ -11354,9 +9916,7 @@
       "SCONE",
       "DANISH",
       "TURNOVER",
-      "CINNAMONROLL",
-      "AROMA",
-      "BABKA"
+      "CINNAMONROLL"
     ]
   },
   {
@@ -11370,9 +9930,7 @@
       "CHEESESTICKS",
       "SALAD",
       "SODAS",
-      "DIP",
-      "PEEL",
-      "OREGANO"
+      "DIP"
     ]
   },
   {
@@ -11386,9 +9944,7 @@
       "ONION",
       "PICKLES",
       "CHEESE",
-      "BACON",
-      "PICKLE",
-      "SLAW"
+      "BACON"
     ]
   },
   {
@@ -11402,9 +9958,7 @@
       "SASHIMI",
       "TEMAKI",
       "SPICYTUNA",
-      "DRAGONROLL",
-      "SEAFOOD",
-      "DISH"
+      "DRAGONROLL"
     ]
   },
   {
@@ -11418,9 +9972,7 @@
       "TAMALES",
       "CHURROS",
       "QUESADILLA",
-      "HORCHATA",
-      "GUAJOLOTA",
-      "TACO"
+      "HORCHATA"
     ]
   },
   {
@@ -11434,9 +9986,7 @@
       "PANNACOTTA",
       "GELATO",
       "BISCOTTI",
-      "ZEPPOLE",
-      "RICOTTA",
-      "CREAMY"
+      "ZEPPOLE"
     ]
   },
   {
@@ -11450,9 +10000,7 @@
       "SMOOTHIE",
       "MILKSHAKE",
       "COCONUTWATER",
-      "SODAPOP",
-      "TONIC",
-      "HOUSE"
+      "SODAPOP"
     ]
   },
   {
@@ -11466,9 +10014,7 @@
       "LATTE",
       "MOCHA",
       "MACCHIATO",
-      "AMERICANO",
-      "PRACTICING",
-      "SALES"
+      "AMERICANO"
     ]
   },
   {
@@ -11482,9 +10028,7 @@
       "STRIP",
       "SIRLOIN",
       "TBONE",
-      "FLANK",
-      "STEAKHOUSE",
-      "CUBE"
+      "FLANK"
     ]
   },
   {
@@ -11498,9 +10042,7 @@
       "CLAMCHOWDER",
       "LOBSTERTAIL",
       "SHRIMP",
-      "CALAMARI",
-      "SCALLOP",
-      "QUAHOG"
+      "CALAMARI"
     ]
   },
   {
@@ -11514,9 +10056,7 @@
       "MELON",
       "GRAPES",
       "PINEAPPLE",
-      "KIWI",
-      "ORANGE",
-      "AVOCADO"
+      "KIWI"
     ]
   },
   {
@@ -11530,9 +10070,7 @@
       "SWISS",
       "PARMESAN",
       "GOUDA",
-      "PROVOLONE",
-      "GOAT",
-      "AMERICAN"
+      "PROVOLONE"
     ]
   },
   {
@@ -11542,13 +10080,11 @@
     "category": "Food & Drink",
     "words": [
       "HOTCHOCOLATE",
-      "GREENTEA",
+      "GREEN TEA",
       "CHAI",
       "CIDER",
       "COFFEE",
-      "HERBALTEA",
-      "THERMOS",
-      "TEACUP"
+      "HERBALTEA"
     ]
   },
   {
@@ -11557,14 +10093,12 @@
     "emoji": "🥔",
     "category": "Food & Drink",
     "words": [
-      "FRENCHFRIES",
+      "FRENCH FRIES",
       "MASHED",
       "BAKEDPOTATO",
       "HASHBROWNS",
       "TATERTOTS",
-      "WEDGES",
-      "GRAVY",
-      "SWEET"
+      "WEDGES"
     ]
   },
   {
@@ -11578,9 +10112,7 @@
       "RINGS",
       "SOURPATCH",
       "COLA",
-      "JELLYBEANS",
-      "ICKY",
-      "CARAMEL"
+      "JELLYBEANS"
     ]
   },
   {
@@ -11592,11 +10124,9 @@
       "POPCORN",
       "CORNDOG",
       "FUNNELCAKE",
-      "COTTONCANDY",
+      "COTTON CANDY",
       "PRETZEL",
-      "LEMONADE",
-      "HOTDOG",
-      "AIRS"
+      "LEMONADE"
     ]
   },
   {
@@ -11610,9 +10140,7 @@
       "MINISTRONE",
       "FRENCHONION",
       "CHOWDER",
-      "RAMEN",
-      "SOUPSPOON",
-      "SOUPS"
+      "RAMEN"
     ]
   },
   {
@@ -11626,9 +10154,7 @@
       "DRESSING",
       "CUCUMBER",
       "TOMATOES",
-      "CARROTS",
-      "TONGS",
-      "GREENS"
+      "CARROTS"
     ]
   },
   {
@@ -11642,9 +10168,7 @@
       "PRETZELS",
       "POPCORN",
       "CHEESPUFFS",
-      "CRACKERS",
-      "NIBBLE",
-      "NIBBLES"
+      "CRACKERS"
     ]
   },
   {
@@ -11658,9 +10182,7 @@
       "FUSILLI",
       "MACARONI",
       "RIGATONI",
-      "BOWTIE",
-      "SHELL",
-      "PIPE"
+      "BOWTIE"
     ]
   },
   {
@@ -11674,9 +10196,7 @@
       "COINS",
       "DICE",
       "BOARD",
-      "CHANCE",
-      "STAR",
-      "NINTENDO"
+      "CHANCE"
     ]
   },
   {
@@ -11690,9 +10210,7 @@
       "NET",
       "TABLE",
       "SERVE",
-      "SMASH",
-      "PINGPONG",
-      "TABLEMATE"
+      "SMASH"
     ]
   },
   {
@@ -11706,9 +10224,7 @@
       "COURT",
       "DODGE",
       "THROW",
-      "CATCH",
-      "CARDS",
-      "CARRY"
+      "CATCH"
     ]
   },
   {
@@ -11722,9 +10238,7 @@
       "NET",
       "SMASH",
       "SERVE",
-      "COURT",
-      "SINGLE",
-      "SINGLING"
+      "COURT"
     ]
   },
   {
@@ -11738,9 +10252,7 @@
       "HELMET",
       "PADS",
       "STICK",
-      "JERSEY",
-      "FORWARD",
-      "SHINPAD"
+      "JERSEY"
     ]
   },
   {
@@ -11754,9 +10266,7 @@
       "CHAIRS",
       "BURGERS",
       "BEER",
-      "MUSIC",
-      "ARENA",
-      "CABER"
+      "MUSIC"
     ]
   },
   {
@@ -11770,9 +10280,7 @@
       "WICKETS",
       "BOWLER",
       "PITCH",
-      "BOUNDARY",
-      "CRICKETING",
-      "CRICKETER"
+      "BOUNDARY"
     ]
   },
   {
@@ -11786,9 +10294,7 @@
       "BALL",
       "PITCH",
       "TACKLE",
-      "POSTS",
-      "FIXTURE",
-      "SEVENS"
+      "POSTS"
     ]
   },
   {
@@ -11802,9 +10308,7 @@
       "IRONS",
       "TEES",
       "BALLS",
-      "TOWEL",
-      "IRON",
-      "CADDIE"
+      "TOWEL"
     ]
   },
   {
@@ -11818,9 +10322,7 @@
       "GOAL",
       "TREAD",
       "WATER",
-      "POOL",
-      "FIELD",
-      "GAME"
+      "POOL"
     ]
   },
   {
@@ -11834,9 +10336,7 @@
       "TARGET",
       "BULLSEYE",
       "QUIVER",
-      "STRING",
-      "CLOUT",
-      "WAND"
+      "STRING"
     ]
   },
   {
@@ -11850,9 +10350,7 @@
       "TRACK",
       "DERBY",
       "HORSESHOE",
-      "STALL",
-      "RACEHORSE",
-      "TOUT"
+      "STALL"
     ]
   },
   {
@@ -11866,9 +10364,7 @@
       "HELMET",
       "TRICKS",
       "PEGS",
-      "TIRES",
-      "ARENA",
-      "BANDSHELL"
+      "TIRES"
     ]
   },
   {
@@ -11882,9 +10378,7 @@
       "COXSWAIN",
       "RIVER",
       "STROKE",
-      "SEAT",
-      "EIGHT",
-      "SCULL"
+      "SEAT"
     ]
   },
   {
@@ -11898,9 +10392,7 @@
       "SENSEI",
       "TATAMI",
       "PUNCH",
-      "KICK",
-      "CHOP",
-      "JUDO"
+      "KICK"
     ]
   },
   {
@@ -11914,9 +10406,7 @@
       "JACKET",
       "LUNGE",
       "PISTE",
-      "TOUCH",
-      "EPEE",
-      "RAPIER"
+      "TOUCH"
     ]
   },
   {
@@ -11930,9 +10420,7 @@
       "RELAY",
       "BATON",
       "SHOTPUT",
-      "CLEATS",
-      "ATHLETICS",
-      "TRACKED"
+      "CLEATS"
     ]
   },
   {
@@ -11946,9 +10434,7 @@
       "HOOK",
       "LURE",
       "TACKLEBOX",
-      "SINKER",
-      "LURES",
-      "HOOKS"
+      "SINKER"
     ]
   },
   {
@@ -11962,9 +10448,7 @@
       "TOUCAN",
       "SNAKE",
       "SLOTH",
-      "LEOPARD",
-      "BEAST",
-      "LAIR"
+      "LEOPARD"
     ]
   },
   {
@@ -11978,9 +10462,7 @@
       "ORCA",
       "SQUID",
       "MANATEE",
-      "STINGRAY",
-      "TITANIC",
-      "GYRE"
+      "STINGRAY"
     ]
   },
   {
@@ -11994,9 +10476,7 @@
       "ROBIN",
       "JAY",
       "FINCH",
-      "SPARROW",
-      "GUAN",
-      "DEER"
+      "SPARROW"
     ]
   },
   {
@@ -12010,9 +10490,7 @@
       "MAINECOON",
       "BENGAL",
       "RAGDOLL",
-      "TABBY",
-      "SHORTHAIR",
-      "BIRDER"
+      "TABBY"
     ]
   },
   {
@@ -12026,9 +10504,7 @@
       "SHAKE",
       "ROLLOVER",
       "FETCH",
-      "BARK",
-      "TRICK",
-      "CONJURE"
+      "BARK"
     ]
   },
   {
@@ -12042,9 +10518,7 @@
       "RACCOON",
       "OPOSSUM",
       "FIREFLY",
-      "MOTH",
-      "MEMENTO",
-      "HITCHCOCK"
+      "MOTH"
     ]
   },
   {
@@ -12058,9 +10532,7 @@
       "ALOEVERA",
       "AGAVE",
       "YUCCA",
-      "JOSHUA",
-      "FLORA",
-      "ALOES"
+      "JOSHUA"
     ]
   },
   {
@@ -12074,9 +10546,7 @@
       "HERMITCRAB",
       "MUSSELS",
       "BARNACLES",
-      "SEAWEED",
-      "MUDSKIPPER",
-      "FLOOD"
+      "SEAWEED"
     ]
   },
   {
@@ -12090,9 +10560,7 @@
       "ORCHID",
       "RIVER",
       "HUMIDITY",
-      "FOLIAGE",
-      "BIOME",
-      "IGUANA"
+      "FOLIAGE"
     ]
   },
   {
@@ -12106,9 +10574,7 @@
       "SUMMIT",
       "SNOWCAP",
       "CLIFF",
-      "TRAIL",
-      "OLYMPUS",
-      "CREST"
+      "TRAIL"
     ]
   },
   {
@@ -12122,9 +10588,7 @@
       "TORNADO",
       "HAIL",
       "MONSOON",
-      "DROUGHT",
-      "METEORIC",
-      "CLIMATE"
+      "DROUGHT"
     ]
   },
   {
@@ -12138,9 +10602,7 @@
       "CASSIOPEIA",
       "TAURUS",
       "PEGASUS",
-      "DRACO",
-      "HOROLOGIUM",
-      "BLACK"
+      "DRACO"
     ]
   },
   {
@@ -12154,9 +10616,7 @@
       "EARTH",
       "MARS",
       "SUN",
-      "CRATERS",
-      "PLANETARY",
-      "PLANET"
+      "CRATERS"
     ]
   },
   {
@@ -12170,9 +10630,7 @@
       "URANUS",
       "NEPTUNE",
       "RINGS",
-      "GASGIANT",
-      "PLANETARY",
-      "PLANETOIDS"
+      "GASGIANT"
     ]
   },
   {
@@ -12186,9 +10644,7 @@
       "BRAIN",
       "STOMACH",
       "LIVER",
-      "KIDNEY",
-      "DIMENSION",
-      "FRAME"
+      "KIDNEY"
     ]
   },
   {
@@ -12202,9 +10658,7 @@
       "SPINE",
       "FEMUR",
       "CLAVICLE",
-      "PELVIS",
-      "OSTEOLOGY",
-      "BONY"
+      "PELVIS"
     ]
   },
   {
@@ -12218,9 +10672,7 @@
       "PUMICE",
       "GRANITE",
       "LAVA",
-      "ASH",
-      "VOLCANOES",
-      "VOLCANISM"
+      "ASH"
     ]
   },
   {
@@ -12234,9 +10686,7 @@
       "HYDRO",
       "TURBINE",
       "PANELS",
-      "BATTERY",
-      "GENERABLE",
-      "REDEEMABLE"
+      "BATTERY"
     ]
   },
   {
@@ -12250,9 +10700,7 @@
       "DRAGONFLY",
       "DUCK",
       "CATTAILS",
-      "TADPOLE",
-      "AQUARIUM",
-      "FISH"
+      "TADPOLE"
     ]
   },
   {
@@ -12266,9 +10714,7 @@
       "CYPRESS",
       "MOSS",
       "CANOE",
-      "CRANE",
-      "FLOW",
-      "CIENEGA"
+      "CRANE"
     ]
   },
   {
@@ -12282,9 +10728,7 @@
       "WONDERWOMAN",
       "FLASH",
       "AQUAMAN",
-      "CYBORG",
-      "MEMBER",
-      "POST"
+      "CYBORG"
     ]
   },
   {
@@ -12298,9 +10742,7 @@
       "IRONSPIDER",
       "STEALTH",
       "MILES",
-      "SYMBIOTE",
-      "HERO",
-      "HOBGOBLIN"
+      "SYMBIOTE"
     ]
   },
   {
@@ -12309,14 +10751,12 @@
     "emoji": "🦹",
     "category": "Pop Culture",
     "words": [
-      "DOCOCK",
+      "DOC OCK",
       "GREENGOBLIN",
       "VENOM",
       "ELECTRO",
       "SANDMAN",
-      "RHINO",
-      "HERO",
-      "HOBGOBLIN"
+      "RHINO"
     ]
   },
   {
@@ -12330,9 +10770,7 @@
       "BOW",
       "BLADE",
       "GAUNTLET",
-      "ARMOR",
-      "STEED",
-      "EVEN"
+      "ARMOR"
     ]
   },
   {
@@ -12346,9 +10784,7 @@
       "STORM",
       "JEAN",
       "BEAST",
-      "PROFESSOR",
-      "AVOIDANCE",
-      "CHAMPIONS"
+      "PROFESSOR"
     ]
   },
   {
@@ -12362,9 +10798,7 @@
       "SABRETOOTH",
       "JUGGERNAUT",
       "TOAD",
-      "PYRO",
-      "BOXING",
-      "ADVERSARY"
+      "PYRO"
     ]
   },
   {
@@ -12378,9 +10812,7 @@
       "MEGATRON",
       "STARSCREAM",
       "IRONHIDE",
-      "RATCHET",
-      "MEGAN",
-      "AEROBIOTIC"
+      "RATCHET"
     ]
   },
   {
@@ -12394,9 +10826,7 @@
       "CYBORG",
       "RAVEN",
       "BEASTBOY",
-      "TOWER",
-      "TEAM",
-      "MAYS"
+      "TOWER"
     ]
   },
   {
@@ -12410,9 +10840,7 @@
       "FRED",
       "VELMA",
       "DAPHNE",
-      "MYSTERYVAN",
-      "BAND",
-      "BUNCH"
+      "MYSTERYVAN"
     ]
   },
   {
@@ -12426,9 +10854,7 @@
       "JELLYFISHFIELDS",
       "GOOLAGOON",
       "BOATING",
-      "PINEAPPLE",
-      "NICK",
-      "OCEAN"
+      "PINEAPPLE"
     ]
   },
   {
@@ -12442,9 +10868,7 @@
       "BART",
       "LISA",
       "MAGGIE",
-      "FLANDERS",
-      "KENT",
-      "OTTO"
+      "FLANDERS"
     ]
   },
   {
@@ -12458,9 +10882,7 @@
       "CHRIS",
       "MEG",
       "STEWIE",
-      "BRIAN",
-      "PAPA",
-      "QUAHOG"
+      "BRIAN"
     ]
   },
   {
@@ -12474,9 +10896,7 @@
       "CARTMAN",
       "KENNY",
       "BUTTERS",
-      "CHEF",
-      "ERIC",
-      "MARSH"
+      "CHEF"
     ]
   },
   {
@@ -12490,9 +10910,7 @@
       "ALOHOMORA",
       "ACCIO",
       "WINGARDIUM",
-      "EXPECTO",
-      "WAND",
-      "SORCERY"
+      "EXPECTO"
     ]
   },
   {
@@ -12506,9 +10924,7 @@
       "BASILISK",
       "THESTRAL",
       "NIFFLER",
-      "DRAGON",
-      "SCAR",
-      "FANG"
+      "DRAGON"
     ]
   },
   {
@@ -12522,9 +10938,7 @@
       "THUNDER",
       "RAINBOW",
       "SOUL",
-      "VOLCANO",
-      "FLIES",
-      "STRIP"
+      "VOLCANO"
     ]
   },
   {
@@ -12538,9 +10952,7 @@
       "INVISIBILITY",
       "TELEPATHY",
       "SPEED",
-      "LASEREYES",
-      "SUPERMAN",
-      "EVIL"
+      "LASEREYES"
     ]
   },
   {
@@ -12554,9 +10966,7 @@
       "FLASHLIGHT",
       "NOTEBOOK",
       "CAMERA",
-      "RECORDER",
-      "OPERATIVE",
-      "SHADOW"
+      "RECORDER"
     ]
   },
   {
@@ -12570,9 +10980,7 @@
       "SMOKEBOMB",
       "TIEPIN",
       "BRIEFCASE",
-      "BUG",
-      "OPERATIVE",
-      "EMISSARY"
+      "BUG"
     ]
   },
   {
@@ -12586,9 +10994,7 @@
       "RINGMASTER",
       "CLOWNS",
       "POPCORN",
-      "LIONS",
-      "TAMER",
-      "ROAR"
+      "LIONS"
     ]
   },
   {
@@ -12602,9 +11008,7 @@
       "RABBIT",
       "CARDS",
       "SAWING",
-      "CAPE",
-      "POOF",
-      "ROBE"
+      "CAPE"
     ]
   },
   {
@@ -12618,9 +11022,7 @@
       "JAM",
       "APPLES",
       "BREAD",
-      "BASKETS",
-      "STALL",
-      "BAZAAR"
+      "BASKETS"
     ]
   },
   {
@@ -12634,9 +11036,7 @@
       "BRUSH",
       "TUB",
       "CLIPPERS",
-      "BANDANA",
-      "COMB",
-      "COMBED"
+      "BANDANA"
     ]
   },
   {
@@ -12650,9 +11050,7 @@
       "LAPTIME",
       "FLAG",
       "PITS",
-      "CURB",
-      "NASCAR",
-      "PACER"
+      "CURB"
     ]
   },
   {
@@ -12661,14 +11059,12 @@
     "emoji": "🏊",
     "category": "Sports",
     "words": [
-      "DIVINGBOARD",
+      "DIVING BOARD",
       "LANE",
       "GOGGLES",
       "CHLORINE",
       "WHISTLE",
-      "FLOATIE",
-      "BATH",
-      "PUDDLE"
+      "FLOATIE"
     ]
   },
   {
@@ -12682,9 +11078,7 @@
       "BOWL",
       "DECK",
       "GRIPTAPE",
-      "HELMET",
-      "OLLIE",
-      "ALVA"
+      "HELMET"
     ]
   },
   {
@@ -12698,9 +11092,7 @@
       "BOOTS",
       "LODGE",
       "SLOPE",
-      "GOGGLES",
-      "COCOA",
-      "CHALET"
+      "GOGGLES"
     ]
   },
   {
@@ -12714,9 +11106,7 @@
       "SUNBED",
       "WAVES",
       "POOL",
-      "OCEAN",
-      "LIDO",
-      "SUMMER"
+      "OCEAN"
     ]
   },
   {
@@ -12730,9 +11120,7 @@
       "GUITAR",
       "SPARKS",
       "LOGS",
-      "NIGHT",
-      "EERIE",
-      "TALE"
+      "NIGHT"
     ]
   },
   {
@@ -12746,9 +11134,7 @@
       "SKY",
       "ROTATION",
       "TICKETS",
-      "FAIR",
-      "RIDE",
-      "AXLE"
+      "FAIR"
     ]
   },
   {
@@ -12762,9 +11148,7 @@
       "TRACK",
       "HELMET",
       "WHISTLE",
-      "BLOCKER",
-      "RINGETTE",
-      "JETTER"
+      "BLOCKER"
     ]
   },
   {
@@ -12778,9 +11162,7 @@
       "RUDDER",
       "DECK",
       "WIND",
-      "ANCHOR",
-      "SCOUT",
-      "BARKING"
+      "ANCHOR"
     ]
   },
   {
@@ -12794,9 +11176,7 @@
       "RAPIDS",
       "LIFEJACKET",
       "RIVER",
-      "SPRAY",
-      "PADDLING",
-      "RAFT"
+      "SPRAY"
     ]
   },
   {
@@ -12810,9 +11190,7 @@
       "PADDLES",
       "RAPIDS",
       "SPLASH",
-      "GUIDE",
-      "WHITEWATER",
-      "WATERSLIDE"
+      "GUIDE"
     ]
   },
   {
@@ -12826,9 +11204,7 @@
       "PROPANE",
       "SKY",
       "FLIGHT",
-      "SUNRISE",
-      "BALLOONS",
-      "NACELLE"
+      "SUNRISE"
     ]
   },
   {
@@ -12842,9 +11218,7 @@
       "PULLEY",
       "PLATFORM",
       "CANOPY",
-      "SPEED",
-      "TIGHTROPE",
-      "ABID"
+      "SPEED"
     ]
   },
   {
@@ -12858,9 +11232,7 @@
       "BATS",
       "HELMET",
       "ROCKS",
-      "DARKNESS",
-      "CAVING",
-      "PITCH"
+      "DARKNESS"
     ]
   },
   {
@@ -12874,9 +11246,7 @@
       "FOGHORN",
       "STAIRS",
       "LANTERN",
-      "OCEAN",
-      "PHAROS",
-      "PULSAR"
+      "OCEAN"
     ]
   },
   {
@@ -12890,9 +11260,7 @@
       "GENERATOR",
       "TOWER",
       "WIND",
-      "ENERGY",
-      "VANE",
-      "CLACK"
+      "ENERGY"
     ]
   },
   {
@@ -12906,9 +11274,7 @@
       "LID",
       "STRINGS",
       "BENCH",
-      "HAMMERS",
-      "PIANOLA",
-      "MANUAL"
+      "HAMMERS"
     ]
   },
   {
@@ -12922,9 +11288,7 @@
       "PICKUPS",
       "AMP",
       "SLAP",
-      "STRAP",
-      "BASSO",
-      "CONTRA"
+      "STRAP"
     ]
   },
   {
@@ -12938,9 +11302,7 @@
       "CHINREST",
       "SCROLL",
       "BRIDGE",
-      "BOW",
-      "GUTS",
-      "GUTTED"
+      "BOW"
     ]
   },
   {
@@ -12954,9 +11316,7 @@
       "KEYS",
       "BELL",
       "BRASS",
-      "STRAP",
-      "HORN",
-      "BARITONE"
+      "STRAP"
     ]
   },
   {
@@ -12970,9 +11330,7 @@
       "BELL",
       "SLIDE",
       "MUTE",
-      "BRASS",
-      "CORNET",
-      "NATURAL"
+      "BRASS"
     ]
   },
   {
@@ -12986,9 +11344,7 @@
       "SILVER",
       "PADS",
       "AIR",
-      "HOLES",
-      "PICCOLO",
-      "RECORDER"
+      "HOLES"
     ]
   },
   {
@@ -13002,9 +11358,7 @@
       "CHORDS",
       "WOOD",
       "TUNERS",
-      "STRUM",
-      "CHORD",
-      "TWANG"
+      "STRUM"
     ]
   },
   {
@@ -13018,9 +11372,7 @@
       "PLUCK",
       "ANGELIC",
       "STRINGS",
-      "WOOD",
-      "STRINGED",
-      "VIOLINS"
+      "WOOD"
     ]
   },
   {
@@ -13034,9 +11386,7 @@
       "TARTAN",
       "BAG",
       "REED",
-      "SCOTLAND",
-      "THEIR",
-      "SCOTTISH"
+      "SCOTLAND"
     ]
   },
   {
@@ -13050,9 +11400,7 @@
       "KEYS",
       "REEDS",
       "STRAPS",
-      "POLKA",
-      "CONCERTINA",
-      "MELODEON"
+      "POLKA"
     ]
   },
   {
@@ -13066,9 +11414,7 @@
       "WOOD",
       "OCTAVES",
       "KEYS",
-      "NOTES",
-      "HAMMER",
-      "VIBRAPHONE"
+      "NOTES"
     ]
   },
   {
@@ -13082,9 +11428,7 @@
       "HEAD",
       "RHYTHM",
       "HANDS",
-      "TAP",
-      "TABOR",
-      "CRESCENT"
+      "TAP"
     ]
   },
   {
@@ -13098,9 +11442,7 @@
       "PAIR",
       "SLAP",
       "RHYTHM",
-      "HANDS",
-      "BEATS",
-      "DRUM"
+      "HANDS"
     ]
   },
   {
@@ -13114,9 +11456,7 @@
       "REEDS",
       "POCKET",
       "BLUES",
-      "BRASS",
-      "REED",
-      "PANPIPE"
+      "BRASS"
     ]
   },
   {
@@ -13130,9 +11470,7 @@
       "FILTER",
       "PITCH",
       "KEYS",
-      "PATCH",
-      "ORGANS",
-      "AFTERTOUCH"
+      "PATCH"
     ]
   },
   {
@@ -13146,9 +11484,7 @@
       "BORDER",
       "TABLE",
       "PICTURE",
-      "EDGES",
-      "PIECE",
-      "PUZZLED"
+      "EDGES"
     ]
   },
   {
@@ -13162,9 +11498,7 @@
       "GLUE",
       "ALBUM",
       "SCISSORS",
-      "MEMORIES",
-      "HOBBY",
-      "CRAFTER"
+      "MEMORIES"
     ]
   },
   {
@@ -13178,9 +11512,7 @@
       "PARCHMENT",
       "LETTERING",
       "STROKE",
-      "PEN",
-      "LETTER",
-      "SERIF"
+      "PEN"
     ]
   },
   {
@@ -13194,9 +11526,7 @@
       "BLOCKS",
       "SHAVINGS",
       "GRAIN",
-      "GOUGE",
-      "SCULPTURE",
-      "SCULPTURES"
+      "GOUGE"
     ]
   },
   {
@@ -13210,9 +11540,7 @@
       "CABOOSE",
       "MINIATURE",
       "SWITCH",
-      "STATION",
-      "RAILWAY",
-      "LOCOMOTIVE"
+      "STATION"
     ]
   },
   {
@@ -13226,9 +11554,7 @@
       "SCARF",
       "STITCH",
       "SWEATER",
-      "WOOL",
-      "BEARD",
-      "STITCHED"
+      "WOOL"
     ]
   },
   {
@@ -13242,9 +11568,7 @@
       "BLANKET",
       "STITCHES",
       "LOOP",
-      "PATTERN",
-      "KNIT",
-      "FOUNDATION"
+      "PATTERN"
     ]
   },
   {
@@ -13258,9 +11582,7 @@
       "MOLD",
       "SCENT",
       "MELTING",
-      "FRAGRANCE",
-      "BASTING",
-      "TALLOW"
+      "FRAGRANCE"
     ]
   },
   {
@@ -13274,9 +11596,7 @@
       "MOLDS",
       "FRAGRANCE",
       "CURE",
-      "SUDS",
-      "FITTING",
-      "FITTED"
+      "SUDS"
     ]
   },
   {
@@ -13290,9 +11610,7 @@
       "HEADPHONES",
       "SAND",
       "SHOVEL",
-      "BEEP",
-      "RADAR",
-      "PILOT"
+      "BEEP"
     ]
   },
   {
@@ -13306,9 +11624,7 @@
       "LOGBOOK",
       "COORDINATES",
       "SWAP",
-      "HIDDEN",
-      "MUGGLE",
-      "STARGAZING"
+      "HIDDEN"
     ]
   },
   {
@@ -13322,9 +11638,7 @@
       "FEATHERS",
       "SONGS",
       "TREES",
-      "LIST",
-      "RAISE",
-      "NOTE"
+      "LIST"
     ]
   },
   {
@@ -13338,9 +11652,7 @@
       "MAGNIFIER",
       "RARE",
       "ENVELOPE",
-      "PERFORATION",
-      "PHILATELY",
-      "TOPICAL"
+      "PERFORATION"
     ]
   },
   {
@@ -13354,9 +11666,7 @@
       "SILVER",
       "GOLD",
       "HEADS",
-      "TAILS",
-      "SPECIE",
-      "EXONUMIA"
+      "TAILS"
     ]
   },
   {
@@ -13370,9 +11680,7 @@
       "DOWN",
       "PENCIL",
       "GRID",
-      "LETTERS",
-      "PICROSS",
-      "PUZZLEFEST"
+      "LETTERS"
     ]
   },
   {
@@ -13386,9 +11694,7 @@
       "NINE",
       "ROWS",
       "COLUMNS",
-      "LOGIC",
-      "DIGIT",
-      "INTEGER"
+      "LOGIC"
     ]
   },
   {
@@ -13402,9 +11708,7 @@
       "STARS",
       "MOON",
       "CONSTELLATION",
-      "NIGHT",
-      "EDWIN",
-      "CHAT"
+      "NIGHT"
     ]
   },
   {
@@ -13418,9 +11722,7 @@
       "HARNESS",
       "WIND",
       "WAVES",
-      "LINES",
-      "WATERSKI",
-      "JETSKI"
+      "LINES"
     ]
   },
   {
@@ -13434,9 +11736,7 @@
       "WATER",
       "SPONGE",
       "KILN",
-      "GLAZE",
-      "CERAMICIST",
-      "CERAMIST"
+      "GLAZE"
     ]
   },
   {
@@ -13450,9 +11750,7 @@
       "AQUARIUMS",
       "TOYS",
       "TREATS",
-      "CAGES",
-      "BOOKSHOP",
-      "CAGE"
+      "CAGES"
     ]
   },
   {
@@ -13466,9 +11764,7 @@
       "TOOLS",
       "PLUMBING",
       "LUMBER",
-      "NAILS",
-      "HANDSAW",
-      "TOOL"
+      "NAILS"
     ]
   },
   {
@@ -13482,9 +11778,7 @@
       "BANDAID",
       "PRESCRIPTION",
       "DROPS",
-      "PILLS",
-      "VIAL",
-      "SCALE"
+      "PILLS"
     ]
   },
   {
@@ -13498,9 +11792,7 @@
       "TENTS",
       "JERSEYS",
       "WEIGHTS",
-      "RACKS",
-      "SPORTSWEAR",
-      "SPORTSMAN"
+      "RACKS"
     ]
   },
   {
@@ -13514,9 +11806,7 @@
       "BOOTS",
       "MIRROR",
       "SIZES",
-      "LACES",
-      "WIDTH",
-      "STOREFRONT"
+      "LACES"
     ]
   },
   {
@@ -13530,9 +11820,7 @@
       "WATCHES",
       "GOLD",
       "VELVET",
-      "NECKLACE",
-      "KARAT",
-      "PENDANT"
+      "NECKLACE"
     ]
   },
   {
@@ -13546,9 +11834,7 @@
       "FURNITURE",
       "MIRRORS",
       "DUST",
-      "TREASURE",
-      "EWER",
-      "OLDE"
+      "TREASURE"
     ]
   },
   {
@@ -13562,9 +11848,7 @@
       "AMPS",
       "PICKS",
       "DRUMS",
-      "CABLES",
-      "REED",
-      "PART"
+      "CABLES"
     ]
   },
   {
@@ -13578,9 +11862,7 @@
       "RIBBON",
       "VASE",
       "WATER",
-      "BOUQUET",
-      "AROMA",
-      "POSY"
+      "BOUQUET"
     ]
   },
   {
@@ -13594,9 +11876,7 @@
       "CHOCOLATE",
       "SCOOP",
       "BAG",
-      "TAFFY",
-      "FIREBALL",
-      "JAWBREAKER"
+      "TAFFY"
     ]
   },
   {
@@ -13610,9 +11890,7 @@
       "EYETEST",
       "CHART",
       "SUNGLASSES",
-      "CASE",
-      "OPTICIAN",
-      "SPECS"
+      "CASE"
     ]
   },
   {
@@ -13626,9 +11904,7 @@
       "BEDS",
       "LAMPS",
       "RUGS",
-      "CUSHIONS",
-      "SEDAN",
-      "DEMO"
+      "CUSHIONS"
     ]
   },
   {
@@ -13642,9 +11918,7 @@
       "BLOCKS",
       "ACTIONFIGURES",
       "GAMES",
-      "TEDDY",
-      "DOLL",
-      "SEATS"
+      "TEDDY"
     ]
   },
   {
@@ -13658,9 +11932,7 @@
       "FILTERS",
       "WIPERS",
       "SPARKPLUGS",
-      "COOLANT",
-      "NAPA",
-      "PART"
+      "COOLANT"
     ]
   },
   {
@@ -13674,9 +11946,7 @@
       "PENS",
       "STICKERS",
       "CARDS",
-      "JOURNALS",
-      "NAVICERT",
-      "REAM"
+      "JOURNALS"
     ]
   },
   {
@@ -13690,9 +11960,7 @@
       "KNEADING",
       "OVEN",
       "CRUST",
-      "LOAF",
-      "BISCUIT",
-      "HEEL"
+      "LOAF"
     ]
   },
   {
@@ -13706,9 +11974,7 @@
       "ICE",
       "YOGURT",
       "STRAW",
-      "POUR",
-      "BERRY",
-      "BANANA"
+      "POUR"
     ]
   },
   {
@@ -13722,9 +11988,7 @@
       "TOSSING",
       "GREENS",
       "BOWL",
-      "FORK",
-      "RADISH",
-      "CHARGE"
+      "FORK"
     ]
   },
   {
@@ -13738,9 +12002,7 @@
       "YOLK",
       "SPATULA",
       "SIZZLE",
-      "FLIP",
-      "SCRAMBLE",
-      "AROMA"
+      "FLIP"
     ]
   },
   {
@@ -13754,9 +12016,7 @@
       "FILTER",
       "WATER",
       "AROMA",
-      "POT",
-      "COFFEEPOT",
-      "TEAPOT"
+      "POT"
     ]
   },
   {
@@ -13770,9 +12030,7 @@
       "ROLLING",
       "CUTTER",
       "BOILING",
-      "SAUCE",
-      "SIEVE",
-      "PRIMAVERA"
+      "SAUCE"
     ]
   },
   {
@@ -13786,9 +12044,7 @@
       "TONGS",
       "SEASONING",
       "GRIDDLE",
-      "STEAK",
-      "BARBECUE",
-      "BARBEQUE"
+      "STEAK"
     ]
   },
   {
@@ -13802,9 +12058,7 @@
       "SPATULA",
       "SPRINKLES",
       "LAYERS",
-      "CANDLES",
-      "ICING",
-      "ROSETTE"
+      "CANDLES"
     ]
   },
   {
@@ -13818,9 +12072,7 @@
       "LEMON",
       "SPICES",
       "CRABS",
-      "STEAM",
-      "KETTLE",
-      "BOILER"
+      "STEAM"
     ]
   },
   {
@@ -13834,9 +12086,7 @@
       "BROTH",
       "VEGETABLES",
       "SIMMER",
-      "PUREE",
-      "SHANK",
-      "SMEARCASE"
+      "PUREE"
     ]
   },
   {
@@ -13850,9 +12100,7 @@
       "CRACK",
       "GREENBEANS",
       "DARKROAST",
-      "COOLING",
-      "BARBECUE",
-      "BARBEQUE"
+      "COOLING"
     ]
   },
   {
@@ -13866,9 +12114,7 @@
       "DICED",
       "CARROTS",
       "CELERY",
-      "ONIONS",
-      "BLENDER",
-      "CHOPPER"
+      "ONIONS"
     ]
   },
   {
@@ -13882,9 +12128,7 @@
       "FLAME",
       "VEGGIES",
       "SOYSAUCE",
-      "TOSS",
-      "SAUTE",
-      "SAUTEED"
+      "TOSS"
     ]
   },
   {
@@ -13898,9 +12142,7 @@
       "ICING",
       "CUTTERS",
       "MAN",
-      "SPICE",
-      "BAKE",
-      "OVEN"
+      "SPICE"
     ]
   },
   {
@@ -13914,9 +12156,7 @@
       "LIME",
       "CILANTRO",
       "BOWL",
-      "CHIPS",
-      "SOUP",
-      "TACO"
+      "CHIPS"
     ]
   },
   {
@@ -13930,9 +12170,7 @@
       "INVENTIONS",
       "ITALY",
       "PALACE",
-      "SCULPTURE",
-      "MEDIEVAL",
-      "MEDIEVALLY"
+      "SCULPTURE"
     ]
   },
   {
@@ -13946,9 +12184,7 @@
       "SHERIFF",
       "SPURS",
       "HORSES",
-      "REVOLVER",
-      "CODY",
-      "NOOSE"
+      "REVOLVER"
     ]
   },
   {
@@ -13962,9 +12198,7 @@
       "HAMMER",
       "BELLOWS",
       "IRON",
-      "SWORD",
-      "APRON",
-      "SHOE"
+      "SWORD"
     ]
   },
   {
@@ -13978,9 +12212,7 @@
       "SAIL",
       "DRAGONHEAD",
       "FJORD",
-      "HELMET",
-      "BOAT",
-      "SLOOP"
+      "HELMET"
     ]
   },
   {
@@ -13994,9 +12226,7 @@
       "MARBLE",
       "TOGA",
       "PHILOSOPHY",
-      "COLUMNS",
-      "OLYMPIAN",
-      "OLYMPIC"
+      "COLUMNS"
     ]
   },
   {
@@ -14010,9 +12240,7 @@
       "RIVER",
       "PROSPECTOR",
       "CLAIMS",
-      "SHOVEL",
-      "TRAP",
-      "TRAPPED"
+      "SHOVEL"
     ]
   },
   {
@@ -14026,9 +12254,7 @@
       "COAL",
       "RAILROAD",
       "LOOM",
-      "SMOKE",
-      "LUDDISM",
-      "WESTERNISM"
+      "SMOKE"
     ]
   },
   {
@@ -14042,9 +12268,7 @@
       "QUILL",
       "BELLS",
       "CHANT",
-      "CLOISTER",
-      "COLUMBA",
-      "MISERICORD"
+      "CLOISTER"
     ]
   },
   {
@@ -14058,9 +12282,7 @@
       "LOOT",
       "RUM",
       "ISLAND",
-      "CANNONS",
-      "SATURNIAN",
-      "OVID"
+      "CANNONS"
     ]
   },
   {
@@ -14074,9 +12296,7 @@
       "ARMOR",
       "HONOR",
       "SHOGUN",
-      "CHERRYBLOSSOM",
-      "RONIN",
-      "OBAMA"
+      "CHERRYBLOSSOM"
     ]
   },
   {
@@ -14090,9 +12310,7 @@
       "JUNGLE",
       "GLYPHS",
       "OBSIDIAN",
-      "JADE",
-      "PALENQUE",
-      "UXMAL"
+      "JADE"
     ]
   },
   {
@@ -14106,9 +12324,7 @@
       "RADIO",
       "CHARLESTON",
       "MODELT",
-      "SPEAKEASY",
-      "BOOMTIME",
-      "BOOM"
+      "SPEAKEASY"
     ]
   },
   {
@@ -14122,9 +12338,7 @@
       "FLAG",
       "CRATER",
       "HOUSTON",
-      "ROCKET",
-      "SHEPARD",
-      "ARTEMIS"
+      "ROCKET"
     ]
   },
   {
@@ -14138,9 +12352,7 @@
       "STEED",
       "SHIELD",
       "LISTS",
-      "CROWN",
-      "TILT",
-      "MAIL"
+      "CROWN"
     ]
   },
   {
@@ -14154,9 +12366,7 @@
       "SPICES",
       "OASIS",
       "DESERT",
-      "TRADE",
-      "ASIA",
-      "GANSU"
+      "TRADE"
     ]
   },
   {
@@ -14170,9 +12380,7 @@
       "BRIDGES",
       "TULIPS",
       "WINDMILLS",
-      "HOUSEBOATS",
-      "CANAL",
-      "TIEL"
+      "HOUSEBOATS"
     ]
   },
   {
@@ -14186,9 +12394,7 @@
       "GAUDI",
       "RAMBLAS",
       "BEACH",
-      "SUN",
-      "GAUD",
-      "ADIOS"
+      "SUN"
     ]
   },
   {
@@ -14202,9 +12408,7 @@
       "MALL",
       "LUXURY",
       "FOUNTAIN",
-      "ISLANDS",
-      "TALL",
-      "LOFTY"
+      "ISLANDS"
     ]
   },
   {
@@ -14218,9 +12422,7 @@
       "PIAZZA",
       "GELATO",
       "RUINS",
-      "POPE",
-      "ITALY",
-      "PIETA"
+      "POPE"
     ]
   },
   {
@@ -14234,9 +12436,7 @@
       "ALCATRAZ",
       "FOG",
       "PIER",
-      "TROLLEY",
-      "JOURNEY",
-      "TRIP"
+      "TROLLEY"
     ]
   },
   {
@@ -14250,9 +12450,7 @@
       "BUFFET",
       "CASINO",
       "LIGHTS",
-      "STAGE",
-      "NEON",
-      "STRIP"
+      "STAGE"
     ]
   },
   {
@@ -14266,9 +12464,7 @@
       "PALMS",
       "SAND",
       "ROLLERBLADES",
-      "CABANA",
-      "DIET",
-      "MYRTLE"
+      "CABANA"
     ]
   },
   {
@@ -14282,9 +12478,7 @@
       "LAKE",
       "NAVYPIER",
       "SKYSCRAPERS",
-      "WIND",
-      "LOOP",
-      "BEAR"
+      "WIND"
     ]
   },
   {
@@ -14298,9 +12492,7 @@
       "BOULEVARD",
       "PALMTREES",
       "STUDIOS",
-      "STARS",
-      "LALA",
-      "WEST"
+      "STARS"
     ]
   },
   {
@@ -14314,9 +12506,7 @@
       "FERRY",
       "MARKET",
       "RAIN",
-      "FISH",
-      "PIER",
-      "EVERETT"
+      "FISH"
     ]
   },
   {
@@ -14330,9 +12520,7 @@
       "BEIGNETS",
       "GUMBO",
       "MARDI",
-      "BALCONY",
-      "OKRA",
-      "CAJUN"
+      "BALCONY"
     ]
   },
   {
@@ -14346,9 +12534,7 @@
       "STREETCAR",
       "ISLANDS",
       "MAPLE",
-      "DOWNTOWN",
-      "SMOG",
-      "ARGO"
+      "DOWNTOWN"
     ]
   },
   {
@@ -14362,9 +12548,7 @@
       "STREETFOOD",
       "RIVER",
       "NIGHTMARKET",
-      "BUDDHA",
-      "ASIA",
-      "CHAP"
+      "BUDDHA"
     ]
   },
   {
@@ -14378,9 +12562,7 @@
       "MERLION",
       "SUPERTREE",
       "ORCHID",
-      "AIRPORT",
-      "COLOMBIA",
-      "MAURITIUS"
+      "AIRPORT"
     ]
   },
   {
@@ -14394,9 +12576,7 @@
       "GATE",
       "PRETZELS",
       "BEER",
-      "TOWER",
-      "LIED",
-      "GRAY"
+      "TOWER"
     ]
   },
   {
@@ -14410,9 +12590,7 @@
       "ALERTS",
       "GOALBAR",
       "BORDER",
-      "MIC",
-      "VIDEO",
-      "PLATE"
+      "MIC"
     ]
   },
   {
@@ -14426,9 +12604,7 @@
       "BAN",
       "RULES",
       "EMOTES",
-      "SLOWMODE",
-      "HOST",
-      "CHAIR"
+      "SLOWMODE"
     ]
   },
   {
@@ -14442,9 +12618,7 @@
       "DONATIONS",
       "HYPETRAIN",
       "SLEEP",
-      "GOALS",
-      "ACCIDENT",
-      "ACCIDENTS"
+      "GOALS"
     ]
   },
   {
@@ -14458,9 +12632,7 @@
       "RANKING",
       "TEMPLATE",
       "OPINIONS",
-      "DEBATE",
-      "DEAN",
-      "SANTA"
+      "DEBATE"
     ]
   },
   {
@@ -14474,9 +12646,7 @@
       "TREND",
       "DUET",
       "REMIX",
-      "VIEWS",
-      "YOUTUBE",
-      "COWPOX"
+      "VIEWS"
     ]
   },
   {
@@ -14490,9 +12660,7 @@
       "SCREENSHARE",
       "PING",
       "MIC",
-      "CHANNEL",
-      "HALLOO",
-      "PIPE"
+      "CHANNEL"
     ]
   },
   {
@@ -14506,9 +12674,7 @@
       "SCENES",
       "MACRO",
       "ICONS",
-      "ACTION",
-      "FORESTAY",
-      "DRIVE"
+      "ACTION"
     ]
   },
   {
@@ -14522,9 +12688,7 @@
       "SHOCKMOUNT",
       "XLR",
       "HEADPHONES",
-      "GAIN",
-      "BELOW",
-      "CAST"
+      "GAIN"
     ]
   },
   {
@@ -14538,9 +12702,7 @@
       "KEYING",
       "BACKGROUND",
       "FABRIC",
-      "STAND",
-      "PALE",
-      "NEUTRAL"
+      "STAND"
     ]
   },
   {
@@ -14554,9 +12716,7 @@
       "MUTEBUTTON",
       "SURROUND",
       "CABLE",
-      "FOAM",
-      "ANVIL",
-      "BASKET"
+      "FOAM"
     ]
   },
   {
@@ -14570,9 +12730,7 @@
       "POPSOCKET",
       "CHARGER",
       "STAND",
-      "CABLE",
-      "TEXT",
-      "ALARM"
+      "CABLE"
     ]
   },
   {
@@ -14586,9 +12744,7 @@
       "PORTABLE",
       "MAH",
       "LEDS",
-      "CHARGING",
-      "HORSE",
-      "CREDIT"
+      "CHARGING"
     ]
   },
   {
@@ -14602,9 +12758,7 @@
       "PASSWORD",
       "SIGNALS",
       "ETHERNET",
-      "REBOOT",
-      "MULTIPATH",
-      "ANTENNA"
+      "REBOOT"
     ]
   },
   {
@@ -14618,9 +12772,7 @@
       "BASS",
       "VOLUME",
       "WATERPROOF",
-      "BATTERY",
-      "VOICE",
-      "ACHE"
+      "BATTERY"
     ]
   },
   {
@@ -14634,9 +12786,7 @@
       "REMOTE",
       "NEON",
       "GLOW",
-      "ADHESIVE",
-      "WHITE",
-      "ADAPTOR"
+      "ADHESIVE"
     ]
   },
   {
@@ -14650,9 +12800,7 @@
       "TRACKS",
       "ENGINE",
       "SMOKE",
-      "CABOOSE",
-      "PUFFER",
-      "STEAMER"
+      "CABOOSE"
     ]
   },
   {
@@ -14666,9 +12814,7 @@
       "PLATFORM",
       "HANDRAIL",
       "TRAIN",
-      "MAP",
-      "METRO",
-      "TRAVEL"
+      "MAP"
     ]
   },
   {
@@ -14682,9 +12828,7 @@
       "HELIPAD",
       "HOVER",
       "TAILROTOR",
-      "HEADSET",
-      "MEDEVAC",
-      "AIRLIFT"
+      "HEADSET"
     ]
   },
   {
@@ -14698,9 +12842,7 @@
       "THROTTLE",
       "EXHAUST",
       "KICKSTAND",
-      "HIGHWAY",
-      "RIDE",
-      "RIDER"
+      "HIGHWAY"
     ]
   },
   {
@@ -14714,9 +12856,7 @@
       "KICKBOARD",
       "CHARGER",
       "SIDEWALK",
-      "BRAKE",
-      "MOPED",
-      "SHOVEL"
+      "BRAKE"
     ]
   },
   {
@@ -14730,9 +12870,7 @@
       "BENCH",
       "MOUNTAIN",
       "SNOW",
-      "TICKET",
-      "SKIING",
-      "SLOPE"
+      "TICKET"
     ]
   },
   {
@@ -14746,9 +12884,7 @@
       "WATER",
       "WHARF",
       "HORNS",
-      "SEAGULLS",
-      "FERRYING",
-      "SHIP"
+      "SEAGULLS"
     ]
   },
   {
@@ -14762,9 +12898,7 @@
       "HOSE",
       "HYDRANT",
       "AXE",
-      "LIGHTS",
-      "HOSES",
-      "SIREN"
+      "LIGHTS"
     ]
   },
   {
@@ -14778,9 +12912,7 @@
       "PARAMEDIC",
       "OXYGEN",
       "BANDAGES",
-      "LIGHTS",
-      "PARAMEDICS",
-      "RELIEF"
+      "LIGHTS"
     ]
   },
   {
@@ -14794,9 +12926,7 @@
       "SPOTLIGHT",
       "RADIO",
       "LIGHTBAR",
-      "SHERIFF",
-      "PATROLMAN",
-      "BEAT"
+      "SHERIFF"
     ]
   },
   {
@@ -14810,9 +12940,7 @@
       "BINS",
       "DRIVE",
       "HYDRAULICS",
-      "CREW",
-      "CURB",
-      "CART"
+      "CREW"
     ]
   },
   {
@@ -14826,9 +12954,7 @@
       "DIESEL",
       "TRAILER",
       "FIELDS",
-      "HITCH",
-      "BARN",
-      "BULLDOZER"
+      "HITCH"
     ]
   },
   {
@@ -14842,9 +12968,7 @@
       "HYDRAULIC",
       "MAST",
       "BEEPER",
-      "STACK",
-      "CRATE",
-      "HOIST"
+      "STACK"
     ]
   },
   {
@@ -14858,9 +12982,7 @@
       "CURB",
       "VACUUM",
       "TANK",
-      "CLEAN",
-      "ORDERLY",
-      "SCAVENGER"
+      "CLEAN"
     ]
   },
   {
@@ -14874,9 +12996,7 @@
       "CHAINS",
       "FLATBED",
       "HOOK",
-      "STROBE",
-      "WRECKER",
-      "GARAGE"
+      "STROBE"
     ]
   },
   {
@@ -14890,9 +13010,7 @@
       "SEDIMENT",
       "PICKAXE",
       "EXCAVATION",
-      "AMBER",
-      "RUIN",
-      "HOLE"
+      "AMBER"
     ]
   },
   {
@@ -14906,9 +13024,7 @@
       "CLOUDS",
       "SENSORS",
       "ORBIT",
-      "FORECAST",
-      "AERIAL",
-      "ANTENNA"
+      "FORECAST"
     ]
   },
   {
@@ -14922,9 +13038,7 @@
       "CLEANENERGY",
       "CELLS",
       "GRID",
-      "ROOF",
-      "MANSION",
-      "TILE"
+      "ROOF"
     ]
   },
   {
@@ -14938,9 +13052,7 @@
       "SCREEN",
       "CHARGER",
       "NOTIFICATIONS",
-      "STRAP",
-      "APTNESS",
-      "CAPACITY"
+      "STRAP"
     ]
   },
   {
@@ -14954,9 +13066,7 @@
       "HEATEDBED",
       "SLICER",
       "LAYERS",
-      "MODEL",
-      "APPEARANCE",
-      "BEARD"
+      "MODEL"
     ]
   },
   {
@@ -14970,9 +13080,7 @@
       "ELECTRICITY",
       "DISCHARGE",
       "ARC",
-      "COIL",
-      "UNIT",
-      "CATCH"
+      "COIL"
     ]
   },
   {
@@ -14986,9 +13094,7 @@
       "EPICENTER",
       "RICHTER",
       "CRACKS",
-      "PLATES",
-      "QUAKE",
-      "SEISMIC"
+      "PLATES"
     ]
   },
   {
@@ -15002,9 +13108,7 @@
       "MELTWATER",
       "MORAINES",
       "BLUEICE",
-      "FROZEN",
-      "CALF",
-      "NEVE"
+      "FROZEN"
     ]
   },
   {
@@ -15018,9 +13122,7 @@
       "ATMOSPHERE",
       "NICKEL",
       "SPACE",
-      "BURN",
-      "CRATERED",
-      "ASTROBLEME"
+      "BURN"
     ]
   },
   {
@@ -15034,9 +13136,7 @@
       "COAST",
       "SIREN",
       "TIDE",
-      "SURGE",
-      "BILLOW",
-      "ROLLER"
+      "SURGE"
     ]
   },
   {
@@ -15050,9 +13150,7 @@
       "WIND",
       "DUST",
       "SAHARA",
-      "MIRAGE",
-      "DUNE",
-      "SIMOOM"
+      "MIRAGE"
     ]
   },
   {
@@ -15066,9 +13164,7 @@
       "PRISM",
       "SUNLIGHT",
       "COLORS",
-      "ARC",
-      "MIST",
-      "CLOUD"
+      "ARC"
     ]
   },
   {
@@ -15082,9 +13178,7 @@
       "CHARGE",
       "GROUND",
       "FLASH",
-      "ION",
-      "BREAK",
-      "DISPERSE"
+      "ION"
     ]
   },
   {
@@ -15098,9 +13192,7 @@
       "DEW",
       "CHILL",
       "HEADLIGHTS",
-      "MIST",
-      "MISTY",
-      "CLEAR"
+      "MIST"
     ]
   },
   {
@@ -15114,9 +13206,7 @@
       "WARNING",
       "BEACON",
       "POWDER",
-      "RESCUE",
-      "COAST",
-      "SNOWSLIP"
+      "RESCUE"
     ]
   },
   {
@@ -15130,9 +13220,7 @@
       "DEEPOCEAN",
       "HEAT",
       "SULFUR",
-      "CHIMNEY",
-      "GEOTHERMAL",
-      "VOLCANISM"
+      "CHIMNEY"
     ]
   },
   {
@@ -15146,9 +13234,7 @@
       "PLASMA",
       "SUNSPOTS",
       "AURORA",
-      "HEAT",
-      "CORONIUM",
-      "AUREOLE"
+      "HEAT"
     ]
   },
   {
@@ -15162,9 +13248,7 @@
       "GALAXIES",
       "MIRROR",
       "COSMOS",
-      "DEEP",
-      "NASA",
-      "LENS"
+      "DEEP"
     ]
   },
   {
@@ -15178,9 +13262,7 @@
       "DUST",
       "APOLLO",
       "GRAVITY",
-      "EJECTA",
-      "GREEN",
-      "PLATO"
+      "EJECTA"
     ]
   },
   {
@@ -15194,9 +13276,7 @@
       "MARS",
       "JUPITER",
       "BOULDERS",
-      "SPACE",
-      "PLANETOID",
-      "CERES"
+      "SPACE"
     ]
   },
   {
@@ -15210,9 +13290,7 @@
       "SCULPTING",
       "COLORS",
       "EXTRUDER",
-      "DOUGH",
-      "POSING",
-      "ARMATURE"
+      "DOUGH"
     ]
   },
   {
@@ -15226,9 +13304,7 @@
       "DIECAST",
       "RACE",
       "BOOSTER",
-      "CRASH",
-      "RACER",
-      "AXLE"
+      "CRASH"
     ]
   },
   {
@@ -15242,9 +13318,7 @@
       "TRIGGER",
       "TARGET",
       "CLIP",
-      "BARREL",
-      "RADIO",
-      "EMPENNAGE"
+      "BARREL"
     ]
   },
   {
@@ -15258,9 +13332,7 @@
       "WALKDOG",
       "LOOP",
       "AXLE",
-      "SPIN",
-      "SWING",
-      "WHIFFLE"
+      "SPIN"
     ]
   },
   {
@@ -15274,9 +13346,7 @@
       "PLASTIC",
       "TRICKS",
       "HOOPING",
-      "DANCE",
-      "RING",
-      "GYRATE"
+      "DANCE"
     ]
   },
   {
@@ -15290,9 +13360,7 @@
       "DOUBLEDUTCH",
       "HOPPING",
       "PLAYGROUND",
-      "RHYTHM",
-      "SKIP",
-      "SKIPPING"
+      "RHYTHM"
     ]
   },
   {
@@ -15306,9 +13374,7 @@
       "SIXPOINTS",
       "SCOOP",
       "FLOOR",
-      "GAME",
-      "SHUTTLE",
-      "HANDBALL"
+      "GAME"
     ]
   },
   {
@@ -15322,9 +13388,7 @@
       "GLASS",
       "COLORS",
       "SWIRLS",
-      "COLLECT",
-      "DALL",
-      "FALL"
+      "COLLECT"
     ]
   },
   {
@@ -15338,9 +13402,7 @@
       "PUMP",
       "RESERVOIR",
       "SPLASH",
-      "STREAM",
-      "RIOT",
-      "SQUIRT"
+      "STREAM"
     ]
   },
   {
@@ -15354,9 +13416,7 @@
       "DIP",
       "FLOATING",
       "POP",
-      "SHINE",
-      "BASTINADO",
-      "DRUB"
+      "SHINE"
     ]
   },
   {
@@ -15370,9 +13430,7 @@
       "GLITTER",
       "STRETCH",
       "SQUISH",
-      "CONTAINER",
-      "GOOP",
-      "MIRE"
+      "CONTAINER"
     ]
   },
   {
@@ -15386,9 +13444,7 @@
       "FUR",
       "HUG",
       "RIBBON",
-      "SOFT",
-      "KOALA",
-      "ZELLERS"
+      "SOFT"
     ]
   },
   {
@@ -15402,9 +13458,7 @@
       "BATTERY",
       "DRIFT",
       "TIRES",
-      "CHASSIS",
-      "VOLUME",
-      "COMMAND"
+      "CHASSIS"
     ]
   },
   {
@@ -15418,9 +13472,7 @@
       "SYMMETRY",
       "ROTATION",
       "TUBE",
-      "COLORS",
-      "DEBUSCOPE",
-      "MYRIOSCOPE"
+      "COLORS"
     ]
   },
   {
@@ -15434,9 +13486,7 @@
       "SPIN",
       "BREEZE",
       "COLORS",
-      "PLASTIC",
-      "TWIRL",
-      "TWIRLING"
+      "PLASTIC"
     ]
   },
   {
@@ -15450,9 +13500,7 @@
       "SHOOTS",
       "GREEN",
       "TALL",
-      "GROVE",
-      "WOOD",
-      "PINEWOOD"
+      "GROVE"
     ]
   },
   {
@@ -15466,9 +13514,7 @@
       "TALLTREES",
       "MOSS",
       "CANOPY",
-      "PACIFIC",
-      "TALL",
-      "EMERGENT"
+      "PACIFIC"
     ]
   },
   {
@@ -15482,9 +13528,7 @@
       "BRACKISH",
       "TIDE",
       "CRABS",
-      "ESTUARY",
-      "EVERGLADES",
-      "SNAPPER"
+      "ESTUARY"
     ]
   },
   {
@@ -15498,9 +13542,7 @@
       "SAP",
       "SCALES",
       "CONIFER",
-      "WOODS",
-      "PINECONE",
-      "CLOG"
+      "WOODS"
     ]
   },
   {
@@ -15514,9 +13556,7 @@
       "SUNSHINE",
       "PETALS",
       "GRASS",
-      "BREEZE",
-      "BUTTERCUP",
-      "COWSLIP"
+      "BREEZE"
     ]
   },
   {
@@ -15530,9 +13570,7 @@
       "HOLLOW",
       "CHISEL",
       "SPARKLE",
-      "MINERAL",
-      "AGATE",
-      "DRUSE"
+      "MINERAL"
     ]
   },
   {
@@ -15546,9 +13584,7 @@
       "SPRAY",
       "POOL",
       "ROAR",
-      "RAINBOW",
-      "CATARACT",
-      "DALL"
+      "RAINBOW"
     ]
   },
   {
@@ -15562,9 +13598,7 @@
       "CREST",
       "FOOTPRINTS",
       "HEAT",
-      "HORIZON",
-      "SANDS",
-      "BARCHAN"
+      "HORIZON"
     ]
   },
   {
@@ -15578,9 +13612,7 @@
       "REEF",
       "RING",
       "CLEARWATER",
-      "FISH",
-      "BOILER",
-      "KEYS"
+      "FISH"
     ]
   },
   {
@@ -15594,9 +13626,7 @@
       "WIND",
       "PLAINS",
       "HORIZON",
-      "DOGS",
-      "PAMPAS",
-      "STEPPE"
+      "DOGS"
     ]
   },
   {
@@ -15610,9 +13640,7 @@
       "STRATA",
       "RIVERBED",
       "ECHOS",
-      "PLATEAU",
-      "GLEN",
-      "GULCH"
+      "PLATEAU"
     ]
   },
   {
@@ -15626,9 +13654,7 @@
       "MARIANA",
       "CRUST",
       "ABYSS",
-      "SUB",
-      "GULF",
-      "CANYON"
+      "SUB"
     ]
   },
   {
@@ -15642,9 +13668,7 @@
       "TALL",
       "STEMS",
       "SUNLIGHT",
-      "SUMMER",
-      "OXEYE",
-      "SEED"
+      "SUMMER"
     ]
   },
   {
@@ -15658,9 +13682,7 @@
       "HAYRIDES",
       "STEM",
       "CARVING",
-      "AUTUMN",
-      "FARM",
-      "FIELD"
+      "AUTUMN"
     ]
   },
   {
@@ -15674,9 +13696,7 @@
       "CIDER",
       "PICKING",
       "CRISP",
-      "TREES",
-      "APHID",
-      "CRABS"
+      "TREES"
     ]
   },
   {
@@ -15690,9 +13710,7 @@
       "BAGS",
       "RECEIPT",
       "BARCODE",
-      "CASHIER",
-      "ITEM",
-      "WAIT"
+      "CASHIER"
     ]
   },
   {
@@ -15706,9 +13724,7 @@
       "RINSE",
       "WAX",
       "DRYERS",
-      "VACUUM",
-      "HOSE",
-      "IRRIGATE"
+      "VACUUM"
     ]
   },
   {
@@ -15722,9 +13738,7 @@
       "GRASS",
       "BAG",
       "PULLCORD",
-      "YARD",
-      "LAWNMOWER",
-      "SCYTHE"
+      "YARD"
     ]
   },
   {
@@ -15738,9 +13752,7 @@
       "BAGS",
       "CRUNCHY",
       "BACKYARD",
-      "JUMP",
-      "SWEAT",
-      "SERE"
+      "JUMP"
     ]
   },
   {
@@ -15754,9 +13766,7 @@
       "SALT",
       "BOOTS",
       "GLOVES",
-      "BLIZZARD",
-      "GLACIER",
-      "BOREAS"
+      "BLIZZARD"
     ]
   },
   {
@@ -15770,9 +13780,7 @@
       "GLASS",
       "WIPING",
       "STREAKS",
-      "CLOTH",
-      "JANITOR",
-      "WIPE"
+      "CLOTH"
     ]
   },
   {
@@ -15786,9 +13794,7 @@
       "SINK",
       "DRYINGRACK",
       "BUBBLES",
-      "SCRUB",
-      "DISHCLOTH",
-      "DISHPAN"
+      "SCRUB"
     ]
   },
   {
@@ -15802,9 +13808,7 @@
       "CURB",
       "TRUCK",
       "RECYCLING",
-      "LID",
-      "ODOR",
-      "DELETE"
+      "LID"
     ]
   },
   {
@@ -15818,9 +13822,7 @@
       "DUSTBAG",
       "ROLLER",
       "PLUG",
-      "HOSE",
-      "BASIN",
-      "BADIN"
+      "HOSE"
     ]
   },
   {
@@ -15834,9 +13836,7 @@
       "COMFORTER",
       "HOSPITALCORNERS",
       "TUCK",
-      "BLANKET",
-      "HOTBED",
-      "BALLAST"
+      "BLANKET"
     ]
   },
   {
@@ -15850,9 +13850,7 @@
       "STEAM",
       "COLLAR",
       "CREASE",
-      "HANGER",
-      "LAUNDER",
-      "PRESSED"
+      "HANGER"
     ]
   },
   {
@@ -15866,9 +13864,7 @@
       "SIDEWALK",
       "SNIFFING",
       "BAGS",
-      "TREATS",
-      "GENUS",
-      "HEEL"
+      "TREATS"
     ]
   },
   {
@@ -15882,9 +13878,7 @@
       "SLOT",
       "ENVELOPES",
       "FLYERS",
-      "PACKAGES",
-      "FLAG",
-      "ICON"
+      "PACKAGES"
     ]
   },
   {
@@ -15898,9 +13892,7 @@
       "PERCENT",
       "ADAPTER",
       "SCREEN",
-      "BATTERY",
-      "CHARGE",
-      "LOAD"
+      "BATTERY"
     ]
   },
   {
@@ -15914,9 +13906,7 @@
       "HANDLE",
       "DOORBELL",
       "PEEPHOLE",
-      "MAT",
-      "HOOK",
-      "BOLT"
+      "MAT"
     ]
   },
   {
@@ -15930,9 +13920,7 @@
       "PLANT",
       "COCKROACH",
       "SPACESHIP",
-      "SOLAR",
-      "BARE",
-      "BARREN"
+      "SOLAR"
     ]
   },
   {
@@ -15943,12 +13931,10 @@
     "words": [
       "FLIPPERS",
       "BUMPERS",
-      "STEELBALL",
+      "STEEL BALL",
       "MULTIBALL",
       "TILT",
-      "RAMP",
-      "BALL",
-      "BACKBOX"
+      "RAMP"
     ]
   },
   {
@@ -15958,13 +13944,11 @@
     "category": "Music",
     "words": [
       "VINYL",
-      "COINSLOT",
-      "NEONLIGHTS",
+      "COIN SLOT",
+      "NEON LIGHTS",
       "SELECTOR",
       "SPEAKER",
-      "RETRO",
-      "OLDIE",
-      "DICTAPHONE"
+      "RETRO"
     ]
   },
   {
@@ -15973,14 +13957,12 @@
     "emoji": "🌳",
     "category": "Outdoors",
     "words": [
-      "ROPELADDER",
+      "ROPE LADDER",
       "BRANCHES",
       "LOOKOUT",
-      "SECRETCODE",
+      "SECRET CODE",
       "WOOD",
-      "LANTERN",
-      "LIMB",
-      "NEST"
+      "LANTERN"
     ]
   },
   {
@@ -15994,9 +13976,7 @@
       "DIESEL",
       "AUGER",
       "CHAFF",
-      "WHEAT",
-      "REAP",
-      "HARVESTER"
+      "WHEAT"
     ]
   }
 ]

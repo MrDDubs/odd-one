@@ -130,11 +130,17 @@ export class ThinkAndLinkEngine {
       wordList.push(`WORD${wordList.length + 1}`);
     }
 
+    const synonymsMap = p.synonyms && typeof p.synonyms === "object" ? p.synonyms : {};
     this.slots = wordList.map((w, idx) => {
       const cleanW = String(w).trim().toUpperCase();
+      const rawSyns = synonymsMap[cleanW] || synonymsMap[w] || synonymsMap[idx] || [];
+      const synonyms = Array.isArray(rawSyns)
+        ? rawSyns.map((s) => String(s).trim().toUpperCase()).filter(Boolean)
+        : [];
       return {
         index: idx,
         word: cleanW,
+        synonyms,
         revealedLetters: 1,
         hint: this.generateHint(cleanW, 1),
         revealed: false,
@@ -268,7 +274,7 @@ export class ThinkAndLinkEngine {
     return this.getPublicPayload();
   }
 
-  setCustomPuzzle({ topic, emoji, category, words, duration }) {
+  setCustomPuzzle({ topic, emoji, category, words, duration, synonyms: customSynonyms }) {
     if (!topic || !words || !Array.isArray(words)) return this.getPublicPayload();
 
     this.topic = String(topic).trim().toUpperCase();
@@ -282,11 +288,17 @@ export class ThinkAndLinkEngine {
       wordList.push(`WORD${wordList.length + 1}`);
     }
 
+    const synonymsMap = customSynonyms && typeof customSynonyms === "object" ? customSynonyms : {};
     this.slots = wordList.map((w, idx) => {
       const cleanW = String(w).trim().toUpperCase();
+      const rawSyns = synonymsMap[cleanW] || synonymsMap[w] || synonymsMap[idx] || [];
+      const synonyms = Array.isArray(rawSyns)
+        ? rawSyns.map((s) => String(s).trim().toUpperCase()).filter(Boolean)
+        : [];
       return {
         index: idx,
         word: cleanW,
+        synonyms,
         revealedLetters: 1,
         hint: this.generateHint(cleanW, 1),
         revealed: false,
@@ -434,6 +446,68 @@ export class ThinkAndLinkEngine {
       .trim();
   }
 
+  singularize(word) {
+    const w = String(word || "").toLowerCase();
+    if (w.length < 4) return w;
+    if (w.endsWith("ies") && w.length >= 5) return w.slice(0, -3) + "y";
+    if (/(ches|shes|xes|zes|oes)$/.test(w) && w.length >= 5) return w.slice(0, -2);
+    if (w.endsWith("s") && !w.endsWith("ss") && !w.endsWith("us") && !w.endsWith("is")) return w.slice(0, -1);
+    return w;
+  }
+
+  levenshtein(a, b) {
+    if (a === b) return 0;
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    if (Math.abs(a.length - b.length) > 1) return 2; // Fast exit for >1 edit
+    const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      let curr = [i];
+      for (let j = 1; j <= b.length; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      }
+      for (let j = 0; j <= b.length; j++) prev[j] = curr[j];
+    }
+    return prev[b.length];
+  }
+
+  matchesCandidate(cleanMsg, normGuess, tokens, targetWord) {
+    const normTarget = this.normalizeString(targetWord);
+    if (!normTarget) return false;
+
+    const singTarget = this.singularize(normTarget);
+    const singGuess = this.singularize(normGuess);
+
+    // 1. Exact or singular/plural match on full guess
+    if (normGuess === normTarget || singGuess === singTarget) return true;
+
+    // 2. Whole-word token match (and bigram match for compound/spaced answers)
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i];
+      const singTok = this.singularize(tok);
+      if (tok === normTarget || singTok === singTarget) return true;
+      if (normTarget.length >= 5 && this.levenshtein(tok, normTarget) <= 1) return true;
+      if (singTarget.length >= 5 && this.levenshtein(singTok, singTarget) <= 1) return true;
+
+      if (i + 1 < tokens.length) {
+        const bigram = tok + tokens[i + 1];
+        const singBigram = this.singularize(bigram);
+        if (bigram === normTarget || singBigram === singTarget) return true;
+        if (normTarget.length >= 5 && this.levenshtein(bigram, normTarget) <= 1) return true;
+      }
+    }
+
+    // 3. Typo tolerance on full normalized guess (only for words >= 5 chars)
+    if (normTarget.length >= 5 && this.levenshtein(normGuess, normTarget) <= 1) return true;
+    if (singTarget.length >= 5 && this.levenshtein(singGuess, singTarget) <= 1) return true;
+
+    // 4. Substring match ONLY for longer words (>= 5 chars) to prevent "tired" matching "RED"
+    if (normTarget.length >= 5 && normGuess.includes(normTarget)) return true;
+
+    return false;
+  }
+
   processGuess(user, nickname, message, avatar = null) {
     const cleanUser = user || "viewer";
     const cleanNick = nickname || cleanUser;
@@ -443,13 +517,18 @@ export class ThinkAndLinkEngine {
     const normGuess = this.normalizeString(cleanMsg);
     if (!normGuess) return { valid: false };
 
-    // Find any unrevealed slot that matches the normalized guess
+    const tokens = cleanMsg
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter(Boolean);
+
+    // Find any unrevealed slot that matches (exact, plural, 1-letter typo, or synonym)
     let matchedSlotIndex = -1;
     for (let i = 0; i < this.slots.length; i++) {
       const slot = this.slots[i];
       if (!slot.revealed) {
-        const normWord = this.normalizeString(slot.word);
-        if (normGuess === normWord || normGuess.includes(normWord)) {
+        const candidates = [slot.word, ...(Array.isArray(slot.synonyms) ? slot.synonyms : [])];
+        if (candidates.some((cand) => this.matchesCandidate(cleanMsg, normGuess, tokens, cand))) {
           matchedSlotIndex = i;
           break;
         }

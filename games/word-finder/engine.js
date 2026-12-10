@@ -92,6 +92,7 @@ export class WordFinderEngine {
     this.leaderboard = new Map();
     this.playedPuzzleIndices = [];
     this.activeCategoryFilter = "ALL";
+    this.allowSingleCoord = false;
     this.lastHintCoord = null;
     this.elapsedSeconds = 0;
 
@@ -106,6 +107,14 @@ export class WordFinderEngine {
       this.loadPuzzleByIndex(this.currentPuzzleIndex, this.isTimerActive);
       this.statusMessage = `Grid size set to ${this.gridSize}x${this.gridSize}!`;
     }
+    return this.getPublicPayload();
+  }
+
+  setAllowSingleCoord(enabled) {
+    this.allowSingleCoord = Boolean(enabled);
+    this.statusMessage = this.allowSingleCoord
+      ? "Easy Mode ON: Single coordinates (e.g. A1) accepted!"
+      : "Anti-Spam Mode ON: Type the word or range (e.g. A1-D1)!";
     return this.getPublicPayload();
   }
 
@@ -545,40 +554,40 @@ export class WordFinderEngine {
     // Check if the guess matches any unrevealed word
     let matchedWordIndex = -1;
 
-    // 1. Single coordinate matching (e.g. "A1", "a1", "!A1", "A 1", "j10")
+    // 1. Single coordinate matching (Easy Mode only — disabled by default to prevent coordinate spam)
     const maxRowChar = String.fromCharCode(65 + this.gridSize - 1);
     const rowClass = `[A-${maxRowChar}]`;
     const colClass = this.gridSize === 10 ? "(?:10|[1-9])" : `[1-${this.gridSize}]`;
 
-    let singleCoord = null;
-    const singleRegex = new RegExp(`^!?(${rowClass})\\s*(${colClass})$`);
-    const singleMatch = upperMsg.match(singleRegex);
-    if (singleMatch) {
-      singleCoord = `${singleMatch[1]}${singleMatch[2]}`;
-    } else {
-      const normSingleRegex = new RegExp(`^(${rowClass})(${colClass})$`);
-      const normSingleMatch = normGuess.match(normSingleRegex);
-      if (normSingleMatch) {
-        singleCoord = `${normSingleMatch[1]}${normSingleMatch[2]}`;
-      }
-    }
-
-    if (singleCoord) {
-      // Priority 1: Match any unrevealed word that STARTS at this coordinate
-      for (let i = 0; i < this.words.length; i++) {
-        const w = this.words[i];
-        if (!w.revealed && w.start === singleCoord) {
-          matchedWordIndex = i;
-          break;
+    if (this.allowSingleCoord) {
+      let singleCoord = null;
+      const singleRegex = new RegExp(`^!?(${rowClass})\\s*(${colClass})$`);
+      const singleMatch = upperMsg.match(singleRegex);
+      if (singleMatch) {
+        singleCoord = `${singleMatch[1]}${singleMatch[2]}`;
+      } else {
+        const normSingleRegex = new RegExp(`^(${rowClass})(${colClass})$`);
+        const normSingleMatch = normGuess.match(normSingleRegex);
+        if (normSingleMatch) {
+          singleCoord = `${normSingleMatch[1]}${normSingleMatch[2]}`;
         }
       }
-      // Priority 2: If none starts at this coordinate, check if any unrevealed word ENDS at this coordinate
-      if (matchedWordIndex === -1) {
+
+      if (singleCoord) {
         for (let i = 0; i < this.words.length; i++) {
           const w = this.words[i];
-          if (!w.revealed && w.end === singleCoord) {
+          if (!w.revealed && w.start === singleCoord) {
             matchedWordIndex = i;
             break;
+          }
+        }
+        if (matchedWordIndex === -1) {
+          for (let i = 0; i < this.words.length; i++) {
+            const w = this.words[i];
+            if (!w.revealed && w.end === singleCoord) {
+              matchedWordIndex = i;
+              break;
+            }
           }
         }
       }
@@ -840,6 +849,7 @@ export class WordFinderEngine {
       leaderboard: this.getLeaderboardArray(10),
       categories: this.getCategories(),
       activeCategoryFilter: this.activeCategoryFilter,
+      allowSingleCoord: this.allowSingleCoord,
       puzzles: this.getPuzzlesSummary()
     };
   }

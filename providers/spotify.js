@@ -26,7 +26,13 @@ export const VALID_WINAMP_SKINS = [
   "wmp-xp",
   "wmp-aero",
   "walkman-blue",
-  "walkman-pro"
+  "walkman-pro",
+  "mini-winamp",
+  "mini-ipod-silver",
+  "mini-ipod-dark",
+  "mini-wmp-xp",
+  "mini-wmp-aero",
+  "mini-walkman"
 ];
 
 const DEFAULT_SPOTIFY_DATA = {

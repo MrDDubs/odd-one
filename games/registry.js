@@ -273,6 +273,12 @@ class GameRegistry {
       case "setOptions":
         if (typeof engine.setOptions === "function") return engine.setOptions(options);
         break;
+      case "setAllowSingleCoord":
+        if (typeof engine.setAllowSingleCoord === "function") {
+          const val = (options && typeof options === "object") ? options.enabled : options;
+          return engine.setAllowSingleCoord(val);
+        }
+        break;
       case "startTimer":
         if (typeof engine.startTimer === "function") {
           const s = (options && typeof options === "object") ? (options.sec ?? options.seconds ?? options.duration ?? options.time) : options;

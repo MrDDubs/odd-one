@@ -134,6 +134,7 @@ export function initLegacySidebarPanels({ socket, sendGameAction, showToast, esc
   // 3. Word Finder Settings
   // ------------------------------------------------------------------------
   const wfGridSize = document.getElementById("wfOverlayGridSize");
+  const wfAllowSingleCoord = document.getElementById("wfOverlayAllowSingleCoord");
   const wfCatFilter = document.getElementById("wfOverlayCategoryFilter");
   const wfSearch = document.getElementById("wfOverlaySearchInput");
   const wfClear = document.getElementById("wfOverlayBtnClearSearch");
@@ -188,6 +189,10 @@ export function initLegacySidebarPanels({ socket, sendGameAction, showToast, esc
     const size = parseInt(wfGridSize.value, 10);
     sendGameAction("setGridSize", { size });
     showToast(`📐 Word Finder grid size set to ${size}x${size}!`);
+  });
+  wfAllowSingleCoord?.addEventListener("change", () => {
+    sendGameAction("setAllowSingleCoord", { enabled: !!wfAllowSingleCoord.checked });
+    showToast(wfAllowSingleCoord.checked ? "🎯 Easy Mode: Single-coord ON" : "🛡️ Anti-Spam: Word or Range (A1-D1) required");
   });
   wfCatFilter?.addEventListener("change", () => {
     renderWf();
@@ -621,6 +626,9 @@ export function initLegacySidebarPanels({ socket, sendGameAction, showToast, esc
       }
       if (data.gridSize && wfGridSize && document.activeElement !== wfGridSize && String(wfGridSize.value) !== String(data.gridSize)) {
         wfGridSize.value = String(data.gridSize);
+      }
+      if (wfAllowSingleCoord && typeof data.allowSingleCoord === "boolean") {
+        wfAllowSingleCoord.checked = data.allowSingleCoord;
       }
     }
 

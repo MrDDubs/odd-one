@@ -513,7 +513,9 @@
         /* ------------------------------------------------------------- */
         [class*="skin-ipod-"] #default-player-layout,
         [class*="skin-wmp-"] #default-player-layout,
-        [class*="skin-walkman-"] #default-player-layout {
+        [class*="skin-walkman-"] #default-player-layout,
+        [class*="skin-mini-"] #default-player-layout,
+        [class*="skin-mini-"] #winamp-layout {
             display: none !important;
         }
 
@@ -522,9 +524,94 @@
         #wmp-xp-layout,
         #wmp-aero-layout,
         #walkman-blue-layout,
-        #walkman-pro-layout {
+        #walkman-pro-layout,
+        #mini-bar-layout {
             display: none;
         }
+
+        body[class*="skin-mini-"] #app-container { width: 340px !important; }
+        body[class*="skin-mini-"] #mini-bar-layout { display: flex !important; }
+
+        /* MINIMAL SIMPLE BAR THEMES (Zero shadow, zero clutter) */
+        .mini-shell {
+            width: 340px;
+            border-radius: 12px;
+            padding: 9px 12px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            box-shadow: none !important;
+        }
+        .mini-vis-slot { display: none; flex-shrink: 0; align-items: center; justify-content: center; }
+        @keyframes miniEqBounce {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+        .mini-eq-live { display: flex; align-items: flex-end; gap: 3px; height: 26px; padding: 3px 5px; border-radius: 6px; }
+        .mini-eq-live span {
+            width: 4px; height: 100%; border-radius: 2px; transform-origin: bottom;
+            animation: miniEqBounce 0.75s ease-in-out infinite;
+        }
+        .mini-eq-live span:nth-child(2) { animation-delay: 0.15s; animation-duration: 0.6s; }
+        .mini-eq-live span:nth-child(3) { animation-delay: 0.3s; animation-duration: 0.85s; }
+        .mini-eq-live span:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.68s; }
+        body.paused .mini-eq-live span { animation-play-state: paused !important; transform: scaleY(0.25); }
+
+        /* 1. mini-winamp */
+        body.skin-mini-winamp .mini-shell { background: #181c24; border: 2px solid #4b5563; border-radius: 6px; font-family: 'Share Tech Mono', monospace; }
+        body.skin-mini-winamp .mini-vis-eq { display: flex; }
+        body.skin-mini-winamp .mini-eq-live { background: #090d14; border: 1px solid #334155; }
+        body.skin-mini-winamp .mini-eq-live span { background: #29f24d; }
+        body.skin-mini-winamp .mini-title { color: #29f24d; text-transform: uppercase; letter-spacing: 0.4px; }
+        body.skin-mini-winamp .mini-artist { color: #94a3b8; }
+        body.skin-mini-winamp .mini-track { background: #090d14; border: 1px solid #334155; }
+        body.skin-mini-winamp .mini-fill { background: linear-gradient(90deg, #16a34a, #29f24d); }
+
+        /* 2. mini-ipod-silver */
+        body.skin-mini-ipod-silver .mini-shell { background: linear-gradient(180deg, #f1f5f9, #cbd5e1); border: 1.5px solid #94a3b8; border-radius: 16px; }
+        body.skin-mini-ipod-silver .mini-vis-wheel { display: flex; }
+        body.skin-mini-ipod-silver .mini-wheel { background: #ffffff; border: 1px solid #cbd5e1; }
+        body.skin-mini-ipod-silver .mini-wheel-dot { background: #cbd5e1; }
+        body.skin-mini-ipod-silver .mini-title { color: #0f172a; }
+        body.skin-mini-ipod-silver .mini-artist { color: #475569; }
+        body.skin-mini-ipod-silver .mini-track { background: #cbd5e1; }
+        body.skin-mini-ipod-silver .mini-fill { background: linear-gradient(90deg, #2563eb, #38bdf8); }
+
+        /* 3. mini-ipod-dark */
+        body.skin-mini-ipod-dark .mini-shell { background: linear-gradient(180deg, #1f2937, #09090b); border: 1.5px solid #3f3f46; border-radius: 16px; }
+        body.skin-mini-ipod-dark .mini-vis-wheel { display: flex; }
+        body.skin-mini-ipod-dark .mini-wheel { background: #dc2626; border: 1px solid #991b1b; }
+        body.skin-mini-ipod-dark .mini-wheel-dot { background: #18181b; }
+        body.skin-mini-ipod-dark .mini-title { color: #f8fafc; }
+        body.skin-mini-ipod-dark .mini-artist { color: #a1a1aa; }
+        body.skin-mini-ipod-dark .mini-track { background: #27272a; }
+        body.skin-mini-ipod-dark .mini-fill { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+        /* 4. mini-wmp-xp */
+        body.skin-mini-wmp-xp .mini-shell { background: linear-gradient(180deg, #eef2f7, #94a3b8); border: 2px solid #475569; border-radius: 18px; }
+        body.skin-mini-wmp-xp .mini-vis-eq { display: flex; }
+        body.skin-mini-wmp-xp .mini-eq-live { background: #071426; border: 1.5px solid #334155; }
+        body.skin-mini-wmp-xp .mini-eq-live span { background: linear-gradient(180deg, #a3e635, #38bdf8); }
+        body.skin-mini-wmp-xp .mini-title { color: #0f172a; }
+        body.skin-mini-wmp-xp .mini-artist { color: #334155; }
+        body.skin-mini-wmp-xp .mini-track { background: #0f172a; }
+        body.skin-mini-wmp-xp .mini-fill { background: linear-gradient(90deg, #2563eb, #a3e635); }
+
+        /* 5. mini-wmp-aero */
+        body.skin-mini-wmp-aero .mini-shell { background: linear-gradient(135deg, #0b162a, #030712); border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 14px; }
+        body.skin-mini-wmp-aero .mini-vis-art { display: flex; }
+        body.skin-mini-wmp-aero .mini-title { color: #f8fafc; }
+        body.skin-mini-wmp-aero .mini-artist { color: #7dd3fc; }
+        body.skin-mini-wmp-aero .mini-track { background: rgba(56, 189, 248, 0.2); }
+        body.skin-mini-wmp-aero .mini-fill { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+
+        /* 6. mini-walkman */
+        body.skin-mini-walkman .mini-shell { background: linear-gradient(135deg, #1d3b66, #0f2138); border: 2px solid #47688d; border-radius: 10px; }
+        body.skin-mini-walkman .mini-vis-reels { display: flex; }
+        body.skin-mini-walkman .mini-title { color: #ffffff; }
+        body.skin-mini-walkman .mini-artist { color: #fed7aa; }
+        body.skin-mini-walkman .mini-track { background: #091322; border: 1px solid #334155; }
+        body.skin-mini-walkman .mini-fill { background: linear-gradient(90deg, #f97316, #fbbf24); }
 
         body[class*="skin-ipod-dock"] #app-container { width: 316px !important; }
         body[class*="skin-ipod-dock"] #ipod-dock-layout { display: flex !important; }
@@ -761,6 +848,10 @@
         .alert-pop {
             animation: alertPop 0.22s ease-out forwards;
         }
+        .classic-rating-light,
+        .classic-rating-dark {
+            display: none !important;
+        }
     </style>
 </head>
 <body class="skin-winamp flex flex-col justify-start items-start p-0 m-0 box-border">
@@ -813,9 +904,7 @@
                     <span class="text-gray-400 font-bold uppercase text-[8px] tracking-wider">AUDIO</span>
                 </div>
                 <div class="flex-1 mx-2 overflow-hidden whitespace-nowrap text-center relative h-4 flex items-center justify-center">
-                    <div id="winamp-message-ticker" class="winamp-subaccent-text font-bold tracking-wide transition-all duration-300 text-[10px]">
-                        🎵 REQUEST: <span class="text-white bg-black/40 px-1 py-0.2 rounded border border-white/10 font-bold">!play &lt;song&gt;</span> &bull; CANCEL: <span class="text-white bg-black/40 px-1 py-0.2 rounded border border-white/10 font-bold">!revoke</span>
-                    </div>
+                    <div id="winamp-message-ticker" class="winamp-subaccent-text font-bold tracking-wide transition-all duration-300 text-[10px]" style="display:none"></div>
                 </div>
                 <div class="flex items-center gap-1.5 text-[9px] text-gray-400 font-bold">
                     <span class="winamp-accent-text">ONLINE</span>
@@ -873,19 +962,15 @@
                                 <div id="winamp-thumb" class="winamp-slider-thumb" style="left: 0%;"></div>
                             </div>
                             <div class="flex items-center justify-between text-[9px] leading-none">
-                                <div id="winamp-req-badge" class="flex items-center gap-1 bg-black/60 border border-white/10 px-1 py-0.5 rounded leading-none">
+                                <div id="winamp-req-badge" class="hidden flex items-center gap-1 bg-black/60 border border-white/10 px-1 py-0.5 rounded leading-none">
                                     <span class="text-[7px] text-gray-400 uppercase font-mono font-bold">REQ:</span>
                                     <img id="winamp-req-avatar" src="" class="w-2.5 h-2.5 rounded-full object-cover hidden" />
-                                    <span id="winamp-req-user" class="winamp-subaccent-text font-bold font-mono text-[8px]">Auto</span>
+                                    <span id="winamp-req-user" class="winamp-subaccent-text font-bold font-mono text-[8px]"></span>
                                 </div>
                                 <div class="flex items-center gap-1.5 font-mono text-[8px] text-gray-400 leading-none">
                                     <div class="flex items-center gap-1">
                                         <div class="led-dot on-green" id="winamp-led-play"></div>
                                         <span>PLAY</span>
-                                    </div>
-                                    <div class="flex items-center gap-1">
-                                        <div class="led-dot" id="winamp-led-clean"></div>
-                                        <span class="winamp-accent-text font-bold">CLEAN</span>
                                     </div>
                                 </div>
                             </div>
@@ -913,7 +998,7 @@
             <div id="ipod-dock-body" class="ipod-shell-silver w-[288px] rounded-[26px] p-3.5 pb-4 flex flex-col items-center relative z-10">
                 <div class="ipod-lcd w-full rounded-[8px] overflow-hidden text-slate-900">
                     <div class="ipod-titlebar px-2.5 py-1 flex items-center justify-between text-[11px] font-bold text-slate-700">
-                        <span>iPod</span>
+                        <span>NOW PLAYING</span>
                         <span class="classic-rating-light text-[9px] font-extrabold px-1.5 rounded bg-emerald-600/15 text-emerald-800 border border-emerald-600/30">CLEAN</span>
                         <div class="flex items-center gap-1.5">
                             <span class="classic-play-glyph text-blue-600 text-[10px]">▶</span>
@@ -931,7 +1016,7 @@
                                 <div class="classic-now-artist font-semibold text-[12px] text-slate-600 truncate mt-0.5">Spotify</div>
                                 <div class="mt-1.5 inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 rounded-full pl-1 pr-2 py-0.5 max-w-full">
                                     <div class="w-3.5 h-3.5 rounded-full overflow-hidden flex-shrink-0 classic-now-req-avatar"></div>
-                                    <span class="text-[10px] font-bold text-blue-700 truncate">Req: <span class="classic-now-req">Auto</span></span>
+                                    <span class="text-[10px] font-bold text-blue-700 truncate" style="display:none">Req: <span class="classic-now-req"></span></span>
                                 </div>
                             </div>
                         </div>
@@ -969,7 +1054,7 @@
                 <div class="ipod-lcd flex-1 rounded-[8px] overflow-hidden text-slate-900">
                     <div class="ipod-titlebar px-2.5 py-1 flex items-center justify-between text-[11px] font-bold text-slate-700">
                         <div class="flex items-center gap-1.5">
-                            <span>iPod</span>
+                            <span>NOW PLAYING</span>
                             <span class="classic-rating-light text-[9px] font-extrabold px-1.5 rounded bg-emerald-600/15 text-emerald-800 border border-emerald-600/30">CLEAN</span>
                         </div>
                         <div class="flex items-center gap-2">
@@ -989,7 +1074,7 @@
                                     <div class="classic-now-artist font-semibold text-[11px] text-slate-600 truncate">Spotify</div>
                                     <div class="mt-1 inline-flex items-center gap-1 bg-white/90 border border-slate-300 rounded-full pl-0.5 pr-1.5 py-0.5 max-w-full shadow-sm">
                                         <div class="w-3.5 h-3.5 rounded-full overflow-hidden flex-shrink-0 classic-now-req-avatar"></div>
-                                        <span class="classic-now-req text-[10px] font-bold text-blue-700 truncate">Auto</span>
+                                        <span class="classic-now-req text-[10px] font-bold text-blue-700 truncate" style="display:none"></span>
                                     </div>
                                 </div>
                             </div>
@@ -1048,7 +1133,7 @@
                         <div class="mt-2 flex items-center justify-between gap-2">
                             <div class="inline-flex items-center gap-1.5 bg-sky-950/80 border border-sky-400/40 rounded-full pl-1 pr-2.5 py-0.5 max-w-[60%]">
                                 <div class="w-3.5 h-3.5 rounded-full overflow-hidden flex-shrink-0 classic-now-req-avatar"></div>
-                                <span class="text-[10px] font-bold text-sky-200 truncate">Req: <span class="classic-now-req text-amber-300">Auto</span></span>
+                                <span class="text-[10px] font-bold text-sky-200 truncate" style="display:none">Req: <span class="classic-now-req text-amber-300"></span></span>
                             </div>
                             <span class="text-[11px] font-mono font-bold text-lime-300 tabular-nums flex-shrink-0">
                                 <span class="classic-time-elapsed">0:00</span> <span class="text-slate-400">/</span> <span class="classic-time-total text-sky-300">0:00</span>
@@ -1094,7 +1179,7 @@
                     <div class="mt-2 flex items-center justify-between gap-2">
                         <div class="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-full pl-1 pr-2.5 py-0.5 backdrop-blur-sm max-w-full">
                             <div class="w-4 h-4 rounded-full overflow-hidden flex-shrink-0 classic-now-req-avatar"></div>
-                            <span class="text-[11px] text-slate-200 truncate">Requested by <strong class="classic-now-req text-sky-300">Auto</strong></span>
+                            <span class="text-[11px] text-slate-200 truncate" style="display:none">Requested by <strong class="classic-now-req text-sky-300"></strong></span>
                         </div>
                     </div>
                 </div>
@@ -1155,7 +1240,7 @@
                                     <div class="classic-now-artist text-[11px] font-bold text-slate-700 truncate">Spotify</div>
                                     <div class="mt-1 inline-flex items-center gap-1 bg-slate-900 text-amber-300 rounded px-1.5 py-0.5 max-w-full">
                                         <div class="w-3 h-3 rounded-full overflow-hidden flex-shrink-0 classic-now-req-avatar"></div>
-                                        <span class="text-[9px] font-mono font-bold truncate">REQ: <span class="classic-now-req">Auto</span></span>
+                                        <span class="text-[9px] font-mono font-bold truncate" style="display:none">REQ: <span class="classic-now-req"></span></span>
                                     </div>
                                 </div>
                             </div>
@@ -1232,7 +1317,7 @@
                                 <span class="classic-now-artist text-[11px] font-semibold text-amber-300 truncate">Spotify</span>
                                 <div class="inline-flex items-center gap-1 bg-cyan-950/90 border border-cyan-500/35 rounded px-1.5 py-0.5 flex-shrink-0 max-w-[48%]">
                                     <div class="w-3 h-3 rounded-full overflow-hidden flex-shrink-0 classic-now-req-avatar"></div>
-                                    <span class="classic-now-req text-[10px] font-mono font-bold text-cyan-200 truncate">Auto</span>
+                                    <span class="classic-now-req text-[10px] font-mono font-bold text-cyan-200 truncate" style="display:none"></span>
                                 </div>
                             </div>
                         </div>
@@ -1241,7 +1326,7 @@
                             <div class="flex-1 h-1.5 bg-slate-900 rounded-[2px] overflow-hidden border border-cyan-900">
                                 <div class="classic-progress-fill h-full bg-gradient-to-r from-cyan-400 via-teal-300 to-amber-300 transition-all duration-700" style="width: 0%;"></div>
                             </div>
-                            <span class="text-[9px] font-mono text-amber-300 font-bold">!play</span>
+                            <span class="text-[9px] font-mono text-amber-300 font-bold"></span>
                         </div>
                     </div>
                 </div>
@@ -1252,6 +1337,47 @@
                     <span>REQUESTER • ETA</span>
                 </div>
                 <div id="walkman-pro-queue" class="flex flex-col gap-1"></div>
+            </div>
+        </div>
+
+        <!-- MINIMAL SIMPLE PLAYER BAR (mini-winamp, mini-ipod-silver, mini-ipod-dark, mini-wmp-xp, mini-wmp-aero, mini-walkman) -->
+        <div id="mini-bar-layout" class="select-none">
+            <div class="mini-shell">
+                <!-- Visual 1: Live Equalizer (Winamp / WMP XP) -->
+                <div class="mini-vis-slot mini-vis-eq">
+                    <div class="mini-eq-live">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+                <!-- Visual 2: Mini Click Wheel (iPod Silver / Dark) -->
+                <div class="mini-vis-slot mini-vis-wheel">
+                    <div class="mini-wheel w-10 h-10 rounded-full flex items-center justify-center">
+                        <div class="mini-wheel-dot w-3.5 h-3.5 rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Visual 3: Album Art Jewel (WMP Aero) -->
+                <div class="mini-vis-slot mini-vis-art">
+                    <div class="classic-now-art w-11 h-11 rounded-lg overflow-hidden border border-sky-400/40 bg-slate-900"></div>
+                </div>
+                <!-- Visual 4: Spinning Cassette Reels (Walkman) -->
+                <div class="mini-vis-slot mini-vis-reels">
+                    <div class="flex items-center gap-1.5 bg-slate-950/90 border border-slate-500/70 rounded-md px-2 py-1.5">
+                        <div class="reel-spin w-5 h-5 rounded-full border-2 border-dashed border-slate-200 flex items-center justify-center"><div class="w-1.5 h-1.5 rounded-full bg-amber-400"></div></div>
+                        <div class="reel-spin w-5 h-5 rounded-full border-2 border-dashed border-slate-200 flex items-center justify-center"><div class="w-1.5 h-1.5 rounded-full bg-amber-400"></div></div>
+                    </div>
+                </div>
+
+                <!-- Song Name + Artist + Play Bar -->
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="classic-now-title mini-title text-[13px] font-extrabold truncate leading-tight">Not Playing</div>
+                        <span class="classic-now-req text-[9px] font-bold text-amber-400 flex-shrink-0" style="display:none"></span>
+                    </div>
+                    <div class="classic-now-artist mini-artist text-[11px] font-semibold truncate leading-tight"></div>
+                    <div class="mini-track w-full h-1.5 rounded-full overflow-hidden mt-0.5">
+                        <div class="classic-progress-fill mini-fill h-full transition-all duration-700" style="width: 0%;"></div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -1325,7 +1451,9 @@
             'ipod-dock', 'ipod-dock-white', 'ipod-dock-u2',
             'ipod-bar', 'ipod-bar-white', 'ipod-bar-u2',
             'wmp-xp', 'wmp-aero',
-            'walkman-blue', 'walkman-pro'
+            'walkman-blue', 'walkman-pro',
+            'mini-winamp', 'mini-ipod-silver', 'mini-ipod-dark',
+            'mini-wmp-xp', 'mini-wmp-aero', 'mini-walkman'
         ];
         let currentSkin = urlParams.get('skin') || urlParams.get('theme') || 'glass';
         
@@ -1472,11 +1600,11 @@
             // 1. iPod 1A & 1B LCD Banner
             document.querySelectorAll('.js-fb-ipod').forEach(el => {
                 if (!activeClassicFeedback) {
-                    el.className = 'js-fb-ipod px-2.5 py-1 text-[10px] font-bold border-b border-slate-300 bg-slate-100 text-slate-600 overflow-hidden whitespace-nowrap';
-                    el.innerHTML = '<div class="marquee-viewport"></div>';
-                    mountSmartMarquee(el.firstElementChild, '🎵 Request: <span class="font-mono text-slate-900">!play &lt;song&gt;</span> • Undo: <span class="font-mono text-slate-900">!revoke</span>', 0.8);
+                    el.style.display = 'none';
+                    el.innerHTML = '';
                     return;
                 }
+                el.style.display = '';
                 const palette = {
                     added: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white border-emerald-700',
                     revoked: 'bg-gradient-to-r from-amber-500 to-orange-500 text-white border-amber-600',
@@ -1491,11 +1619,11 @@
             // 2. WMP 9 XP Status Bar
             document.querySelectorAll('.js-fb-wmp9').forEach(el => {
                 if (!activeClassicFeedback) {
-                    el.className = 'js-fb-wmp9 mt-1.5 px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-600 text-[10px] font-mono font-bold text-sky-200 overflow-hidden whitespace-nowrap shadow-inner';
-                    el.innerHTML = '<div class="marquee-viewport"></div>';
-                    mountSmartMarquee(el.firstElementChild, '🎵 Ready • Type !play &lt;song&gt; to request • !revoke to cancel', 0.8);
+                    el.style.display = 'none';
+                    el.innerHTML = '';
                     return;
                 }
+                el.style.display = '';
                 const palette = {
                     added: 'bg-emerald-950 border-emerald-400 text-lime-300 shadow-[0_0_10px_rgba(16,185,129,0.35)]',
                     revoked: 'bg-amber-950 border-amber-400 text-amber-200 shadow-[0_0_10px_rgba(245,158,11,0.35)]',
@@ -1509,15 +1637,12 @@
 
             // 3. WMP 11 Aero Glass Rim Toast
             document.querySelectorAll('.js-fb-wmp11').forEach(el => {
-                const pillHtml = currentTrackIsExplicit
-                    ? '<span class="classic-rating-dark text-[9px] font-mono font-extrabold px-1.5 py-[1px] rounded bg-rose-500/25 text-rose-200 border border-rose-400/50 flex-shrink-0 ml-2">🅴 EXPLICIT</span>'
-                    : '<span class="classic-rating-dark text-[9px] font-mono font-extrabold px-1.5 py-[1px] rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 flex-shrink-0 ml-2">CLEAN</span>';
                 if (!activeClassicFeedback) {
-                    el.className = 'js-fb-wmp11 px-3.5 py-1.5 flex items-center justify-between border-b border-white/10 text-[11px] bg-white/[0.02] overflow-hidden whitespace-nowrap';
-                    el.innerHTML = `<div class="flex items-center gap-2 min-w-0 flex-1 overflow-hidden"><span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8] flex-shrink-0"></span><div class="marquee-viewport flex-1"></div></div>${pillHtml}`;
-                    mountSmartMarquee(el.querySelector('.marquee-viewport'), '<span class="font-semibold text-slate-200 tracking-wide">Windows Media Player • <span class="text-sky-300 font-mono text-[10px]">!play &lt;song&gt; • !revoke</span></span>', 0.8);
+                    el.style.display = 'none';
+                    el.innerHTML = '';
                     return;
                 }
+                el.style.display = '';
                 const cfg = {
                     added: { bg: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200', dot: 'bg-emerald-400 shadow-[0_0_8px_#34d399]' },
                     revoked: { bg: 'bg-amber-500/20 border-amber-400/40 text-amber-200', dot: 'bg-amber-400 shadow-[0_0_8px_#fbbf24]' },
@@ -1525,18 +1650,18 @@
                     priority: { bg: 'bg-sky-500/25 border-sky-400/50 text-sky-100', dot: 'bg-sky-400 shadow-[0_0_10px_#38bdf8]' }
                 }[activeClassicFeedback.type] || { bg: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200', dot: 'bg-emerald-400 shadow-[0_0_8px_#34d399]' };
                 el.className = `js-fb-wmp11 alert-pop px-3.5 py-1.5 flex items-center justify-between border-b text-[11px] font-bold overflow-hidden whitespace-nowrap ${cfg.bg}`;
-                el.innerHTML = `<div class="flex items-center gap-2 min-w-0 flex-1 overflow-hidden"><span class="w-2 h-2 rounded-full flex-shrink-0 ${cfg.dot}"></span><div class="marquee-viewport flex-1"></div></div>${pillHtml}`;
+                el.innerHTML = `<div class="flex items-center gap-2 min-w-0 flex-1 overflow-hidden"><span class="w-2 h-2 rounded-full flex-shrink-0 ${cfg.dot}"></span><div class="marquee-viewport flex-1"></div></div>`;
                 mountSmartMarquee(el.querySelector('.marquee-viewport'), safeMsg, 0.45);
             });
 
             // 4. Walkman 3A Dymo LED Tape Strip
             document.querySelectorAll('.js-fb-walkman3a').forEach(el => {
                 if (!activeClassicFeedback) {
-                    el.className = 'js-fb-walkman3a bg-slate-900 border-b border-slate-700 px-3 py-1 text-[10px] font-mono font-bold text-amber-300 overflow-hidden whitespace-nowrap';
-                    el.innerHTML = '<div class="marquee-viewport"></div>';
-                    mountSmartMarquee(el.firstElementChild, '● REC READY: !play &lt;song&gt; • UNDO: !revoke', 0.8);
+                    el.style.display = 'none';
+                    el.innerHTML = '';
                     return;
                 }
+                el.style.display = '';
                 const palette = {
                     added: 'bg-emerald-950 border-emerald-500 text-emerald-200',
                     revoked: 'bg-amber-950 border-amber-500 text-amber-200',
@@ -1550,15 +1675,12 @@
 
             // 5. Walkman 3B Hi-Fi RDS Matrix Bar
             document.querySelectorAll('.js-fb-walkman3b').forEach(el => {
-                const pillHtml = currentTrackIsExplicit
-                    ? '<span class="classic-rating-dark text-[9px] font-mono font-extrabold px-1.5 rounded bg-rose-500/25 text-rose-200 border border-rose-400/50 flex-shrink-0">🅴 EXPLICIT</span>'
-                    : '<span class="classic-rating-dark text-[9px] font-mono font-extrabold px-1.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 flex-shrink-0">CLEAN</span>';
                 if (!activeClassicFeedback) {
-                    el.className = 'js-fb-walkman3b px-2.5 py-1 rounded bg-black/80 border border-slate-700 text-[10px] font-mono font-bold text-cyan-300 flex items-center justify-between gap-2 overflow-hidden whitespace-nowrap';
-                    el.innerHTML = `<div class="marquee-viewport min-w-0 flex-1"></div>${pillHtml}`;
-                    mountSmartMarquee(el.querySelector('.marquee-viewport'), 'RDS • REQUEST: !play &lt;song&gt; • CANCEL: !revoke', 0.8);
+                    el.style.display = 'none';
+                    el.innerHTML = '';
                     return;
                 }
+                el.style.display = '';
                 const palette = {
                     added: 'bg-emerald-950/95 border-emerald-400 text-emerald-200',
                     revoked: 'bg-amber-950/95 border-amber-400 text-amber-200',
@@ -1566,7 +1688,7 @@
                     priority: 'bg-sky-950/95 border-sky-400 text-sky-200'
                 }[activeClassicFeedback.type] || 'bg-emerald-950/95 border-emerald-400 text-emerald-200';
                 el.className = `js-fb-walkman3b alert-pop px-2.5 py-1 rounded border text-[10px] font-mono font-bold flex items-center justify-between gap-2 overflow-hidden whitespace-nowrap ${palette}`;
-                el.innerHTML = `<div class="marquee-viewport min-w-0 flex-1"></div>${pillHtml}`;
+                el.innerHTML = `<div class="marquee-viewport min-w-0 flex-1"></div>`;
                 mountSmartMarquee(el.querySelector('.marquee-viewport'), safeMsg, 0.45);
             });
         }
@@ -1589,6 +1711,7 @@
             // Winamp announcement banner
             const ticker = document.getElementById('winamp-message-ticker');
             if (ticker) {
+                ticker.style.display = '';
                 ticker.style.opacity = '0';
                 setTimeout(() => {
                     ticker.textContent = text;
@@ -1600,9 +1723,8 @@
                 popupTimeout = setTimeout(() => {
                     ticker.style.opacity = '0';
                     setTimeout(() => {
-                        ticker.innerHTML = '🎵 REQUEST: <span class="text-white bg-black/40 px-1 py-0.2 rounded border border-white/10 font-bold">!play &lt;song&gt;</span> &bull; CANCEL: <span class="text-white bg-black/40 px-1 py-0.2 rounded border border-white/10 font-bold">!revoke</span>';
-                        ticker.className = 'text-amber-300 font-bold tracking-wide transition-all duration-300 text-[10px]';
-                        ticker.style.opacity = '1';
+                        ticker.textContent = '';
+                        ticker.style.display = 'none';
                     }, 150);
                 }, 4500);
             }
@@ -1691,14 +1813,7 @@
         function renderClassicEmptyQueue(containerId, theme) {
             const el = document.getElementById(containerId);
             if (!el) return;
-            const msg = 'No requests queued • Type !play &lt;song&gt;';
-            if (theme === 'light') {
-                el.innerHTML = `<div class="py-2 px-2 text-center text-slate-500 font-semibold text-[10px]">${msg}</div>`;
-            } else if (theme === 'jcard') {
-                el.innerHTML = `<div class="py-2 px-2 text-center text-slate-600 font-mono font-bold text-[10px]">${msg}</div>`;
-            } else {
-                el.innerHTML = `<div class="py-2 px-2 text-center text-slate-400 font-mono text-[10px]">${msg}</div>`;
-            }
+            el.innerHTML = '';
         }
 
         function updateQueueVisuals() {
@@ -1718,7 +1833,7 @@
                 queueContainer.classList.add('hidden');
                 if (winampEta) winampEta.textContent = '--';
                 if (winampRows) {
-                    winampRows.innerHTML = '<div class="py-1.5 text-center text-gray-500 font-mono text-[9px] tracking-wide">NO REQUESTS IN QUEUE &bull; TYPE !PLAY</div>';
+                    winampRows.innerHTML = '';
                 }
                 renderClassicEmptyQueue('ipod-dock-queue', 'light');
                 renderClassicEmptyQueue('ipod-bar-queue', 'light');
@@ -1805,7 +1920,7 @@
                         const row = document.createElement('div');
                         row.className = 'pl-row flex items-center justify-between py-0.5 px-1 rounded text-[11px]';
                         const numStr = (index + 1).toString().padStart(2, '0') + '.';
-                        const reqUser = track.requestedBy && track.requestedBy !== 'Algorithm' ? `@${track.requestedBy.replace(/^@/, '')}` : 'Auto';
+                        const reqUser = track.requestedBy && track.requestedBy !== 'Algorithm' ? `@${track.requestedBy.replace(/^@/, '')}` : '';
                         row.innerHTML = `
                             <span class="text-gray-400 font-bold font-mono text-[10px] w-5 flex-shrink-0">${numStr}</span>
                             <div class="truncate text-white font-medium flex-1 pr-1.5 min-w-0">
@@ -1821,7 +1936,7 @@
                     // Classic Skins Rows
                     const safeTitle = escapeHtml(track.name);
                     const safeArtist = escapeHtml(track.artist);
-                    const reqLabel = escapeHtml((track.requestedBy && track.requestedBy !== 'Algorithm') ? `@${track.requestedBy.replace(/^@/, '')}` : 'Auto');
+                    const reqLabel = escapeHtml((track.requestedBy && track.requestedBy !== 'Algorithm') ? `@${track.requestedBy.replace(/^@/, '')}` : '');
                     const artHtml = renderArtHtml(track.image);
 
                     if (index < 4) {
@@ -1988,7 +2103,7 @@
 
                     document.querySelectorAll('.classic-play-glyph').forEach(el => { el.textContent = '❚❚'; });
                     document.querySelectorAll('.classic-now-title').forEach(el => { el.textContent = 'Paused / Waiting'; });
-                    document.querySelectorAll('.classic-now-artist').forEach(el => { el.textContent = 'Type !play <song>'; });
+                    document.querySelectorAll('.classic-now-artist').forEach(el => { el.textContent = ''; });
                     currentQueue = data.queue || [];
                     updateQueueVisuals();
                     requestAnimationFrame(() => renderClassicFeedbackBanners(true));
@@ -2028,15 +2143,24 @@
 
             document.querySelectorAll('.classic-play-glyph').forEach(el => { el.textContent = isPlaying ? '▶' : '❚❚'; });
 
-            const reqDisplay = data.currentTrack.requestedBy
+            const hasRealRequester = Boolean(data.currentTrack.requestedBy && data.currentTrack.requestedBy !== 'Algorithm');
+            const reqDisplay = hasRealRequester
                 ? `@${data.currentTrack.requestedBy.replace(/^@/, '')}`
-                : 'Auto';
+                : '';
             const classicArtHtml = renderArtHtml(data.currentTrack.image);
-            const classicAvatarHtml = renderAvatarHtml(data.currentTrack.requesterAvatar, reqDisplay);
+            const classicAvatarHtml = hasRealRequester ? renderAvatarHtml(data.currentTrack.requesterAvatar, reqDisplay) : '';
 
             document.querySelectorAll('.classic-now-title').forEach(el => { el.textContent = data.currentTrack.name || 'Not Playing'; });
-            document.querySelectorAll('.classic-now-artist').forEach(el => { el.textContent = data.currentTrack.artist || 'Spotify'; });
-            document.querySelectorAll('.classic-now-req').forEach(el => { el.textContent = reqDisplay; });
+            document.querySelectorAll('.classic-now-artist').forEach(el => { el.textContent = data.currentTrack.artist || ''; });
+            document.querySelectorAll('.classic-now-req').forEach(el => {
+                el.textContent = reqDisplay;
+                const parent = el.parentElement;
+                if (parent && /req|requested/i.test(parent.textContent || '')) {
+                    parent.style.display = hasRealRequester ? '' : 'none';
+                } else {
+                    el.style.display = hasRealRequester ? '' : 'none';
+                }
+            });
             document.querySelectorAll('.classic-now-art').forEach(el => {
                 if (el.dataset.imgSrc !== (data.currentTrack.image || '')) {
                     el.dataset.imgSrc = data.currentTrack.image || '';
@@ -2070,9 +2194,11 @@
             if (winampSong) winampSong.textContent = data.currentTrack.name.toUpperCase();
             if (winampArtist) winampArtist.textContent = (data.currentTrack.artist || 'UNKNOWN ARTIST').toUpperCase();
 
+            const winampReqBadge = document.getElementById('winamp-req-badge');
             if (winampReqUser) {
-                if (data.currentTrack.requestedBy) {
-                    winampReqUser.textContent = `@${data.currentTrack.requestedBy.replace(/^@/, '')}`;
+                if (hasRealRequester) {
+                    if (winampReqBadge) winampReqBadge.classList.remove('hidden');
+                    winampReqUser.textContent = reqDisplay;
                     if (data.currentTrack.requesterAvatar) {
                         winampReqAvatar.src = data.currentTrack.requesterAvatar;
                         winampReqAvatar.classList.remove('hidden');
@@ -2080,7 +2206,8 @@
                         winampReqAvatar.classList.add('hidden');
                     }
                 } else {
-                    winampReqUser.textContent = 'Auto';
+                    if (winampReqBadge) winampReqBadge.classList.add('hidden');
+                    winampReqUser.textContent = '';
                     if (winampReqAvatar) winampReqAvatar.classList.add('hidden');
                 }
             }
