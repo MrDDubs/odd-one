@@ -9,11 +9,12 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@600;700&family=VT323&display=swap');
         
-        body {
+        html, body {
             margin: 0;
             padding: 0;
             overflow: hidden;
-            background: transparent;
+            background: transparent !important;
+            background-color: transparent !important;
             font-family: 'Inter', sans-serif;
         }
 
@@ -774,7 +775,7 @@
         }
     </style>
 </head>
-<body class="skin-glass flex flex-col justify-start items-start p-8 h-screen w-screen box-border">
+<body class="skin-winamp flex flex-col justify-start items-start p-0 m-0 box-border">
 
     <div id="app-container" class="relative transition-opacity duration-500 opacity-0 flex flex-col gap-2 w-80">
         
@@ -2148,6 +2149,26 @@
             }, 250);
         }
         
+        // Auto-fit player cleanly inside TikTok Live Studio Browser Source if viewport is smaller (or ?fit=true)
+        function fitOverlayToViewport() {
+            if (!appContainer) return;
+            appContainer.style.transform = '';
+            appContainer.style.transformOrigin = 'top left';
+            const rect = appContainer.getBoundingClientRect();
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            if (!rect.width || !rect.height || !vw || !vh) return;
+            const forceFit = urlParams.get('fit') === 'true' || urlParams.get('fit') === '1';
+            const scale = Math.min(vw / rect.width, vh / rect.height);
+            if (forceFit || scale < 1) {
+                appContainer.style.transform = `scale(${scale})`;
+            }
+        }
+        window.addEventListener('resize', fitOverlayToViewport);
+        if (typeof ResizeObserver !== 'undefined' && appContainer) {
+            new ResizeObserver(fitOverlayToViewport).observe(appContainer);
+        }
+
     </script>
 </body>
 </html>
