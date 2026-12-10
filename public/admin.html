@@ -146,6 +146,7 @@
               <span id="badgeSpotifyCard" class="tag tag-sky">Disconnected</span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <a href="/spotify-studio" class="btn-chip-link">🎨 Full Studio &amp; Previews →</a>
               <a href="/spotify" target="_blank" class="btn-chip-link">📺 Overlay ↗</a>
               <a href="/spotify?preview=true" target="_blank" class="btn-chip-link">👁️ Preview ↗</a>
             </div>
@@ -169,27 +170,59 @@
             Add <code>SPOTIFY_CLIENT_ID</code> &amp; <code>SPOTIFY_CLIENT_SECRET</code> in server <code>.env</code> to enable login.
           </div>
 
-          <!-- Winamp Theme Picker (6 Winamp Skins Only) -->
+          <!-- Spotify Overlay Theme Picker -->
           <div class="form-group">
-            <label>Winamp Overlay Theme</label>
+            <label>Overlay Theme</label>
             <div id="spotifyWinampThemes" class="spotify-theme-grid">
               <button type="button" class="spotify-theme-btn active" data-skin="winamp">
-                <span class="spotify-theme-dot" style="background:#29f24d"></span>Classic Green
+                <span class="spotify-theme-dot" style="background:#29f24d"></span>Winamp Green
               </button>
               <button type="button" class="spotify-theme-btn" data-skin="winamp-blue">
-                <span class="spotify-theme-dot" style="background:#38bdf8"></span>Cyber Blue
+                <span class="spotify-theme-dot" style="background:#38bdf8"></span>Winamp Blue
               </button>
               <button type="button" class="spotify-theme-btn" data-skin="winamp-purple">
-                <span class="spotify-theme-dot" style="background:#c084fc"></span>Twilight Purple
+                <span class="spotify-theme-dot" style="background:#c084fc"></span>Winamp Purple
               </button>
               <button type="button" class="spotify-theme-btn" data-skin="winamp-amber">
-                <span class="spotify-theme-dot" style="background:#fbbf24"></span>Retro Amber
+                <span class="spotify-theme-dot" style="background:#fbbf24"></span>Winamp Amber
               </button>
               <button type="button" class="spotify-theme-btn" data-skin="winamp-pink">
-                <span class="spotify-theme-dot" style="background:#ff4da6"></span>Neon Pink
+                <span class="spotify-theme-dot" style="background:#ff4da6"></span>Winamp Pink
               </button>
               <button type="button" class="spotify-theme-btn" data-skin="winamp-red">
-                <span class="spotify-theme-dot" style="background:#fb7185"></span>Crimson Red
+                <span class="spotify-theme-dot" style="background:#fb7185"></span>Winamp Red
+              </button>
+
+              <button type="button" class="spotify-theme-btn" data-skin="ipod-dock">
+                <span class="spotify-theme-dot" style="background:#94a3b8"></span>iPod Dock (Silver)
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="ipod-dock-white">
+                <span class="spotify-theme-dot" style="background:#f8fafc"></span>iPod Dock (White)
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="ipod-dock-u2">
+                <span class="spotify-theme-dot" style="background:#ef4444"></span>iPod Dock (U2)
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="ipod-bar">
+                <span class="spotify-theme-dot" style="background:#3b82f6"></span>iPod Bar (Silver)
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="ipod-bar-white">
+                <span class="spotify-theme-dot" style="background:#e2e8f0"></span>iPod Bar (White)
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="ipod-bar-u2">
+                <span class="spotify-theme-dot" style="background:#dc2626"></span>iPod Bar (U2)
+              </button>
+
+              <button type="button" class="spotify-theme-btn" data-skin="wmp-xp">
+                <span class="spotify-theme-dot" style="background:#a3e635"></span>WMP 9 / XP
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="wmp-aero">
+                <span class="spotify-theme-dot" style="background:#0ea5e9"></span>WMP 11 / Aero
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="walkman-blue">
+                <span class="spotify-theme-dot" style="background:#f97316"></span>Walkman TPS-L2
+              </button>
+              <button type="button" class="spotify-theme-btn" data-skin="walkman-pro">
+                <span class="spotify-theme-dot" style="background:#22d3ee"></span>Walkman 90s Hi-Fi
               </button>
             </div>
           </div>

@@ -775,9 +775,13 @@ app.get("/api/tts-voices", (_req, res) => {
   res.json({ ok: true, voices: TIKTOK_VOICES });
 });
 
-// Spotify Winamp Overlay & OAuth Routes
+// Spotify Overlay & Dedicated Studio Admin Routes
 app.get(["/spotify", "/spotify.html"], (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "spotify.html"));
+});
+
+app.get(["/spotify-studio", "/spotify-admin", "/spotify-settings"], (_req, res) => {
+  res.sendFile(path.join(__dirname, "public", "spotify-admin.html"));
 });
 
 app.get("/api/spotify/login", (req, res) => {

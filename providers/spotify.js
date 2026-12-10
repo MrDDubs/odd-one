@@ -16,7 +16,17 @@ export const VALID_WINAMP_SKINS = [
   "winamp-purple",
   "winamp-amber",
   "winamp-pink",
-  "winamp-red"
+  "winamp-red",
+  "ipod-dock",
+  "ipod-dock-white",
+  "ipod-dock-u2",
+  "ipod-bar",
+  "ipod-bar-white",
+  "ipod-bar-u2",
+  "wmp-xp",
+  "wmp-aero",
+  "walkman-blue",
+  "walkman-pro"
 ];
 
 const DEFAULT_SPOTIFY_DATA = {
@@ -33,7 +43,41 @@ const DEFAULT_SPOTIFY_DATA = {
     maxQueueUser: 2,
     allowSkipRequested: false
   },
-  blacklistedUsers: []
+  blacklistedUsers: [],
+  users: [],
+  roleSettings: {
+    autoPromoteTikTokMods: true,
+    admin: {
+      allowExplicit: true,
+      canSkip: true,
+      canRevokeOthers: true,
+      canPlayNext: true,
+      canClearQueue: true,
+      canBlacklist: true,
+      bypassOverallLimit: true,
+      maxQueueUser: 10
+    },
+    mod: {
+      allowExplicit: true,
+      canSkip: true,
+      canRevokeOthers: true,
+      canPlayNext: true,
+      canClearQueue: false,
+      canBlacklist: true,
+      bypassOverallLimit: false,
+      maxQueueUser: 5
+    },
+    viewer: {
+      allowExplicit: false,
+      canSkip: false,
+      canRevokeOthers: false,
+      canPlayNext: false,
+      canClearQueue: false,
+      canBlacklist: false,
+      bypassOverallLimit: false,
+      maxQueueUser: 2
+    }
+  }
 };
 
 let ioRef = null;
@@ -62,6 +106,16 @@ const pendingOAuthStates = new Map();
 const revokedTracks = [];
 const revokedUris = new Set();
 
+function cloneRoleSettings(rawRoles = {}) {
+  const def = DEFAULT_SPOTIFY_DATA.roleSettings;
+  return {
+    autoPromoteTikTokMods: rawRoles?.autoPromoteTikTokMods !== undefined ? Boolean(rawRoles.autoPromoteTikTokMods) : def.autoPromoteTikTokMods,
+    admin: { ...def.admin, ...(rawRoles?.admin || {}) },
+    mod: { ...def.mod, ...(rawRoles?.mod || {}) },
+    viewer: { ...def.viewer, ...(rawRoles?.viewer || {}) }
+  };
+}
+
 function cloneDefaults() {
   return {
     enabled: DEFAULT_SPOTIFY_DATA.enabled,
@@ -71,8 +125,29 @@ function cloneDefaults() {
     expiresAt: 0,
     userProfile: null,
     rules: { ...DEFAULT_SPOTIFY_DATA.rules },
-    blacklistedUsers: []
+    blacklistedUsers: [],
+    users: [],
+    roleSettings: cloneRoleSettings()
   };
+}
+
+function resolveUserPermissions(username, isTikTokMod = false) {
+  const clean = String(username || "").replace(/^@/, "").trim().toLowerCase();
+  const rs = spotifyData.roleSettings || DEFAULT_SPOTIFY_DATA.roleSettings;
+  if (clean === "host") {
+    return { role: "admin", ...rs.admin };
+  }
+  const staffEntry = (spotifyData.users || []).find(
+    (u) => String(u.username || "").replace(/^@/, "").trim().toLowerCase() === clean
+  );
+  if (staffEntry) {
+    const r = staffEntry.role === "admin" ? "admin" : "mod";
+    return { role: r, ...(rs[r] || rs.mod) };
+  }
+  if (isTikTokMod && rs.autoPromoteTikTokMods !== false) {
+    return { role: "mod", ...rs.mod };
+  }
+  return { role: "viewer", ...rs.viewer };
 }
 
 function getClientCredentials() {
@@ -124,7 +199,9 @@ function loadSpotifyData() {
           ...DEFAULT_SPOTIFY_DATA.rules,
           ...(raw?.rules || {})
         },
-        blacklistedUsers: Array.isArray(raw?.blacklistedUsers) ? raw.blacklistedUsers : []
+        blacklistedUsers: Array.isArray(raw?.blacklistedUsers) ? raw.blacklistedUsers : [],
+        users: Array.isArray(raw?.users) ? raw.users : [],
+        roleSettings: cloneRoleSettings(raw?.roleSettings)
       };
     }
   } catch (err) {
@@ -725,20 +802,22 @@ export async function searchAndQueueTrack(query, requestedBy = "Viewer", request
 
   try {
     const cleanUser = String(requestedBy || "Viewer").replace(/^@/, "").trim();
-    const isMod = Boolean(options.isMod);
+    const isModFlag = Boolean(options.isMod);
+    const perms = resolveUserPermissions(cleanUser, isModFlag);
     const rules = spotifyData.rules || DEFAULT_SPOTIFY_DATA.rules;
 
     if (spotifyData.blacklistedUsers.includes(cleanUser.toLowerCase())) {
       return { success: false, code: "userBlacklisted", message: `@${cleanUser} is blocked from requesting songs.` };
     }
 
-    const maxUser = Number(rules.maxQueueUser) || 2;
+    const isPrivileged = perms.role === "admin" || perms.role === "mod";
+    const maxUser = Number(perms.maxQueueUser ?? rules.maxQueueUser) || 2;
     const maxOverall = Number(rules.maxQueueOverall) || 7;
-    const allowExplicit = isMod || Boolean(rules.allowExplicit);
+    const allowExplicit = Boolean(perms.allowExplicit) || Boolean(rules.allowExplicit);
     const cleanFirst = rules.cleanFirst !== false;
-    const isPlayNext = Boolean(options.isPlayNext) && isMod;
+    const isPlayNext = Boolean(options.isPlayNext) && (Boolean(perms.canPlayNext) || isPrivileged);
 
-    if (!isMod && maxUser > 0) {
+    if (perms.role !== "admin" && maxUser > 0) {
       const userCount = internalQueue.filter(
         (q) => String(q.requestedBy || "").toLowerCase() === cleanUser.toLowerCase()
       ).length;
@@ -751,7 +830,7 @@ export async function searchAndQueueTrack(query, requestedBy = "Viewer", request
       }
     }
 
-    if (!isMod && internalQueue.length >= maxOverall) {
+    if (!perms.bypassOverallLimit && internalQueue.length >= maxOverall) {
       return {
         success: false,
         code: "queueFullOverall",
@@ -1053,6 +1132,22 @@ export function updateSpotifySettings(partial = {}) {
       if (!isNaN(val) && val >= 1 && val <= 20) spotifyData.rules.maxQueueUser = val;
     }
   }
+  if (Array.isArray(partial.blacklistedUsers)) {
+    spotifyData.blacklistedUsers = partial.blacklistedUsers
+      .map((u) => String(u || "").replace(/^@/, "").trim().toLowerCase())
+      .filter(Boolean);
+  }
+  if (Array.isArray(partial.users)) {
+    spotifyData.users = partial.users
+      .filter((u) => u && u.username)
+      .map((u) => ({
+        username: String(u.username).replace(/^@/, "").trim().toLowerCase(),
+        role: u.role === "admin" ? "admin" : "mod"
+      }));
+  }
+  if (partial.roleSettings && typeof partial.roleSettings === "object") {
+    spotifyData.roleSettings = cloneRoleSettings(partial.roleSettings);
+  }
   saveSpotifyData();
   broadcastStatus();
   return getSpotifyStatus();
@@ -1066,6 +1161,9 @@ export function getSpotifyStatus() {
     skin: spotifyData.skin,
     userProfile: spotifyData.userProfile,
     rules: spotifyData.rules,
+    blacklistedUsers: spotifyData.blacklistedUsers,
+    users: spotifyData.users,
+    roleSettings: spotifyData.roleSettings,
     queue: internalQueue,
     currentTrack: lastKnownTrack,
     progress_ms: lastKnownProgressMs,
@@ -1107,6 +1205,10 @@ export async function handleSpotifyChatCommand({ username, nickname, text, avata
   const trimmed = String(text || "").trim();
   const lower = trimmed.toLowerCase();
   const user = String(username || nickname || "Viewer").replace(/^@/, "").trim();
+  const perms = resolveUserPermissions(user, isModerator);
+  const canModOrRevoke = Boolean(perms.canRevokeOthers) || perms.role === "admin";
+  const canSkip = Boolean(perms.canSkip) || perms.role === "admin";
+  const canClear = Boolean(perms.canClearQueue) || perms.role === "admin";
 
   if (lower.startsWith("!playnext ") || lower.startsWith("!pn ")) {
     const prefixLen = lower.startsWith("!pn ") ? 4 : 10;
@@ -1138,7 +1240,7 @@ export async function handleSpotifyChatCommand({ username, nickname, text, avata
 
   if (lower === "!revoke" || lower.startsWith("!revoke ")) {
     const arg = trimmed.slice(7).trim();
-    const res = await removeFromQueue(arg || null, user, isModerator);
+    const res = await removeFromQueue(arg || null, user, canModOrRevoke);
     if (res.success && res.removed) {
       emitNotification(`↩️ @${user} revoked "${res.removed.name}"`);
     } else if (res.message) {
@@ -1148,7 +1250,7 @@ export async function handleSpotifyChatCommand({ username, nickname, text, avata
   }
 
   if (lower === "!skip") {
-    const res = await skipTrack(user, isModerator);
+    const res = await skipTrack(user, canSkip);
     if (res.success) {
       emitNotification(`⏭️ Track skipped by @${user}`);
     } else if (res.message) {
@@ -1158,7 +1260,7 @@ export async function handleSpotifyChatCommand({ username, nickname, text, avata
   }
 
   if (lower === "!clearqueue") {
-    if (isModerator) {
+    if (canClear) {
       await clearQueue();
       emitNotification(`🧹 Queue cleared by @${user}`);
     } else {

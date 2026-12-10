@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ally's Stream Hub — Spotify Studio &amp; Theme Previews</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#121722">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css">
+  <script src="/socket.io/socket.io.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.socket.io/4.7.5/socket.io.min.js';document.head.appendChild(s);"></script>
+  <style>
+    .sp-studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .sp-full-row { grid-column: 1 / -1; }
+    @media (max-width: 960px) {
+      .sp-studio-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Live Interactive Overlay Preview */
+    .sp-live-preview-stage {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(29, 185, 84, 0.14), transparent 45%),
+        repeating-conic-gradient(#171f2e 0% 25%, #131a26 0% 50%) 50% / 20px 20px;
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .sp-live-preview-stage iframe {
+      width: 100%;
+      height: 310px;
+      border: 0;
+      background: transparent;
+    }
+
+    /* Theme Cards Grid with Individual Previews */
+    .sp-theme-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .sp-theme-card {
+      background: var(--card-inner);
+      border: 1.5px solid var(--border-card);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+      text-align: left;
+    }
+    .sp-theme-card:hover {
+      border-color: var(--sky-blue);
+      transform: translateY(-2px);
+      background: #1a2334;
+    }
+    .sp-theme-card.active {
+      border-color: #1db954;
+      background: rgba(29, 185, 84, 0.08);
+      box-shadow: 0 0 0 1px rgba(29, 185, 84, 0.35), 0 8px 20px rgba(29, 185, 84, 0.14);
+    }
+    .sp-theme-active-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #1db954;
+      color: #052e16;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      display: none;
+    }
+    .sp-theme-card.active .sp-theme-active-pill {
+      display: inline-block;
+    }
+
+    /* Miniature Player Preview Box */
+    .sp-mini-stage {
+      height: 92px;
+      border-radius: 10px;
+      background: #0d131d;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+    }
+    .mini-winamp {
+      width: 100%;
+      max-width: 196px;
+      background: #232732;
+      border: 1.5px solid #4b5563;
+      border-radius: 4px;
+      padding: 5px;
+      font-family: monospace;
+    }
+    .mini-winamp-bar {
+      height: 7px;
+      background: linear-gradient(90deg, #1d4ed8, #334155);
+      border-radius: 2px;
+      margin-bottom: 4px;
+    }
+    .mini-winamp-lcd {
+      background: #090d14;
+      border: 1px solid #374151;
+      border-radius: 3px;
+      padding: 4px 6px;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .mini-eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+    .mini-eq span {
+      width: 3px;
+      border-radius: 1px;
+    }
+
+    /* iPod Dock Mini */
+    .mini-ipod-dock {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      max-width: 196px;
+    }
+    .mini-ipod-body {
+      width: 62px;
+      height: 76px;
+      border-radius: 8px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .mini-ipod-screen {
+      width: 100%;
+      height: 28px;
+      border-radius: 3px;
+      background: #dbeafe;
+      border: 1px solid #64748b;
+      padding: 2px 3px;
+      font-size: 7px;
+      font-weight: 800;
+      color: #0f172a;
+      overflow: hidden;
+    }
+    .mini-ipod-wheel {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-ipod-wheel-center {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .mini-ipod-queue {
+      flex: 1;
+      height: 66px;
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-size: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      overflow: hidden;
+    }
+
+    /* iPod Split-Screen Bar Mini */
+    .mini-ipod-bar {
+      width: 100%;
+      max-width: 196px;
+      height: 66px;
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-ipod-bar-screen {
+      flex: 1;
+      height: 100%;
+      border-radius: 5px;
+      background: #f8fafc;
+      border: 1px solid #94a3b8;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    /* WMP XP & Aero Mini */
+    .mini-wmp-xp {
+      width: 100%;
+      max-width: 196px;
+      height: 66px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #e2e8f0, #94a3b8);
+      border: 1.5px solid #475569;
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mini-wmp-aero {
+      width: 100%;
+      max-width: 196px;
+      height: 66px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #091529, #020617);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.25);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Walkman Mini */
+    .mini-walkman-blue {
+      width: 100%;
+      max-width: 196px;
+      height: 70px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      border: 1.5px solid #60a5fa;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-walkman-pro {
+      width: 100%;
+      max-width: 196px;
+      height: 68px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #1f2937, #0f172a);
+      border: 1.5px solid #475569;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-reel {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px dashed #e2e8f0;
+    }
+
+    .sp-theme-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sp-theme-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--fg-primary);
+    }
+    .sp-theme-desc {
+      font-size: 11px;
+      color: var(--fg-muted);
+      line-height: 1.35;
+    }
+    .sp-blacklist-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .sp-blacklist-chip button {
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 800;
+      padding: 0;
+    }
+
+    /* Crisp Front-Page Style Header Pill Buttons */
+    .sp-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sp-header-btn {
+      background: #1c2534;
+      border: 1.5px solid var(--border-card);
+      color: #cbd5e1;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .sp-header-btn:hover {
+      background: #253246;
+      border-color: var(--sky-blue);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .sp-header-btn.primary {
+      background: linear-gradient(135deg, var(--sunflower-yellow), var(--sunflower-amber));
+      color: #2e1a02;
+      font-weight: 800;
+      border-color: var(--sunflower-yellow);
+      box-shadow: 0 2px 10px rgba(254, 198, 0, 0.25);
+    }
+    .sp-header-btn.primary:hover {
+      filter: brightness(1.08);
+      color: #2e1a02;
+    }
+
+    /* Staff & Role Permissions Matrix */
+    .sp-role-tabs {
+      display: inline-flex;
+      background: var(--card-inner);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .sp-role-tab {
+      background: transparent;
+      border: none;
+      color: var(--fg-muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sp-role-tab.active {
+      background: linear-gradient(135deg, var(--sunflower-yellow), var(--sunflower-amber));
+      color: #2e1a02;
+      font-weight: 800;
+    }
+    .sp-staff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .sp-staff-table th {
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-card);
+    }
+    .sp-staff-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--fg-primary);
+    }
+    .sp-perm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-app">
+    <header class="admin-header">
+      <div class="brand-wrap">
+        <div class="brand-avatar">🎵</div>
+        <div>
+          <h1 class="brand-title">Spotify Studio</h1>
+          <div class="brand-subtitle">Overlay Themes, Previews &amp; Song Request Controls</div>
+        </div>
+      </div>
+
+      <div class="sp-header-actions">
+        <span id="badgeSpotifyStatus" class="status-pill">Disconnected</span>
+        <button id="btnCopySpotifyObsUrl" class="sp-header-btn" type="button">📋 Copy OBS URL</button>
+        <a href="/spotify" target="_blank" class="sp-header-btn">📺 Open Overlay ↗</a>
+        <a href="/admin" class="sp-header-btn">⚙️ All Settings</a>
+        <a href="/" class="sp-header-btn primary">← Studio Cockpit</a>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="sp-studio-grid">
+
+        <!-- 1. Account & Live Now Playing -->
+        <section class="card card-leaf">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🎧 Spotify Account &amp; Playback</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="checkSpotifyEnabled" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">Requests ON</span>
+            </label>
+          </div>
+
+          <div class="spotify-auth-row">
+            <div id="spotifyUserPill" class="spotify-user-pill">
+              <span id="spotifyUserAvatarWrap" class="spotify-user-avatar-wrap" style="display:none"></span>
+              <span id="spotifyUserName">Not logged into Spotify</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button id="btnSpotifyLogin" class="btn-spotify" type="button">🎧 Login with Spotify</button>
+              <button id="btnSpotifyDisconnect" class="btn-danger" type="button" style="display:none">Disconnect</button>
+            </div>
+          </div>
+
+          <div id="spotifyConfigHint" class="spotify-config-hint" style="display:none">
+            Add <code>SPOTIFY_CLIENT_ID</code> &amp; <code>SPOTIFY_CLIENT_SECRET</code> in server <code>.env</code> to enable login.
+          </div>
+
+          <div class="spotify-now-playing" id="spotifyLiveNowPlaying">
+            <div style="font-size:12px;color:var(--fg-muted)">No active Spotify playback detected</div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="btnSpotifySkip" class="btn-secondary" type="button">⏭ Skip Track</button>
+            <button id="btnSpotifyClearQueue" class="btn-danger" type="button">🗑️ Clear Queue</button>
+          </div>
+        </section>
+
+        <!-- 2. Live Interactive Overlay Preview -->
+        <section class="card card-sky">
+          <div class="card-header">
+            <div class="card-title">
+              <span>👁️ Live Overlay Preview</span>
+              <span id="spPreviewSkinTag" class="tag tag-sky">winamp</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button id="btnPreviewMock" class="btn-chip-link" type="button" style="cursor:pointer">🎭 Mock Track</button>
+              <button id="btnPreviewLive" class="btn-chip-link" type="button" style="cursor:pointer">🔴 Live Feed</button>
+              <button id="btnReloadPreview" class="btn-chip-link" type="button" style="cursor:pointer">🔄</button>
+            </div>
+          </div>
+          <div class="sp-live-preview-stage">
+            <iframe id="spLivePreviewFrame" src="/spotify?preview=true&skin=winamp" title="Spotify Overlay Preview"></iframe>
+          </div>
+        </section>
+
+        <!-- 3. All 16 Retro Themes with Individual Previews -->
+        <section class="card sp-full-row">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🎨 Overlay Themes (16 Classic Players)</span>
+              <span class="tag tag-sun">Click any theme to apply &amp; preview</span>
+            </div>
+          </div>
+          <div id="spThemeCardsGrid" class="sp-theme-cards-grid"></div>
+        </section>
+
+        <!-- 4. Song Request Rules -->
+        <section class="card card-sun">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📜 Song Request Rules</span>
+            </div>
+          </div>
+
+          <div class="spotify-rules-grid">
+            <label class="toggle-chip">
+              <input type="checkbox" id="checkSpotifyCleanFirst" checked>
+              <span>Clean Versions First</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="checkSpotifyAllowExplicit">
+              <span>Allow Explicit</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="checkSpotifyAllowSkip">
+              <span>Allow Chat <code>!skip</code></span>
+            </label>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
+            <div class="form-group">
+              <label for="inputSpotifyMaxQueue">Max Queue Overall</label>
+              <input type="number" id="inputSpotifyMaxQueue" min="1" max="50" value="7" class="field-input">
+            </div>
+            <div class="form-group">
+              <label for="inputSpotifyMaxQueueUser">Max Queue Per User</label>
+              <input type="number" id="inputSpotifyMaxQueueUser" min="1" max="10" value="2" class="field-input">
+            </div>
+          </div>
+
+          <button id="btnSaveSpotifyRules" class="btn-primary" type="button" style="margin-top:8px">💾 Save Rules</button>
+        </section>
+
+        <!-- 5. Manual Song Search & Queue -->
+        <section class="card card-leaf">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🎶 Manual Queue &amp; Upcoming Tracks</span>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px">
+            <input type="text" id="inputSpotifyTestSong" placeholder="Search song or paste Spotify link..." class="field-input" style="flex:1">
+            <button id="btnSpotifyTestQueue" class="btn-primary" type="button">➕ Queue</button>
+          </div>
+
+          <div id="spotifyQueueList" class="spotify-queue-list" style="margin-top:8px">
+            <div style="font-size:12px;color:var(--fg-muted);text-align:center;padding:8px">Queue is empty</div>
+          </div>
+        </section>
+
+        <!-- 6. Staff & Explicit Override Users -->
+        <section class="card card-sun">
+          <div class="card-header">
+            <div class="card-title">
+              <span>👑 Staff &amp; Explicit Override Users</span>
+            </div>
+            <label class="toggle-chip" style="margin:0">
+              <input type="checkbox" id="checkAutoPromoteMods" checked>
+              <span>Auto-promote TikTok Mods</span>
+            </label>
+          </div>
+          <p class="card-desc">
+            Assign <strong>Admin</strong> or <strong>Moderator</strong> rights to specific TikTok usernames (allows explicit lyrics, priority queue, skipping, etc. based on the matrix).
+          </p>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input type="text" id="inputStaffUsername" placeholder="@tiktok_username" class="field-input" style="flex:1;min-width:160px">
+            <select id="selectStaffRole" class="field-input" style="width:140px">
+              <option value="mod">🛡️ Moderator</option>
+              <option value="admin">👑 Admin</option>
+            </select>
+            <button id="btnAddStaffUser" class="btn-primary" type="button">➕ Add User</button>
+          </div>
+
+          <div style="overflow-x:auto;margin-top:8px">
+            <table class="sp-staff-table">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th>Capabilities</th>
+                  <th style="text-align:right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="spStaffTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. Role Permissions Matrix -->
+        <section class="card card-sky">
+          <div class="card-header">
+            <div class="card-title">
+              <span>⚙️ Role Permissions Matrix</span>
+            </div>
+            <div class="sp-role-tabs" id="spRoleTabs">
+              <button type="button" class="sp-role-tab active" data-role="admin">👑 Admin</button>
+              <button type="button" class="sp-role-tab" data-role="mod">🛡️ Mod</button>
+              <button type="button" class="sp-role-tab" data-role="viewer">👤 Viewer</button>
+            </div>
+          </div>
+
+          <div class="sp-perm-grid">
+            <label class="toggle-chip">
+              <input type="checkbox" id="permAllowExplicit">
+              <span>🔞 Allow Explicit Lyrics</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="permCanSkip">
+              <span>⏭️ Can <code>!skip</code></span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="permCanRevokeOthers">
+              <span>↩️ Can <code>!revoke</code> Others</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="permCanPlayNext">
+              <span>⚡ Can <code>!playnext</code></span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="permCanClearQueue">
+              <span>🧹 Can <code>!clearqueue</code></span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="permBypassOverallLimit">
+              <span>♾️ Bypass Queue Limit</span>
+            </label>
+          </div>
+
+          <div style="display:flex;align-items:flex-end;gap:12px;margin-top:10px;flex-wrap:wrap">
+            <div class="form-group" style="flex:1;min-width:140px;margin:0">
+              <label for="permMaxQueueUser">Max Songs Per User (<span id="spRoleLabelMax">Admin</span>)</label>
+              <input type="number" id="permMaxQueueUser" min="1" max="50" value="10" class="field-input">
+            </div>
+            <button id="btnSaveRolePermissions" class="btn-primary" type="button">💾 Save Role Permissions</button>
+          </div>
+        </section>
+
+        <!-- 8. Blacklisted Users & Chat Commands -->
+        <section class="card sp-full-row">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🚫 Blacklisted Users &amp; Chat Commands</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div>
+              <div style="display:flex;gap:8px;margin-bottom:8px">
+                <input type="text" id="inputBlacklistUser" placeholder="@username to block from requests..." class="field-input" style="flex:1">
+                <button id="btnAddBlacklist" class="btn-danger" type="button">Block</button>
+              </div>
+              <div id="spotifyBlacklistWrap" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+            </div>
+            <div style="font-size:12px;color:var(--fg-secondary);line-height:1.7;background:var(--card-inner);padding:10px 14px;border-radius:10px;border:1px solid var(--border-card)">
+              <div><code>!play &lt;song&gt;</code> or <code>!sr &lt;song&gt;</code> — Request a song</div>
+              <div><code>!revoke</code> — Remove your own queued song</div>
+              <div><code>!skip</code> — Skip current song (if enabled)</div>
+              <div><code>!queue</code> — Check upcoming tracks</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Saved</div>
+  <script type="module" src="./spotify-admin.js"></script>
+</body>
+</html>
