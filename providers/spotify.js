@@ -94,7 +94,9 @@ let spotifyData = cloneDefaults();
 let internalQueue = [];
 const dispatchedUris = new Set();
 let refreshInterval = null;
-let pollingInterval = null;
+let pollingTimer = null;
+let isPollingActive = false;
+let consecutive429Count = 0;
 let lastPlayedUri = null;
 let nowPlayingRequester = null;
 let lastKnownTrack = null;
@@ -477,10 +479,7 @@ export function disconnectSpotify() {
     clearInterval(refreshInterval);
     refreshInterval = null;
   }
-  if (pollingInterval) {
-    clearInterval(pollingInterval);
-    pollingInterval = null;
-  }
+  stopSpotifyPolling();
 
   spotifyApi = null;
   spotifyData.accessToken = "";
@@ -535,7 +534,13 @@ export async function initSpotify(ioInstance) {
   spotifyData = loadSpotifyData();
 
   if (!isSpotifyConfigured()) {
+    stopSpotifyPolling();
     console.log("[Spotify] Not configured (missing SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET in .env).");
+    return;
+  }
+
+  if (spotifyData.enabled === false) {
+    stopSpotifyPolling();
     return;
   }
 
@@ -575,142 +580,211 @@ export async function initSpotify(ioInstance) {
 // Playback Polling & Auto-Dispatch
 // =========================================================================
 
-function startSpotifyPolling() {
-  if (pollingInterval) clearInterval(pollingInterval);
+function stopSpotifyPolling() {
+  isPollingActive = false;
+  if (pollingTimer) {
+    clearTimeout(pollingTimer);
+    pollingTimer = null;
+  }
+}
 
-  pollingInterval = setInterval(async () => {
-    if (!spotifyApi || !spotifyApi.getAccessToken()) return;
+function scheduleNextPoll(delayMs) {
+  if (!isPollingActive) return;
+  if (pollingTimer) clearTimeout(pollingTimer);
+  pollingTimer = setTimeout(runSpotifyPoll, delayMs);
+}
 
-    try {
-      const playbackRes = await spotifyApi.getMyCurrentPlaybackState();
+async function runSpotifyPoll() {
+  if (!isPollingActive) return;
+  if (!spotifyApi || !spotifyApi.getAccessToken()) {
+    scheduleNextPoll(15000);
+    return;
+  }
 
-      if (playbackRes?.body?.repeat_state && playbackRes.body.repeat_state !== "off") {
-        try {
-          await spotifyApi.setRepeat({ state: "off" });
-        } catch {}
-      }
+  // On 24/7 hosted servers, skip Spotify API calls when no overlay/dashboard clients
+  // are connected and no chat-requested songs are waiting in the queue.
+  const connectedClients = ioRef?.engine?.clientsCount ?? 1;
+  if (connectedClients === 0 && internalQueue.length === 0) {
+    scheduleNextPoll(30000);
+    return;
+  }
 
-      if (!playbackRes || !playbackRes.body || !playbackRes.body.item) {
-        if (internalQueue.length > 0) {
-          const topItem = internalQueue[0];
-          if (!dispatchedUris.has(topItem.uri)) {
-            console.log(`[Spotify] Auto-starting playback for queued item: "${topItem.name}"`);
-            dispatchedUris.add(topItem.uri);
-            try {
-              await spotifyApi.play({ uris: [topItem.uri] });
-              lastPlayedUri = topItem.uri;
-              recentlyPlayedUris.set(topItem.uri, Date.now());
-              nowPlayingRequester = {
-                requestedBy: topItem.requestedBy,
-                requesterAvatar: topItem.requesterAvatar
-              };
-              internalQueue.shift();
-            } catch (err) {
-              dispatchedUris.delete(topItem.uri);
-              console.error("[Spotify] Error auto-starting playback:", err.message);
-            }
-          }
-        }
+  let nextPollDelay = 10000;
 
-        broadcastSync(null, 0, false);
-        return;
-      }
+  try {
+    const playbackRes = await spotifyApi.getMyCurrentPlaybackState();
+    consecutive429Count = 0;
 
-      const currentTrack = playbackRes.body.item;
-      const progress_ms = playbackRes.body.progress_ms || 0;
-      const is_playing = Boolean(playbackRes.body.is_playing);
+    if (playbackRes?.body?.repeat_state && playbackRes.body.repeat_state !== "off") {
+      try {
+        await spotifyApi.setRepeat({ state: "off" });
+      } catch {}
+    }
 
-      if (isRevokedTrack(currentTrack)) {
-        console.log(`[Spotify] Intercepted playback of revoked track: "${currentTrack.name}". Skipping...`);
-        unmarkTrackRevoked(currentTrack);
-        requestedTracksMap.delete(currentTrack.uri);
-        nowPlayingRequester = null;
-
-        if (internalQueue.length > 0) {
-          const nextItem = internalQueue.shift();
-          dispatchedUris.delete(nextItem.uri);
-          requestedTracksMap.delete(nextItem.uri);
-          lastPlayedUri = nextItem.uri;
-          recentlyPlayedUris.set(nextItem.uri, Date.now());
-          nowPlayingRequester = {
-            requestedBy: nextItem.requestedBy,
-            requesterAvatar: nextItem.requesterAvatar
-          };
+    if (!playbackRes || !playbackRes.body || !playbackRes.body.item) {
+      if (internalQueue.length > 0) {
+        const topItem = internalQueue[0];
+        if (!dispatchedUris.has(topItem.uri)) {
+          console.log(`[Spotify] Auto-starting playback for queued item: "${topItem.name}"`);
+          dispatchedUris.add(topItem.uri);
           try {
-            await spotifyApi.play({ uris: [nextItem.uri] });
+            await spotifyApi.play({ uris: [topItem.uri] });
+            lastPlayedUri = topItem.uri;
+            recentlyPlayedUris.set(topItem.uri, Date.now());
+            nowPlayingRequester = {
+              requestedBy: topItem.requestedBy,
+              requesterAvatar: topItem.requesterAvatar
+            };
+            internalQueue.shift();
           } catch (err) {
-            console.error("[Spotify] Error auto-playing next track after revoked:", err.message);
-          }
-        } else {
-          try {
-            await spotifyApi.skipToNext();
-          } catch (err) {
-            console.error("[Spotify] Error skipping revoked track:", err.message);
+            dispatchedUris.delete(topItem.uri);
+            console.error("[Spotify] Error auto-starting playback:", err.message);
           }
         }
-        return;
-      }
-
-      if (currentTrack.uri !== lastPlayedUri) {
-        lastPlayedUri = currentTrack.uri;
-        recentlyPlayedUris.set(currentTrack.uri, Date.now());
-
-        const matchIdx = internalQueue.findIndex((q) => isTrackMatch(q, currentTrack));
-        if (matchIdx !== -1) {
-          const matchedItem = internalQueue[matchIdx];
-          nowPlayingRequester = {
-            requestedBy: matchedItem.requestedBy,
-            requesterAvatar: matchedItem.requesterAvatar
-          };
-          const removedItems = internalQueue.splice(0, matchIdx + 1);
-          removedItems.forEach((item) => {
-            dispatchedUris.delete(item.uri);
-            requestedTracksMap.delete(item.uri);
-          });
-        } else if (requestedTracksMap.has(currentTrack.uri)) {
-          const reqItem = requestedTracksMap.get(currentTrack.uri);
-          nowPlayingRequester = {
-            requestedBy: reqItem.requestedBy,
-            requesterAvatar: reqItem.requesterAvatar
-          };
-          requestedTracksMap.delete(currentTrack.uri);
-        } else {
-          nowPlayingRequester = null;
-        }
-      }
-
-      await checkAndDispatchNext(currentTrack, progress_ms, is_playing);
-
-      const currentTrackData = {
-        name: currentTrack.name,
-        artist: currentTrack.artists.map((a) => a.name).join(", "),
-        image: currentTrack.album?.images?.[0]?.url || null,
-        duration_ms: currentTrack.duration_ms,
-        uri: currentTrack.uri,
-        explicit: Boolean(currentTrack.explicit),
-        requestedBy: nowPlayingRequester ? nowPlayingRequester.requestedBy : null,
-        requesterAvatar: nowPlayingRequester ? nowPlayingRequester.requesterAvatar : null
-      };
-
-      broadcastSync(currentTrackData, progress_ms, is_playing);
-    } catch (e) {
-      const statusCode = e?.statusCode || e?.response?.statusCode;
-      if (statusCode === 401) {
-        console.log("[Spotify] 401 detected — attempting token refresh...");
-        await refreshTokens();
+        nextPollDelay = 8000;
       } else {
-        console.error("[Spotify] Polling error:", e?.message || e);
+        nextPollDelay = 20000;
+      }
+
+      broadcastSync(null, 0, false);
+      scheduleNextPoll(nextPollDelay);
+      return;
+    }
+
+    const currentTrack = playbackRes.body.item;
+    const progress_ms = playbackRes.body.progress_ms || 0;
+    const is_playing = Boolean(playbackRes.body.is_playing);
+
+    if (isRevokedTrack(currentTrack)) {
+      console.log(`[Spotify] Intercepted playback of revoked track: "${currentTrack.name}". Skipping...`);
+      unmarkTrackRevoked(currentTrack);
+      requestedTracksMap.delete(currentTrack.uri);
+      nowPlayingRequester = null;
+
+      if (internalQueue.length > 0) {
+        const nextItem = internalQueue.shift();
+        dispatchedUris.delete(nextItem.uri);
+        requestedTracksMap.delete(nextItem.uri);
+        lastPlayedUri = nextItem.uri;
+        recentlyPlayedUris.set(nextItem.uri, Date.now());
+        nowPlayingRequester = {
+          requestedBy: nextItem.requestedBy,
+          requesterAvatar: nextItem.requesterAvatar
+        };
+        try {
+          await spotifyApi.play({ uris: [nextItem.uri] });
+        } catch (err) {
+          console.error("[Spotify] Error auto-playing next track after revoked:", err.message);
+        }
+      } else {
+        try {
+          await spotifyApi.skipToNext();
+        } catch (err) {
+          console.error("[Spotify] Error skipping revoked track:", err.message);
+        }
+      }
+      scheduleNextPoll(4000);
+      return;
+    }
+
+    if (currentTrack.uri !== lastPlayedUri) {
+      lastPlayedUri = currentTrack.uri;
+      recentlyPlayedUris.set(currentTrack.uri, Date.now());
+
+      const matchIdx = internalQueue.findIndex((q) => isTrackMatch(q, currentTrack));
+      if (matchIdx !== -1) {
+        const matchedItem = internalQueue[matchIdx];
+        nowPlayingRequester = {
+          requestedBy: matchedItem.requestedBy,
+          requesterAvatar: matchedItem.requesterAvatar
+        };
+        const removedItems = internalQueue.splice(0, matchIdx + 1);
+        removedItems.forEach((item) => {
+          dispatchedUris.delete(item.uri);
+          requestedTracksMap.delete(item.uri);
+        });
+      } else if (requestedTracksMap.has(currentTrack.uri)) {
+        const reqItem = requestedTracksMap.get(currentTrack.uri);
+        nowPlayingRequester = {
+          requestedBy: reqItem.requestedBy,
+          requesterAvatar: reqItem.requesterAvatar
+        };
+        requestedTracksMap.delete(currentTrack.uri);
+      } else {
+        nowPlayingRequester = null;
       }
     }
-  }, 3000);
+
+    await checkAndDispatchNext(currentTrack, progress_ms, is_playing);
+
+    const currentTrackData = {
+      name: currentTrack.name,
+      artist: currentTrack.artists.map((a) => a.name).join(", "),
+      image: currentTrack.album?.images?.[0]?.url || null,
+      duration_ms: currentTrack.duration_ms,
+      uri: currentTrack.uri,
+      explicit: Boolean(currentTrack.explicit),
+      requestedBy: nowPlayingRequester ? nowPlayingRequester.requestedBy : null,
+      requesterAvatar: nowPlayingRequester ? nowPlayingRequester.requesterAvatar : null
+    };
+
+    broadcastSync(currentTrackData, progress_ms, is_playing);
+
+    // Adaptive polling to stay within Spotify Personal Tier (Dev Mode) quota:
+    // - Paused: 20s
+    // - Near track end (<18s left) with queued items: 4s
+    // - Normal active playback: 10s
+    const remainingMs = (currentTrack.duration_ms || 0) - progress_ms;
+    if (!is_playing) {
+      nextPollDelay = 20000;
+    } else if (internalQueue.length > 0 && remainingMs > 0 && remainingMs <= 18000) {
+      nextPollDelay = 4000;
+    } else {
+      nextPollDelay = 10000;
+    }
+  } catch (e) {
+    const statusCode = e?.statusCode || e?.response?.statusCode;
+    const reason = e?.body?.error?.reason || "";
+
+    if (statusCode === 429) {
+      consecutive429Count += 1;
+      const retryAfterSec = parseInt(
+        e?.headers?.["retry-after"] || e?.response?.headers?.["retry-after"] || "0",
+        10
+      );
+      const retryAfterMs = Number.isFinite(retryAfterSec) && retryAfterSec > 0 ? retryAfterSec * 1000 : 0;
+
+      if (reason === "QUOTA_EXCEEDED" || (e?.message && e.message.includes("QUOTA_EXCEEDED"))) {
+        const quotaBackoff = Math.min(5 * 60 * 1000 * Math.pow(2, consecutive429Count - 1), 30 * 60 * 1000);
+        nextPollDelay = Math.max(retryAfterMs, quotaBackoff);
+        console.warn(`[Spotify] Quota exceeded (429 QUOTA_EXCEEDED). Pausing polling for ${Math.round(nextPollDelay / 1000)}s.`);
+      } else {
+        const rateBackoff = Math.min(30 * 1000 * Math.pow(2, consecutive429Count - 1), 2 * 60 * 1000);
+        nextPollDelay = Math.max(retryAfterMs, rateBackoff);
+        console.warn(`[Spotify] Rate limited (429). Backing off polling for ${Math.round(nextPollDelay / 1000)}s.`);
+      }
+    } else if (statusCode === 401) {
+      console.log("[Spotify] 401 detected — attempting token refresh...");
+      await refreshTokens();
+      nextPollDelay = 15000;
+    } else {
+      console.error("[Spotify] Polling error:", e?.message || e);
+      nextPollDelay = 15000;
+    }
+  }
+
+  scheduleNextPoll(nextPollDelay);
+}
+
+function startSpotifyPolling() {
+  stopSpotifyPolling();
+  isPollingActive = true;
+  consecutive429Count = 0;
+  runSpotifyPoll();
 }
 
 async function checkAndDispatchNext(currentTrack, progress_ms, is_playing) {
   if (isDispatching || internalQueue.length === 0 || !is_playing || !spotifyApi) return;
-
-  try {
-    await spotifyApi.setRepeat({ state: "off" });
-  } catch {}
 
   if (currentTrack) {
     const curIdx = internalQueue.findIndex((item) => isTrackMatch(item, currentTrack));
