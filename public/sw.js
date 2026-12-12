@@ -1,5 +1,5 @@
 // Service Worker for Ally's Stream Hub PWA
-const CACHE_NAME = "ally-stream-hub-v5";
+const CACHE_NAME = "ally-stream-hub-v6";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
