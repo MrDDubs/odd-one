@@ -193,13 +193,13 @@ btnCopyUniversalUrl?.addEventListener("click", () => {
 });
 
 btnCopyObsCode?.addEventListener("click", () => {
-  const url = obsUrlCode?.textContent || `${window.location.origin}/overlay`;
+  const url = obsUrlCode?.textContent || `${window.location.origin}/overlay.html`;
   copyToClipboard(url, "📺 Universal Overlay URL Copied!");
 });
 
-// Update displayed OBS code with origin
+// Update displayed Browser Source code with origin
 if (obsUrlCode) {
-  obsUrlCode.textContent = `${window.location.origin}/overlay`;
+  obsUrlCode.textContent = `${window.location.origin}/overlay.html`;
 }
 
 // Stream Set Up Modal (populates Cloud or Local URLs dynamically from origin)
@@ -209,10 +209,10 @@ function populateStreamSetupUrls() {
   if (streamSetupEnvBadge) {
     streamSetupEnvBadge.textContent = isLocal ? `Local • ${origin}` : `Cloud • ${origin}`;
   }
-  if (setupUrlOverlay) setupUrlOverlay.textContent = `${origin}/overlay`;
-  if (setupUrlSpotify) setupUrlSpotify.textContent = `${origin}/spotify`;
-  if (setupUrlSlideshow) setupUrlSlideshow.textContent = `${origin}/slideshow`;
-  if (setupUrlTopLikers) setupUrlTopLikers.textContent = `${origin}/top-likers`;
+  if (setupUrlOverlay) setupUrlOverlay.textContent = `${origin}/overlay.html`;
+  if (setupUrlSpotify) setupUrlSpotify.textContent = `${origin}/spotify.html`;
+  if (setupUrlSlideshow) setupUrlSlideshow.textContent = `${origin}/slideshow.html`;
+  if (setupUrlTopLikers) setupUrlTopLikers.textContent = `${origin}/top-likers.html`;
 }
 
 btnStreamSetup?.addEventListener("click", () => {
