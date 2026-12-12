@@ -234,7 +234,6 @@ import * as THREE from 'three';
         ctx.arc(sx, sy, sr, 0, Math.PI * 2);
         ctx.fill();
       }
-      drawTiledSunflowers(ctx, 0.85);
     } else if (themeId === 'pastel') {
       const grad = ctx.createLinearGradient(0, 0, 0, 1024);
       grad.addColorStop(0.0, '#f9a8d4');
@@ -374,7 +373,6 @@ import * as THREE from 'three';
       ctx.fillRect(0, 0, 1024, 600);
 
       drawSoftClouds(ctx, 0.55);
-      drawTiledSunflowers(ctx, 1.0);
     }
 
     const tex = new THREE.CanvasTexture(c);
@@ -715,6 +713,9 @@ import * as THREE from 'three';
     });
   }
 
+  let showResultsBoard = false;
+  let lastResultsArgs = null;
+
   function applyBackgroundTheme(themeId) {
     const next = VALID_BG_THEMES.has(themeId) ? themeId : 'sunflower';
     activeBgTheme = next;
@@ -797,6 +798,10 @@ import * as THREE from 'three';
       rimLight.color.setHex(0xfbbf24);
       driftingMatA.color.setHex(0xfacc15);
       driftingMatB.color.setHex(0xf59e0b);
+    }
+
+    if (showResultsBoard && lastResultsArgs) {
+      drawResultsTexture(lastResultsArgs.topicStr, lastResultsArgs.slots, lastResultsArgs.rawWinners);
     }
   }
 
@@ -1330,7 +1335,85 @@ import * as THREE from 'three';
     }
   }
 
-  let lastResultsArgs = null;
+  function drawPopupThemeTile(ctx, themeId, cx, cy, r, rot, alpha, idx) {
+    if (themeId === 'sunflower' || themeId === 'twilight') {
+      drawLightSunflower(ctx, cx, cy, r, rot, alpha);
+      return;
+    }
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    ctx.globalAlpha = alpha;
+
+    if (themeId === 'pastel') {
+      // 5-petal pastel sakura blossom
+      const petals = 5;
+      ctx.fillStyle = idx % 2 === 0 ? '#f472b6' : '#f9a8d4';
+      for (let i = 0; i < petals; i++) {
+        ctx.save();
+        ctx.rotate((i / petals) * Math.PI * 2);
+        ctx.beginPath();
+        ctx.ellipse(0, -r * 0.56, r * 0.30, r * 0.44, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (themeId === 'lilac') {
+      // 4-petal lilac floret cluster
+      const florets = [
+        { ox: 0, oy: -r * 0.34, s: 0.55, c: '#a855f7' },
+        { ox: -r * 0.30, oy: r * 0.16, s: 0.50, c: '#c084fc' },
+        { ox: r * 0.30, oy: r * 0.16, s: 0.50, c: '#d8b4fe' },
+        { ox: 0, oy: r * 0.04, s: 0.42, c: '#e9d5ff' }
+      ];
+      florets.forEach((fl) => {
+        ctx.fillStyle = fl.c;
+        for (let i = 0; i < 4; i++) {
+          ctx.save();
+          ctx.translate(fl.ox, fl.oy);
+          ctx.rotate((i / 4) * Math.PI * 2);
+          ctx.beginPath();
+          ctx.arc(0, -r * 0.20 * fl.s, r * 0.20 * fl.s, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+    } else if (themeId === 'bedroom') {
+      // Cozy crescent moons & 4-point sparkles
+      if (idx % 3 === 0) {
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#f3e8ff';
+        ctx.beginPath();
+        ctx.arc(r * 0.24, -r * 0.14, r * 0.46, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = idx % 2 === 0 ? '#a855f7' : '#f59e0b';
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.65);
+        ctx.quadraticCurveTo(r * 0.12, -r * 0.12, r * 0.65, 0);
+        ctx.quadraticCurveTo(r * 0.12, r * 0.12, 0, r * 0.65);
+        ctx.quadraticCurveTo(-r * 0.12, r * 0.12, -r * 0.65, 0);
+        ctx.quadraticCurveTo(-r * 0.12, -r * 0.12, 0, -r * 0.65);
+        ctx.fill();
+      }
+    } else if (themeId === 'arcade') {
+      // Geometric neon arcade blocks / diamonds
+      const colors = ['#38bdf8', '#fb7185', '#4ade80', '#fbbf24'];
+      ctx.fillStyle = colors[idx % colors.length];
+      ctx.beginPath();
+      ctx.roundRect(-r * 0.42, -r * 0.42, r * 0.84, r * 0.84, r * 0.18);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
 
   function drawResultsTexture(topicStr, slots, rawWinners) {
     lastResultsArgs = { topicStr, slots, rawWinners };
@@ -1347,12 +1430,28 @@ import * as THREE from 'three';
     ctx.roundRect(0, 0, 1024, 740, 30);
     ctx.fill();
 
-    // Subtle decorative corner sparkles
-    ctx.fillStyle = 'rgba(168, 85, 247, 0.14)';
+    // Tiled theme-matched motif inside the round's points popup (bottom corners more visible)
+    ctx.save();
     ctx.beginPath();
-    ctx.arc(65, 680, 48, 0, Math.PI * 2);
-    ctx.arc(960, 680, 48, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.roundRect(0, 0, 1024, 740, 30);
+    ctx.clip();
+    const popupTiles = [
+      { x: 92,  y: 138, r: 24, rot: 0.20, a: 0.30 },
+      { x: 932, y: 136, r: 26, rot: 0.65, a: 0.30 },
+      { x: 512, y: 146, r: 20, rot: 0.40, a: 0.22 },
+      { x: 34,  y: 348, r: 28, rot: 0.85, a: 0.34 },
+      { x: 990, y: 352, r: 28, rot: 0.15, a: 0.34 },
+      { x: 512, y: 365, r: 22, rot: 0.55, a: 0.24 },
+      { x: 245, y: 605, r: 24, rot: 0.75, a: 0.28 },
+      { x: 778, y: 608, r: 24, rot: 0.35, a: 0.28 },
+      // Bottom-left & bottom-right corners (more visible)
+      { x: 64,  y: 676, r: 46, rot: 0.25, a: 0.72 },
+      { x: 148, y: 706, r: 28, rot: 0.70, a: 0.56 },
+      { x: 960, y: 676, r: 46, rot: 0.48, a: 0.72 },
+      { x: 876, y: 706, r: 28, rot: 0.90, a: 0.56 }
+    ];
+    popupTiles.forEach((f, idx) => drawPopupThemeTile(ctx, activeBgTheme, f.x, f.y, f.r, f.rot, f.a, idx));
+    ctx.restore();
 
     // Outer dark border + inner soft highlight
     ctx.strokeStyle = '#0b0f19';
@@ -1591,7 +1690,6 @@ import * as THREE from 'three';
   let excitedUntil = 0;
   let isTimeoutState = false;
   let roundCelebrated = false;
-  let showResultsBoard = false;
 
   function updateHeaderBoards(state) {
     const slots = latestSlots;
