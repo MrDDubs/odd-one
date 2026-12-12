@@ -7,16 +7,25 @@ const bannerIcon = document.getElementById("bannerIcon");
 const bannerGameTitle = document.getElementById("bannerGameTitle");
 
 let currentActiveGameId = "";
+let currentLoadedSrc = "";
 let bannerTimer = null;
 
 // Mobile layout (/mobile) loads /overlay?mobile=1 -> enlarge template elements
-const IS_MOBILE_EMBED = new URLSearchParams(window.location.search).get("mobile") === "1";
+const overlayUrlParams = new URLSearchParams(window.location.search);
+const IS_MOBILE_EMBED = overlayUrlParams.get("mobile") === "1";
+const URL_STYLE_OVERRIDE = overlayUrlParams.get("style");
+let currentOverlayStyle = (URL_STYLE_OVERRIDE === "3d" || URL_STYLE_OVERRIDE === "flat") ? URL_STYLE_OVERRIDE : "flat";
 
 function injectMobileStyles() {
   if (!IS_MOBILE_EMBED) return;
   try {
     const doc = gameFrame.contentDocument;
     if (!doc || !doc.head) return;
+    // 3D WebGL overlays scale natively to any viewport without mobile-embed.css overrides
+    if (gameFrame.src && gameFrame.src.includes("overlay-3d.html")) {
+      gameFrame.classList.remove("fading");
+      return;
+    }
     if (doc.getElementById("mobileEmbedCss")) {
       gameFrame.classList.remove("fading");
       return;
@@ -55,6 +64,7 @@ const GAME_OVERLAYS = {
   },
   "think-and-link": {
     path: "/games/think-and-link/overlay.html",
+    path3d: "/games/think-and-link/overlay-3d.html",
     name: "Think & Link",
     icon: "💜"
   },
@@ -102,22 +112,31 @@ function showSwitchBanner(name, icon) {
   }, 3500);
 }
 
-function loadGame(gameId, gameDef = null) {
-  if (!gameId || gameId === currentActiveGameId) return;
-  currentActiveGameId = gameId;
-
+function resolveTargetPath(gameId, gameDef = null) {
   const config = GAME_OVERLAYS[gameId] || {
     path: gameDef?.overlayPath || `/games/${gameId}/overlay.html`,
     name: gameDef?.name || gameId,
     icon: gameDef?.icon || "🎮"
   };
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const isAdmin = urlParams.get("admin") === "true";
-  let targetPath = config.path;
-  if (isAdmin) {
-    targetPath += "?admin=true";
-  }
+  const basePath = (currentOverlayStyle === "3d" && config.path3d) ? config.path3d : config.path;
+  const isAdmin = overlayUrlParams.get("admin") === "true";
+  const qs = [];
+  if (isAdmin) qs.push("admin=true");
+  if (IS_MOBILE_EMBED) qs.push("mobile=1");
+  const targetPath = qs.length > 0 ? `${basePath}?${qs.join("&")}` : basePath;
+  return { config, targetPath };
+}
+
+function loadGame(gameId, gameDef = null, options = {}) {
+  if (!gameId) return;
+  const { showBanner = true } = options;
+  const { config, targetPath } = resolveTargetPath(gameId, gameDef);
+
+  if (gameId === currentActiveGameId && targetPath === currentLoadedSrc) return;
+  const isGameChange = gameId !== currentActiveGameId;
+  currentActiveGameId = gameId;
+  currentLoadedSrc = targetPath;
 
   gameFrame.classList.add("fading");
 
@@ -125,24 +144,41 @@ function loadGame(gameId, gameDef = null) {
     gameFrame.src = targetPath;
     gameFrame.onload = () => {
       // In mobile mode injectMobileStyles() reveals the frame after its CSS loads
-      if (!IS_MOBILE_EMBED) gameFrame.classList.remove("fading");
+      if (!IS_MOBILE_EMBED || targetPath.includes("overlay-3d.html")) {
+        gameFrame.classList.remove("fading");
+      }
     };
-    showSwitchBanner(config.name, config.icon);
-  }, 250);
+    if (showBanner && isGameChange) {
+      showSwitchBanner(config.name, config.icon);
+    }
+  }, 220);
 }
 
 socket.on("connect", () => {
   console.log("[Universal Overlay] Connected to Hub");
 });
 
+socket.on("overlayStyleChanged", ({ style }) => {
+  if (URL_STYLE_OVERRIDE === "3d" || URL_STYLE_OVERRIDE === "flat") return;
+  const nextStyle = style === "3d" ? "3d" : "flat";
+  if (nextStyle === currentOverlayStyle) return;
+  currentOverlayStyle = nextStyle;
+  if (currentActiveGameId) {
+    loadGame(currentActiveGameId, null, { showBanner: false });
+  }
+});
+
 socket.on("gameState", (data) => {
-  if (data?.activeGameId && data.activeGameId !== currentActiveGameId) {
+  if (!URL_STYLE_OVERRIDE && (data?.overlayStyle === "3d" || data?.overlayStyle === "flat")) {
+    currentOverlayStyle = data.overlayStyle;
+  }
+  if (data?.activeGameId) {
     loadGame(data.activeGameId);
   }
 });
 
 socket.on("gameSwitched", ({ gameId, def }) => {
-  loadGame(gameId, def);
+  loadGame(gameId, def, { showBanner: true });
 });
 
 // Register Service Worker for PWA Standalone Mode

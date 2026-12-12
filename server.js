@@ -330,6 +330,42 @@ function saveAudioSettings(settings) {
 
 let currentAudioSettings = getAudioSettings();
 
+// Overlay Visual Style & 3D Background persistence
+const overlaySettingsPath = path.join(userDataDir, "data", "overlay-settings.json");
+const VALID_BG_3D = new Set(["sunflower", "twilight", "pastel", "arcade", "bedroom", "lilac"]);
+
+function getOverlaySettings() {
+  try {
+    const readPath = resolveReadableDataPath("overlay-settings.json");
+    if (fs.existsSync(readPath)) {
+      const data = JSON.parse(fs.readFileSync(readPath, "utf8"));
+      return {
+        style: data?.style === "3d" ? "3d" : "flat",
+        bg3d: VALID_BG_3D.has(data?.bg3d) ? data.bg3d : "sunflower"
+      };
+    }
+  } catch (err) {
+    console.error("[OverlaySettings] Error reading overlay settings:", err);
+  }
+  return { style: "flat", bg3d: "sunflower" };
+}
+
+function saveOverlaySettings(settings) {
+  try {
+    const dataDir = path.dirname(overlaySettingsPath);
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true });
+    }
+    fs.writeFileSync(overlaySettingsPath, JSON.stringify(settings, null, 2), "utf8");
+    return true;
+  } catch (err) {
+    console.error("[OverlaySettings] Error saving overlay settings:", err);
+    return false;
+  }
+}
+
+let currentOverlaySettings = getOverlaySettings();
+
 // Broadcast Hub state to overlays and dashboard
 function broadcastState() {
   const speechMessages = getSpeechMessages();
@@ -342,7 +378,9 @@ function broadcastState() {
     tiktokLiveStreamerName: tiktokLiveStatus.nickname,
     tiktokLiveStreamerAvatar: tiktokLiveStatus.avatar,
     speechMessages,
-    audioSettings: currentAudioSettings
+    audioSettings: currentAudioSettings,
+    overlayStyle: currentOverlaySettings.style,
+    overlayBg: currentOverlaySettings.bg3d
   };
 
   const adminData = {
@@ -355,7 +393,9 @@ function broadcastState() {
     tiktokLiveStreamerName: tiktokLiveStatus.nickname,
     tiktokLiveStreamerAvatar: tiktokLiveStatus.avatar,
     speechMessages,
-    audioSettings: currentAudioSettings
+    audioSettings: currentAudioSettings,
+    overlayStyle: currentOverlaySettings.style,
+    overlayBg: currentOverlaySettings.bg3d
   };
 
   io.emit("gameState", publicData);
@@ -475,6 +515,141 @@ function handleIncomingGuess(username, nickname, text, avatar = null) {
   }
 }
 
+// Top Likers Settings persistence
+const topLikersSettingsPath = path.join(userDataDir, "data", "top-likers-settings.json");
+const VALID_LIKERS_THEMES = new Set(["purple", "sunflower", "lilac", "dark"]);
+
+function sanitizeTopLikersSettings(raw = {}) {
+  const theme = VALID_LIKERS_THEMES.has(raw.theme) ? raw.theme : "purple";
+  const parsedLimit = parseInt(raw.limit, 10);
+  const limit = Number.isFinite(parsedLimit) ? Math.max(1, Math.min(10, parsedLimit)) : 3;
+  const cleanTitle = String(raw.title ?? "Top Likers").trim().slice(0, 32) || "Top Likers";
+  const showTotal = raw.showTotal !== false;
+  return { theme, limit, title: cleanTitle, showTotal };
+}
+
+function getTopLikersSettings() {
+  try {
+    const readPath = resolveReadableDataPath("top-likers-settings.json");
+    if (fs.existsSync(readPath)) {
+      const data = JSON.parse(fs.readFileSync(readPath, "utf8"));
+      return sanitizeTopLikersSettings(data);
+    }
+  } catch (err) {
+    console.error("[TopLikersSettings] Error reading settings:", err);
+  }
+  return sanitizeTopLikersSettings();
+}
+
+function saveTopLikersSettings(settings) {
+  try {
+    const dataDir = path.dirname(topLikersSettingsPath);
+    if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
+    fs.writeFileSync(topLikersSettingsPath, JSON.stringify(settings, null, 2), "utf8");
+    return true;
+  } catch (err) {
+    console.error("[TopLikersSettings] Error saving settings:", err);
+    return false;
+  }
+}
+
+let currentTopLikersSettings = getTopLikersSettings();
+
+// Top Likers Tracking (Room-scoped + debounced persistence across restarts)
+const topLikersPath = path.join(userDataDir, "data", "top-likers.json");
+const topLikersMap = new Map();
+let totalStreamLikes = 0;
+let currentLikeRoomId = "";
+let topLikersBroadcastTimer = null;
+let topLikersSaveTimer = null;
+
+function loadTopLikers() {
+  try {
+    const readPath = resolveReadableDataPath("top-likers.json");
+    if (fs.existsSync(readPath)) {
+      const data = JSON.parse(fs.readFileSync(readPath, "utf8"));
+      currentLikeRoomId = String(data?.roomId || "");
+      totalStreamLikes = Number(data?.totalLikes || 0);
+      if (Array.isArray(data?.likers)) {
+        data.likers.forEach((l) => {
+          if (l && l.key) topLikersMap.set(l.key, l);
+        });
+      }
+    }
+  } catch (err) {
+    console.error("[TopLikers] Error loading top likers:", err);
+  }
+}
+
+function saveTopLikersSoon() {
+  if (topLikersSaveTimer) return;
+  topLikersSaveTimer = setTimeout(() => {
+    topLikersSaveTimer = null;
+    try {
+      const dataDir = path.dirname(topLikersPath);
+      if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
+      const payload = {
+        roomId: currentLikeRoomId,
+        totalLikes: totalStreamLikes,
+        likers: Array.from(topLikersMap.values()).sort((a, b) => b.likes - a.likes).slice(0, 100)
+      };
+      fs.writeFileSync(topLikersPath, JSON.stringify(payload, null, 2), "utf8");
+    } catch (err) {
+      console.error("[TopLikers] Error saving top likers:", err);
+    }
+  }, 5000);
+}
+
+loadTopLikers();
+
+function getTopLikers(limit = 5) {
+  return Array.from(topLikersMap.values())
+    .sort((a, b) => b.likes - a.likes || b.lastLikeAt - a.lastLikeAt)
+    .slice(0, limit);
+}
+
+function broadcastTopLikersNow() {
+  const payload = {
+    topLikers: getTopLikers(10),
+    totalLikes: totalStreamLikes,
+    settings: currentTopLikersSettings
+  };
+  io.emit("topLikersUpdated", payload);
+  io.of("/admin").emit("topLikersUpdated", payload);
+}
+
+function handleIncomingLike({ userId = null, username, nickname, avatar, likeCount = 1, totalLikeCount = 0 }) {
+  const cleanUser = String(username || nickname || "viewer").trim();
+  const cleanNick = String(nickname || cleanUser).trim();
+  const key = userId ? `id:${userId}` : `u:${cleanUser.toLowerCase()}`;
+  const delta = Math.max(1, Math.min(500, parseInt(likeCount, 10) || 1));
+
+  const prev = topLikersMap.get(key) || {
+    key,
+    username: cleanUser,
+    nickname: cleanNick,
+    avatar: avatar || null,
+    likes: 0,
+    lastLikeAt: 0
+  };
+  prev.username = cleanUser;
+  prev.nickname = cleanNick;
+  if (avatar) prev.avatar = avatar;
+  prev.likes += delta;
+  prev.lastLikeAt = Date.now();
+  topLikersMap.set(key, prev);
+
+  totalStreamLikes = Math.max(totalStreamLikes + delta, Number(totalLikeCount) || 0);
+  saveTopLikersSoon();
+
+  if (!topLikersBroadcastTimer) {
+    topLikersBroadcastTimer = setTimeout(() => {
+      topLikersBroadcastTimer = null;
+      broadcastTopLikersNow();
+    }, 250);
+  }
+}
+
 // Bootstrap TikFinity connection
 function initTikFinity(url) {
   if (tikfinityClient) {
@@ -493,6 +668,9 @@ function initTikFinity(url) {
     token: process.env.TIKFINITY_TOKEN,
     onChat: ({ username, nickname, text, avatar }) => {
       handleIncomingGuess(username, nickname, text, avatar);
+    },
+    onLike: (likeData) => {
+      handleIncomingLike(likeData);
     },
     onLog: (msg) => {
       console.log(`[TikFinity] ${msg}`);
@@ -561,12 +739,23 @@ function startTikTokConnection(username) {
       if (connId !== currentTikTokConnId) return;
       handleIncomingGuess(username, nickname, text, avatar);
     },
+    onLike: (likeData) => {
+      if (connId !== currentTikTokConnId) return;
+      handleIncomingLike(likeData);
+    },
     onLog: (msg) => {
       console.log(`[TikTok] ${msg}`);
       io.of("/admin").emit("tiktokLog", msg);
     },
     onStatusChange: (status) => {
       if (connId !== currentTikTokConnId) return;
+      if (status.connected && status.roomId && status.roomId !== currentLikeRoomId) {
+        currentLikeRoomId = status.roomId;
+        topLikersMap.clear();
+        totalStreamLikes = 0;
+        broadcastTopLikersNow();
+        saveTopLikersSoon();
+      }
       tiktokLiveStatus = {
         connected: !!status.connected,
         connecting: !!status.connecting,
@@ -872,9 +1061,14 @@ app.get("/overlay", (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "overlay.html"));
 });
 
-// Standalone Leaderboard Overlay Route (Dedicated OBS Browser Source)
+// Standalone Leaderboard Overlay Route
 app.get(["/leaderboard", "/leaderboard.html"], (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "leaderboard.html"));
+});
+
+// Compact Top Likers Overlay Route (TikFinity-style)
+app.get(["/top-likers", "/top-likers.html", "/likers"], (_req, res) => {
+  res.sendFile(path.join(__dirname, "public", "top-likers.html"));
 });
 
 // Mobile Stream Layout Route
@@ -918,12 +1112,30 @@ io.on("connection", (socket) => {
     tiktokLiveStreamerAvatar: tiktokLiveStatus.avatar,
     speechMessages: getSpeechMessages(),
     slideshowData: getSlideshowData(),
-    audioSettings: currentAudioSettings
+    audioSettings: currentAudioSettings,
+    overlayStyle: currentOverlaySettings.style,
+    overlayBg: currentOverlaySettings.bg3d
   });
   socket.emit("audioSettings", currentAudioSettings);
+  socket.emit("overlayStyleChanged", { style: currentOverlaySettings.style });
+  socket.emit("overlayBgChanged", { bg3d: currentOverlaySettings.bg3d });
   socket.emit("slideshowUpdated", getSlideshowData());
   socket.emit("spotifyStatus", getSpotifyStatus());
   socket.emit("spotify_sync", getSpotifySyncPayload());
+  socket.emit("topLikersSettingsChanged", currentTopLikersSettings);
+  socket.emit("topLikersUpdated", { topLikers: getTopLikers(10), totalLikes: totalStreamLikes, settings: currentTopLikersSettings });
+
+  socket.on("getTopLikers", () => {
+    socket.emit("topLikersUpdated", { topLikers: getTopLikers(10), totalLikes: totalStreamLikes, settings: currentTopLikersSettings });
+  });
+
+  socket.on("setTopLikersSettings", (payload) => {
+    currentTopLikersSettings = sanitizeTopLikersSettings(payload);
+    saveTopLikersSettings(currentTopLikersSettings);
+    io.emit("topLikersSettingsChanged", currentTopLikersSettings);
+    adminNSP.emit("topLikersSettingsChanged", currentTopLikersSettings);
+    broadcastTopLikersNow();
+  });
 
   socket.on("manualGuess", (code) => {
     if (code) handleIncomingGuess("Host", "Host", code);
@@ -952,6 +1164,22 @@ io.on("connection", (socket) => {
     adminNSP.emit("audioSettings", currentAudioSettings);
   });
 
+  socket.on("setOverlayStyle", ({ style }) => {
+    const nextStyle = style === "3d" ? "3d" : "flat";
+    currentOverlaySettings.style = nextStyle;
+    saveOverlaySettings(currentOverlaySettings);
+    io.emit("overlayStyleChanged", { style: nextStyle });
+    adminNSP.emit("overlayStyleChanged", { style: nextStyle });
+  });
+
+  socket.on("setOverlayBg", ({ bg3d }) => {
+    const nextBg = VALID_BG_3D.has(bg3d) ? bg3d : "sunflower";
+    currentOverlaySettings.bg3d = nextBg;
+    saveOverlaySettings(currentOverlaySettings);
+    io.emit("overlayBgChanged", { bg3d: nextBg });
+    adminNSP.emit("overlayBgChanged", { bg3d: nextBg });
+  });
+
   socket.on("request_spotify_sync", () => {
     socket.emit("spotify_sync", getSpotifySyncPayload());
   });
@@ -971,12 +1199,30 @@ adminNSP.on("connection", (socket) => {
     tiktokLiveStreamerAvatar: tiktokLiveStatus.avatar,
     speechMessages: getSpeechMessages(),
     slideshowData: getSlideshowData(),
-    audioSettings: currentAudioSettings
+    audioSettings: currentAudioSettings,
+    overlayStyle: currentOverlaySettings.style,
+    overlayBg: currentOverlaySettings.bg3d
   });
   socket.emit("audioSettings", currentAudioSettings);
+  socket.emit("overlayStyleChanged", { style: currentOverlaySettings.style });
+  socket.emit("overlayBgChanged", { bg3d: currentOverlaySettings.bg3d });
   socket.emit("slideshowUpdated", getSlideshowData());
   socket.emit("spotifyStatus", getSpotifyStatus());
   socket.emit("spotify_sync", getSpotifySyncPayload());
+  socket.emit("topLikersSettingsChanged", currentTopLikersSettings);
+  socket.emit("topLikersUpdated", { topLikers: getTopLikers(10), totalLikes: totalStreamLikes, settings: currentTopLikersSettings });
+
+  socket.on("getTopLikers", () => {
+    socket.emit("topLikersUpdated", { topLikers: getTopLikers(10), totalLikes: totalStreamLikes, settings: currentTopLikersSettings });
+  });
+
+  socket.on("setTopLikersSettings", (payload) => {
+    currentTopLikersSettings = sanitizeTopLikersSettings(payload);
+    saveTopLikersSettings(currentTopLikersSettings);
+    io.emit("topLikersSettingsChanged", currentTopLikersSettings);
+    adminNSP.emit("topLikersSettingsChanged", currentTopLikersSettings);
+    broadcastTopLikersNow();
+  });
 
   socket.on("setAudioSettings", ({ volume, muted }) => {
     if (typeof volume === "number") currentAudioSettings.volume = Math.max(0, Math.min(100, Math.round(volume)));
@@ -984,6 +1230,22 @@ adminNSP.on("connection", (socket) => {
     saveAudioSettings(currentAudioSettings);
     io.emit("audioSettings", currentAudioSettings);
     adminNSP.emit("audioSettings", currentAudioSettings);
+  });
+
+  socket.on("setOverlayStyle", ({ style }) => {
+    const nextStyle = style === "3d" ? "3d" : "flat";
+    currentOverlaySettings.style = nextStyle;
+    saveOverlaySettings(currentOverlaySettings);
+    io.emit("overlayStyleChanged", { style: nextStyle });
+    adminNSP.emit("overlayStyleChanged", { style: nextStyle });
+  });
+
+  socket.on("setOverlayBg", ({ bg3d }) => {
+    const nextBg = VALID_BG_3D.has(bg3d) ? bg3d : "sunflower";
+    currentOverlaySettings.bg3d = nextBg;
+    saveOverlaySettings(currentOverlaySettings);
+    io.emit("overlayBgChanged", { bg3d: nextBg });
+    adminNSP.emit("overlayBgChanged", { bg3d: nextBg });
   });
 
   socket.on("updateSpeechMessages", (payload) => {
@@ -1040,6 +1302,21 @@ adminNSP.on("connection", (socket) => {
 
   socket.on("simulateGuess", ({ username, nickname, message, avatar }) => {
     handleIncomingGuess(username || "TestViewer", nickname || username || "TestViewer", message, avatar || null);
+  });
+
+  socket.on("simulateLike", ({ username, nickname, avatar, likeCount }) => {
+    handleIncomingLike({
+      username: username || "TestLiker",
+      nickname: nickname || username || "TestLiker",
+      avatar: avatar || null,
+      likeCount: Math.max(1, Number(likeCount) || 15)
+    });
+  });
+
+  socket.on("resetTopLikers", () => {
+    topLikersMap.clear();
+    totalStreamLikes = 0;
+    broadcastTopLikersNow();
   });
 
   socket.on("connectTikTok", ({ username }) => {

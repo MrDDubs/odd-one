@@ -144,7 +144,10 @@ export class ThinkAndLinkEngine {
         revealedLetters: 1,
         hint: this.generateHint(cleanW, 1),
         revealed: false,
+        missedReveal: false,
+        firstSolvedAt: null,
         foundBy: null,
+        winners: [],
         points: this.pointsPerWord
       };
     });
@@ -302,7 +305,10 @@ export class ThinkAndLinkEngine {
         revealedLetters: 1,
         hint: this.generateHint(cleanW, 1),
         revealed: false,
+        missedReveal: false,
+        firstSolvedAt: null,
         foundBy: null,
+        winners: [],
         points: this.pointsPerWord
       };
     });
@@ -367,7 +373,12 @@ export class ThinkAndLinkEngine {
   reveal() {
     // Reveal all remaining unrevealed slots
     this.slots.forEach((s) => {
-      s.revealed = true;
+      if (!s.revealed) {
+        s.revealed = true;
+        if (!s.foundBy && (!s.winners || s.winners.length === 0)) {
+          s.missedReveal = true;
+        }
+      }
     });
     this.isTimerActive = false;
     this.statusMessage = `All words revealed for "${this.topic}"`;
@@ -522,30 +533,55 @@ export class ThinkAndLinkEngine {
       .split(/[^a-z0-9]+/)
       .filter(Boolean);
 
-    // Find any unrevealed slot that matches (exact, plural, 1-letter typo, or synonym)
+    const now = Date.now();
+    const userKey = cleanUser.toLowerCase();
+
+    // 1. Find any unrevealed slot that matches (exact, plural, 1-letter typo, or synonym)
     let matchedSlotIndex = -1;
-    for (let i = 0; i < this.slots.length; i++) {
-      const slot = this.slots[i];
-      if (!slot.revealed) {
-        const candidates = [slot.word, ...(Array.isArray(slot.synonyms) ? slot.synonyms : [])];
-        if (candidates.some((cand) => this.matchesCandidate(cleanMsg, normGuess, tokens, cand))) {
-          matchedSlotIndex = i;
-          break;
+    let isSecondaryWinner = false;
+    if (this.isTimerActive) {
+      for (let i = 0; i < this.slots.length; i++) {
+        const slot = this.slots[i];
+        if (!slot.revealed) {
+          const candidates = [slot.word, ...(Array.isArray(slot.synonyms) ? slot.synonyms : [])];
+          if (candidates.some((cand) => this.matchesCandidate(cleanMsg, normGuess, tokens, cand))) {
+            matchedSlotIndex = i;
+            break;
+          }
         }
       }
     }
 
-    const isCorrect = this.isTimerActive && matchedSlotIndex !== -1;
+    // 2. Multi-winner 5-second grace window (up to 6 unique viewers per word)
+    if (matchedSlotIndex === -1) {
+      for (let i = 0; i < this.slots.length; i++) {
+        const slot = this.slots[i];
+        if (slot.revealed && !slot.missedReveal && slot.firstSolvedAt && (now - slot.firstSolvedAt <= 5000)) {
+          if (!Array.isArray(slot.winners)) slot.winners = slot.foundBy ? [slot.foundBy] : [];
+          const alreadyWonSlot = slot.winners.some((w) => String(w.user || "").toLowerCase() === userKey);
+          if (!alreadyWonSlot && slot.winners.length < 6) {
+            const candidates = [slot.word, ...(Array.isArray(slot.synonyms) ? slot.synonyms : [])];
+            if (candidates.some((cand) => this.matchesCandidate(cleanMsg, normGuess, tokens, cand))) {
+              matchedSlotIndex = i;
+              isSecondaryWinner = true;
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    const isCorrect = matchedSlotIndex !== -1;
 
     const guessItem = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: `${now}-${Math.random().toString(36).slice(2, 6)}`,
       user: cleanUser,
       nickname: cleanNick,
       avatar: avatar || null,
       code: cleanMsg,
       message: cleanMsg,
       isCorrect,
-      timestamp: Date.now()
+      timestamp: now
     };
 
     this.guesses.unshift(guessItem);
@@ -553,27 +589,34 @@ export class ThinkAndLinkEngine {
 
     if (isCorrect) {
       const slot = this.slots[matchedSlotIndex];
-      slot.revealed = true;
       const pointsAwarded = this.pointsPerWord;
-      this.foundCount++;
+      if (!Array.isArray(slot.winners)) slot.winners = [];
+
+      if (!isSecondaryWinner) {
+        slot.revealed = true;
+        slot.missedReveal = false;
+        slot.firstSolvedAt = now;
+        this.foundCount++;
+      }
 
       const winnerData = {
         user: cleanUser,
         nickname: cleanNick,
         avatar: avatar || null,
+        pic: avatar || null,
         code: slot.word,
         word: slot.word,
         slotIndex: matchedSlotIndex,
-        place: this.foundCount,
+        place: isSecondaryWinner ? slot.winners.length + 1 : this.foundCount,
         points: pointsAwarded,
-        timestamp: Date.now()
+        timestamp: now
       };
 
-      slot.foundBy = winnerData;
+      if (!slot.foundBy) slot.foundBy = winnerData;
+      slot.winners.push(winnerData);
       this.roundWinners.push(winnerData);
 
       // Update community leaderboard
-      const userKey = cleanUser.toLowerCase();
       const existing = this.leaderboard.get(userKey) || {
         user: cleanUser,
         nickname: cleanNick,
@@ -587,16 +630,19 @@ export class ThinkAndLinkEngine {
       if (avatar) existing.avatar = avatar;
       existing.score += pointsAwarded;
       existing.wordsFound += 1;
-      existing.lastWonAt = Date.now();
+      existing.lastWonAt = now;
 
-      if (this.foundCount >= this.totalWords) {
+      const justCompletedRound = !isSecondaryWinner && this.foundCount >= this.totalWords;
+      if (justCompletedRound) {
         this.allFound = true;
         this.isTimerActive = false;
         this.streak++;
         existing.puzzlesCleared += 1;
         this.statusMessage = `🎉 All ${this.totalWords} words found! Last word "${slot.word}" by @${cleanNick}! Streak: 🔥 ${this.streak}`;
-      } else {
+      } else if (!isSecondaryWinner) {
         this.statusMessage = `🎯 @${cleanNick} found "${slot.word}"! (+${pointsAwarded}💜) [${this.foundCount}/${this.totalWords}]`;
+      } else {
+        this.statusMessage = `⚡ @${cleanNick} also got "${slot.word}"! (+${pointsAwarded}💜)`;
       }
 
       this.leaderboard.set(userKey, existing);
@@ -604,14 +650,15 @@ export class ThinkAndLinkEngine {
       return {
         valid: true,
         isCorrect: true,
+        isSecondaryWinner,
         slotIndex: matchedSlotIndex,
         word: slot.word,
         winner: winnerData,
         place: this.foundCount,
         foundCount: this.foundCount,
         totalWords: this.totalWords,
-        allFound: this.allFound,
-        roundComplete: this.allFound,
+        allFound: justCompletedRound,
+        roundComplete: justCompletedRound,
         streak: this.streak,
         newStreak: this.streak,
         points: pointsAwarded,
@@ -672,8 +719,11 @@ export class ThinkAndLinkEngine {
         index: s.index,
         hint: s.hint,
         revealed: s.revealed,
+        missedReveal: !!s.missedReveal,
+        firstSolvedAt: s.firstSolvedAt || null,
         word: s.revealed ? s.word : null,
         foundBy: s.foundBy,
+        winners: Array.isArray(s.winners) ? s.winners : (s.foundBy ? [s.foundBy] : []),
         points: s.points
       })),
       foundCount: this.foundCount,

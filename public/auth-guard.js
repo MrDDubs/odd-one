@@ -13,6 +13,7 @@
   const isOverlay =
     path === "/overlay" || path === "/overlay.html" ||
     path === "/leaderboard" || path === "/leaderboard.html" ||
+    path === "/top-likers" || path === "/top-likers.html" || path === "/likers" ||
     path === "/spotify" || path === "/spotify.html" ||
     path === "/slideshow" || path === "/slideshow.html" ||
     path.startsWith("/games/") ||

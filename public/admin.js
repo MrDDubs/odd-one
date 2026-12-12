@@ -33,6 +33,50 @@ const btnApplySettings = document.getElementById("btnApplySettings");
 // Toast
 const toast = document.getElementById("toast");
 
+// Sidebar Section Navigation
+const sidebarNavButtons = document.querySelectorAll(".sidebar-nav-btn");
+const adminSections = document.querySelectorAll(".admin-section");
+const spotifyStudioIframe = document.getElementById("spotifyStudioIframe");
+const topLikersPreviewIframe = document.getElementById("topLikersPreviewIframe");
+
+function switchAdminSection(sectionId, updateHash = true) {
+  const validIds = new Set(["overlays", "spotify", "likers", "misc"]);
+  const target = validIds.has(sectionId) ? sectionId : "overlays";
+
+  sidebarNavButtons.forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-section") === target);
+  });
+  adminSections.forEach((sec) => {
+    sec.classList.toggle("active", sec.getAttribute("data-section") === target);
+  });
+
+  if (target === "spotify" && spotifyStudioIframe && !spotifyStudioIframe.getAttribute("src")) {
+    const targetSrc = spotifyStudioIframe.getAttribute("data-src") || "/spotify-studio";
+    spotifyStudioIframe.setAttribute("src", targetSrc);
+  }
+  if (target === "likers" && topLikersPreviewIframe && !topLikersPreviewIframe.getAttribute("src")) {
+    const targetSrc = topLikersPreviewIframe.getAttribute("data-src") || "/top-likers";
+    topLikersPreviewIframe.setAttribute("src", targetSrc);
+  }
+
+  if (updateHash && window.location.hash !== `#${target}`) {
+    history.replaceState(null, "", `#${target}`);
+  }
+}
+
+sidebarNavButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const sec = btn.getAttribute("data-section");
+    if (sec) switchAdminSection(sec);
+  });
+});
+
+// Initialize active section from URL hash (#overlays | #spotify | #misc)
+const initialHashSection = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+if (initialHashSection) {
+  switchAdminSection(initialHashSection, false);
+}
+
 let currentState = null;
 let lastTikTokStatus = { connected: false, connecting: false, nickname: "", avatar: "", username: "" };
 
@@ -917,3 +961,87 @@ socket.on("spotify_theme_update", (data) => {
 });
 
 fetchSpotifyStatus();
+
+// --------------------------------------------------------------------------
+// Top Likers Settings & Controls
+// --------------------------------------------------------------------------
+const likersThemeGrid = document.getElementById("likersThemeGrid");
+const selectLikersLimit = document.getElementById("selectLikersLimit");
+const inputLikersTitle = document.getElementById("inputLikersTitle");
+const checkLikersShowTotal = document.getElementById("checkLikersShowTotal");
+const btnSaveLikersSettings = document.getElementById("btnSaveLikersSettings");
+const inputSimLikerName = document.getElementById("inputSimLikerName");
+const inputSimLikerCount = document.getElementById("inputSimLikerCount");
+const btnSimulateLike = document.getElementById("btnSimulateLike");
+const btnResetTopLikers = document.getElementById("btnResetTopLikers");
+const adminLikersTotalBadge = document.getElementById("adminLikersTotalBadge");
+
+let currentLikersTheme = "purple";
+
+function renderLikersThemeButtons(theme) {
+  currentLikersTheme = theme || "purple";
+  likersThemeGrid?.querySelectorAll(".likers-theme-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-theme") === currentLikersTheme);
+  });
+}
+
+function applyLikersSettingsToUI(settings) {
+  if (!settings) return;
+  if (settings.theme) renderLikersThemeButtons(settings.theme);
+  if (selectLikersLimit && settings.limit) {
+    selectLikersLimit.value = String(settings.limit);
+  }
+  if (inputLikersTitle && settings.title && document.activeElement !== inputLikersTitle) {
+    inputLikersTitle.value = settings.title;
+  }
+  if (checkLikersShowTotal && settings.showTotal !== undefined) {
+    checkLikersShowTotal.checked = settings.showTotal !== false;
+  }
+}
+
+function emitTopLikersSettings(toastMsg = null) {
+  const payload = {
+    theme: currentLikersTheme,
+    limit: parseInt(selectLikersLimit?.value, 10) || 3,
+    title: (inputLikersTitle?.value || "Top Likers").trim() || "Top Likers",
+    showTotal: Boolean(checkLikersShowTotal?.checked)
+  };
+  socket.emit("setTopLikersSettings", payload);
+  if (toastMsg) showToast(toastMsg);
+}
+
+likersThemeGrid?.querySelectorAll(".likers-theme-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const theme = btn.getAttribute("data-theme");
+    if (!theme) return;
+    renderLikersThemeButtons(theme);
+    emitTopLikersSettings(`❤️ Top Likers theme set to ${btn.textContent.trim()}`);
+  });
+});
+
+btnSaveLikersSettings?.addEventListener("click", () => {
+  emitTopLikersSettings("💾 Top Likers settings saved!");
+});
+
+btnSimulateLike?.addEventListener("click", () => {
+  const username = (inputSimLikerName?.value || "SunbeamAlly").trim() || "SunbeamAlly";
+  const likeCount = Math.max(1, Math.min(500, parseInt(inputSimLikerCount?.value, 10) || 25));
+  socket.emit("simulateLike", { username, nickname: username, likeCount });
+  showToast(`❤️ Simulated +${likeCount} likes from @${username}`);
+});
+
+btnResetTopLikers?.addEventListener("click", () => {
+  if (!confirm("Reset this session's Top Likers leaderboard?")) return;
+  socket.emit("resetTopLikers");
+  showToast("🔄 Session Top Likers reset!");
+});
+
+socket.on("topLikersSettingsChanged", applyLikersSettingsToUI);
+socket.on("topLikersUpdated", (data) => {
+  if (data?.settings) applyLikersSettingsToUI(data.settings);
+  if (adminLikersTotalBadge && data && typeof data.totalLikes === "number") {
+    adminLikersTotalBadge.textContent = `❤️ ${data.totalLikes.toLocaleString()} Total Likes`;
+  }
+});
+
+socket.emit("getTopLikers");

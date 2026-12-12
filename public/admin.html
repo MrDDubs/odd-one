@@ -57,469 +57,502 @@
       </div>
     </header>
 
-    <!-- Main Content Grid -->
-    <main class="admin-grid">
+    <!-- Main Sidebar + Section Content Workspace -->
+    <div class="admin-layout">
+      <!-- Left Settings Sidebar -->
+      <aside class="admin-sidebar" aria-label="Settings Sections">
+        <div class="sidebar-label">Sections</div>
+        <nav class="sidebar-nav">
+          <button type="button" class="sidebar-nav-btn active" data-section="overlays">
+            <span class="sidebar-nav-icon">📺</span>
+            <span class="sidebar-nav-text">Stream Overlays</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-section="spotify">
+            <span class="sidebar-nav-icon">🎵</span>
+            <span class="sidebar-nav-text">Spotify</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-section="likers">
+            <span class="sidebar-nav-icon">❤️</span>
+            <span class="sidebar-nav-text">Top Likers</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-section="misc">
+            <span class="sidebar-nav-icon">🧰</span>
+            <span class="sidebar-nav-text">Misc</span>
+          </button>
+        </nav>
+      </aside>
 
-      <!-- LEFT COLUMN: Stream Tools & Messaging -->
-      <section class="admin-col">
+      <!-- Right Active Section Panel -->
+      <main class="admin-content">
 
-        <!-- 1. Avatar Speech Bubble Messages Manager -->
-        <div class="card card-sunflower">
-          <div class="card-header">
-            <div class="card-title">
-              <span>💬 Avatar Speech Bubble Messages</span>
-              <span class="tag tag-yellow">Header Talking Head</span>
-            </div>
-          </div>
-          <p class="card-desc">
-            Messages Ally speaks in the overlay header. Viewers see these cycle sequentially in real-time.
-          </p>
-
-          <!-- Live Speech Bubble Preview -->
-          <div class="speech-preview-box">
-            <div class="speech-preview-avatar">
-              <img src="/ally-avatar.png" alt="Ally" onerror="this.outerHTML='🌻'">
-            </div>
-            <div class="avatar-speech-bubble" id="speechPreviewBubble">
-              <span class="speech-bubble-text" id="speechPreviewText">Welcome to the show! 💜</span>
-            </div>
-          </div>
-
-          <!-- Add New Message Form -->
-          <div class="speech-add-form">
-            <input type="text" id="inputNewSpeechMsg" placeholder="Type a new speech message..." maxlength="100" class="input-field" />
-            <button id="btnAddSpeechMsg" class="btn-primary">➕ Add</button>
-          </div>
-
-          <!-- Settings Row: Cycle Interval -->
-          <div class="cycle-interval-row">
-            <label for="inputSpeechCycleSeconds">Rotate every:</label>
-            <div style="display:flex;align-items:center;gap:6px">
-              <input type="number" id="inputSpeechCycleSeconds" min="3" max="60" value="8" class="input-mini" />
-              <span style="font-size:12px;color:var(--fg-muted)">seconds</span>
-              <button id="btnSaveCycleSeconds" class="btn-secondary">Save</button>
-            </div>
-          </div>
-
-          <!-- Message Items List -->
-          <div class="speech-messages-list" id="speechMessagesList">
-            <!-- Dynamically populated via admin.js -->
-          </div>
-        </div>
-
-        <!-- 2. Live Stream Banner & Slideshow Builder with TikTok TTS -->
-        <div class="card card-sky">
-          <div class="card-header">
-            <div class="card-title">
-              <span>🖼️ Banner &amp; Slideshow Builder</span>
-              <span class="tag tag-sky">TikTok TTS Voice</span>
-            </div>
-            <a href="/slideshow" target="_blank" class="btn-chip-link">
-              📺 Open Overlay ↗
-            </a>
-          </div>
-          <p class="card-desc">
-            Configure rotating stream banners, custom animations, backgrounds, and speak text aloud with TikTok TTS voice when each slide displays.
-          </p>
-
-          <!-- Slides List Container -->
-          <div id="slideshowBuilderList" class="slideshow-list">
-            <!-- Dynamically populated via admin.js -->
-          </div>
-
-          <!-- Bottom Action Buttons -->
-          <div class="slideshow-actions">
-            <button id="btnAddSlide" class="btn-secondary">
-              ➕ Add New Slide
-            </button>
-            <button id="btnSaveSlideshow" class="btn-primary">
-              💾 Save &amp; Broadcast Banner
-            </button>
-          </div>
-        </div>
-
-        <!-- 2b. Spotify Player & Song Requests (Winamp) -->
-        <div class="card card-leaf" id="spotifyAdminCard">
-          <div class="card-header">
-            <div class="card-title">
-              <span>🎵 Spotify Player &amp; Song Requests</span>
-              <span id="badgeSpotifyCard" class="tag tag-sky">Disconnected</span>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <a href="/spotify-studio" class="btn-chip-link">🎨 Full Studio &amp; Previews →</a>
-              <a href="/spotify" target="_blank" class="btn-chip-link">📺 Overlay ↗</a>
-              <a href="/spotify?preview=true" target="_blank" class="btn-chip-link">👁️ Preview ↗</a>
-            </div>
-          </div>
-          <p class="card-desc">
-            Connect your own Spotify account via OAuth so viewers can request tracks with <code>!play &lt;song&gt;</code>, <code>!revoke</code>, and <code>!skip</code> in chat.
-          </p>
-
-          <!-- Auth & Connected User Bar -->
-          <div class="spotify-auth-row">
-            <div id="spotifyUserPill" class="spotify-user-pill">
-              <span id="spotifyUserAvatarWrap" class="spotify-user-avatar-wrap" style="display:none"></span>
-              <span id="spotifyUserName">Not logged into Spotify</span>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button id="btnSpotifyLogin" class="btn-spotify">🎧 Login with Spotify</button>
-              <button id="btnSpotifyDisconnect" class="btn-danger" style="display:none">Disconnect</button>
-            </div>
-          </div>
-          <div id="spotifyConfigHint" class="spotify-config-hint" style="display:none">
-            Add <code>SPOTIFY_CLIENT_ID</code> &amp; <code>SPOTIFY_CLIENT_SECRET</code> in server <code>.env</code> to enable login.
-          </div>
-
-          <!-- Spotify Overlay Theme Picker -->
-          <div class="form-group">
-            <label>Overlay Theme</label>
-            <div id="spotifyWinampThemes" class="spotify-theme-grid">
-              <button type="button" class="spotify-theme-btn active" data-skin="winamp">
-                <span class="spotify-theme-dot" style="background:#29f24d"></span>Winamp Green
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="winamp-blue">
-                <span class="spotify-theme-dot" style="background:#38bdf8"></span>Winamp Blue
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="winamp-purple">
-                <span class="spotify-theme-dot" style="background:#c084fc"></span>Winamp Purple
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="winamp-amber">
-                <span class="spotify-theme-dot" style="background:#fbbf24"></span>Winamp Amber
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="winamp-pink">
-                <span class="spotify-theme-dot" style="background:#ff4da6"></span>Winamp Pink
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="winamp-red">
-                <span class="spotify-theme-dot" style="background:#fb7185"></span>Winamp Red
-              </button>
-
-              <button type="button" class="spotify-theme-btn" data-skin="ipod-dock">
-                <span class="spotify-theme-dot" style="background:#94a3b8"></span>iPod Dock (Silver)
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="ipod-dock-white">
-                <span class="spotify-theme-dot" style="background:#f8fafc"></span>iPod Dock (White)
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="ipod-dock-u2">
-                <span class="spotify-theme-dot" style="background:#ef4444"></span>iPod Dock (U2)
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="ipod-bar">
-                <span class="spotify-theme-dot" style="background:#3b82f6"></span>iPod Bar (Silver)
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="ipod-bar-white">
-                <span class="spotify-theme-dot" style="background:#e2e8f0"></span>iPod Bar (White)
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="ipod-bar-u2">
-                <span class="spotify-theme-dot" style="background:#dc2626"></span>iPod Bar (U2)
-              </button>
-
-              <button type="button" class="spotify-theme-btn" data-skin="wmp-xp">
-                <span class="spotify-theme-dot" style="background:#a3e635"></span>WMP 9 / XP
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="wmp-aero">
-                <span class="spotify-theme-dot" style="background:#0ea5e9"></span>WMP 11 / Aero
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="walkman-blue">
-                <span class="spotify-theme-dot" style="background:#f97316"></span>Walkman TPS-L2
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="walkman-pro">
-                <span class="spotify-theme-dot" style="background:#22d3ee"></span>Walkman 90s Hi-Fi
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="mini-winamp">
-                <span class="spotify-theme-dot" style="background:#29f24d"></span>Minimal Winamp
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="mini-ipod-silver">
-                <span class="spotify-theme-dot" style="background:#cbd5e1"></span>Minimal Silver Wheel
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="mini-ipod-dark">
-                <span class="spotify-theme-dot" style="background:#ef4444"></span>Minimal Dark &amp; Red
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="mini-wmp-xp">
-                <span class="spotify-theme-dot" style="background:#a3e635"></span>Minimal XP Bar
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="mini-wmp-aero">
-                <span class="spotify-theme-dot" style="background:#38bdf8"></span>Minimal Aero Bar
-              </button>
-              <button type="button" class="spotify-theme-btn" data-skin="mini-walkman">
-                <span class="spotify-theme-dot" style="background:#f97316"></span>Minimal Walkman
-              </button>
-            </div>
-          </div>
-
-          <!-- Song Request Rules -->
-          <div class="spotify-rules-grid">
-            <label class="spotify-check-label">
-              <input type="checkbox" id="checkSpotifyEnabled" checked />
-              <span>Enable Chat Requests</span>
-            </label>
-            <label class="spotify-check-label">
-              <input type="checkbox" id="checkSpotifyCleanFirst" checked />
-              <span>Prefer Clean Versions</span>
-            </label>
-            <label class="spotify-check-label">
-              <input type="checkbox" id="checkSpotifyAllowExplicit" />
-              <span>Allow Explicit Tracks</span>
-            </label>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;grid-column:1 / -1;padding-top:6px;border-top:1px solid var(--border-card)">
-              <div style="display:flex;align-items:center;gap:6px">
-                <label for="inputSpotifyMaxQueue" style="font-size:12px;color:var(--fg-secondary);white-space:nowrap">Max Queue:</label>
-                <input type="number" id="inputSpotifyMaxQueue" min="1" max="50" value="7" class="input-mini" />
+        <!-- SECTION 1: Stream Overlays -->
+        <section class="admin-section active" id="section-overlays" data-section="overlays">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <span>📺 Stream Overlay Browser Sources Directory</span>
+                <span class="tag tag-sky">1080 &times; 1920 (9:16)</span>
               </div>
-              <button type="button" id="btnSaveSpotifyRules" class="btn-secondary">Save Rules</button>
+            </div>
+            <p class="card-desc">
+              Copy these links into TikTok Live Studio as Browser Sources.
+            </p>
+
+            <div class="overlay-links-list">
+              <div class="link-item highlight">
+                <div>
+                  <div class="link-title">🌟 Universal Stream Overlay (Recommended)</div>
+                  <div class="link-desc">Automatically switches to whichever game is active (and swaps 2D Flat / 3D Look live)!</div>
+                  <code id="linkUniversal">https://ally.mrddubs.com/overlay</code>
+                </div>
+                <button class="btn-primary copy-btn" data-copy="linkUniversal">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">❤️ Top Likers Mini Overlay</div>
+                  <div class="link-desc">Compact transparent Top Likers widget (supports <code>?limit=5</code> &amp; <code>?theme=sunflower</code>).</div>
+                  <code id="linkTopLikers">https://ally.mrddubs.com/top-likers</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkTopLikers">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">🖼️ Live Slideshow &amp; Banner Overlay (with TTS)</div>
+                  <div class="link-desc">Rotating stream banner with TikTok voice speech!</div>
+                  <code id="linkSlideshow">https://ally.mrddubs.com/slideshow</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkSlideshow">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">🎵 Spotify Overlay</div>
+                  <div class="link-desc">Now Playing + chat song request queue!</div>
+                  <code id="linkSpotify">https://ally.mrddubs.com/spotify</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkSpotify">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">🏆 Standalone Community Leaderboard</div>
+                  <code id="linkLeaderboard">https://ally.mrddubs.com/leaderboard</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkLeaderboard">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">📱 Mobile Full Screen Layout</div>
+                  <code id="linkMobile">https://ally.mrddubs.com/mobile</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkMobile">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">🧩 Odd One Out (Dedicated)</div>
+                  <code id="linkOddOne">https://ally.mrddubs.com/games/odd-one-out/overlay.html</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkOddOne">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">💡 Think Like Ally (Dedicated)</div>
+                  <code id="linkThinkLikeAlly">https://ally.mrddubs.com/games/think-like-ally/overlay.html</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkThinkLikeAlly">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">💜 Think &amp; Link — Flat (Dedicated)</div>
+                  <code id="linkThinkAndLink">https://ally.mrddubs.com/games/think-and-link/overlay.html</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkThinkAndLink">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">🧊 Think &amp; Link — 3D (Dedicated)</div>
+                  <code id="linkThinkAndLink3d">https://ally.mrddubs.com/games/think-and-link/overlay-3d.html</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkThinkAndLink3d">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">🔍 Word Finder (Dedicated)</div>
+                  <code id="linkWordFinder">https://ally.mrddubs.com/games/word-finder/overlay.html</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkWordFinder">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">⚔️ Chat Feud (Dedicated)</div>
+                  <code id="linkCrowdSays">https://ally.mrddubs.com/games/crowd-says/overlay.html</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkCrowdSays">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">🔤 Unscramble (Dedicated)</div>
+                  <code id="linkUnscramble">https://ally.mrddubs.com/games/unscramble/overlay.html</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkUnscramble">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">🎭 Ally's Rebus (Dedicated)</div>
+                  <code id="linkRebus">https://ally.mrddubs.com/games/rebus/overlay.html</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkRebus">Copy Link</button>
+              </div>
+
+              <div class="link-item">
+                <div>
+                  <div class="link-title">🧙‍♂️ Ally's Riddles (Dedicated)</div>
+                  <code id="linkRiddle">https://ally.mrddubs.com/games/riddle/overlay.html</code>
+                </div>
+                <button class="btn-secondary copy-btn" data-copy="linkRiddle">Copy Link</button>
+              </div>
             </div>
           </div>
+        </section>
 
-          <!-- Live Now Playing & Queue -->
-          <div class="spotify-now-playing" id="spotifyLiveNowPlaying">
-            <div style="font-size:11px;color:var(--fg-muted)">No active Spotify playback detected</div>
+        <!-- SECTION 2: Spotify Studio (Embedded /spotify-studio) -->
+        <section class="admin-section" id="section-spotify" data-section="spotify">
+          <div class="spotify-studio-embed-wrap">
+            <div class="spotify-embed-bar">
+              <div class="card-title">
+                <span>🎵 Spotify Studio</span>
+                <span class="tag tag-leaf">Dedicated Page</span>
+              </div>
+              <a href="/spotify-studio" target="_blank" class="btn-chip-link">
+                ↗ Open Full Page
+              </a>
+            </div>
+            <iframe id="spotifyStudioIframe" class="spotify-studio-iframe" data-src="/spotify-studio" title="Spotify Studio"></iframe>
           </div>
+        </section>
 
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <input type="text" id="inputSpotifyTestSong" placeholder="Queue a song manually (e.g. Blinding Lights)" class="input-field" />
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" id="btnSpotifyTestQueue" class="btn-primary" style="flex:1">➕ Queue</button>
-              <button type="button" id="btnSpotifySkip" class="btn-secondary">⏭ Skip</button>
-              <button type="button" id="btnSpotifyClearQueue" class="btn-danger">🧹 Clear</button>
-            </div>
-          </div>
+        <!-- SECTION 2b: Top Likers Settings -->
+        <section class="admin-section" id="section-likers" data-section="likers">
+          <div class="admin-grid">
+            <div class="admin-col">
+              <!-- Appearance & Rules -->
+              <div class="card card-sunflower">
+                <div class="card-header">
+                  <div class="card-title">
+                    <span>❤️ Top Likers Appearance &amp; Settings</span>
+                    <span class="tag tag-yellow">Live Sync</span>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Customize the compact Top Likers Browser Source. Changes update your live stream widget immediately.
+                </p>
 
-          <div id="spotifyQueueList" class="spotify-queue-list"></div>
-        </div>
+                <div class="form-group">
+                  <label>Widget Theme</label>
+                  <div id="likersThemeGrid" class="likers-theme-grid">
+                    <button type="button" class="likers-theme-btn active" data-theme="purple">
+                      <span class="likers-theme-dot" style="background:#7c3aed"></span>💜 Purple Glass
+                    </button>
+                    <button type="button" class="likers-theme-btn" data-theme="sunflower">
+                      <span class="likers-theme-dot" style="background:#facc15"></span>🌻 Sunflower
+                    </button>
+                    <button type="button" class="likers-theme-btn" data-theme="lilac">
+                      <span class="likers-theme-dot" style="background:#d8b4fe"></span>🪻 Lilac Dream
+                    </button>
+                    <button type="button" class="likers-theme-btn" data-theme="dark">
+                      <span class="likers-theme-dot" style="background:#181826"></span>🖤 Sleek Dark
+                    </button>
+                  </div>
+                </div>
 
-      </section>
+                <div class="sim-grid">
+                  <div class="form-group">
+                    <label for="selectLikersLimit">Visible Ranks</label>
+                    <select id="selectLikersLimit" class="select-field">
+                      <option value="3">Top 3 (Compact)</option>
+                      <option value="5">Top 5</option>
+                      <option value="8">Top 8</option>
+                      <option value="10">Top 10</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="inputLikersTitle">Header Title</label>
+                    <input type="text" id="inputLikersTitle" value="Top Likers" maxlength="32" class="input-field" />
+                  </div>
+                </div>
 
-      <!-- RIGHT COLUMN: Simulator, Game Options, & Overlay URLs -->
-      <section class="admin-col">
+                <label class="spotify-check-label">
+                  <input type="checkbox" id="checkLikersShowTotal" checked />
+                  <span>Show Total Stream Likes Pill (❤️)</span>
+                </label>
 
-        <!-- 4. Live Test Simulator -->
-        <div class="card card-leaf">
-          <div class="card-header">
-            <div class="card-title">
-              <span>🧪 Live Test Simulator</span>
-              <span class="tag tag-leaf">Dev &amp; Testing</span>
-            </div>
-          </div>
-          <p class="card-desc">
-            Simulate chat viewer guesses and test win detection locally before going live on TikTok.
-          </p>
-          <div class="sim-grid">
-            <div class="form-group">
-              <label for="simUser">Simulated User</label>
-              <input type="text" id="simUser" value="TikTokFan" class="input-field" />
-            </div>
-            <div class="form-group">
-              <label for="simGuess">Guess (e.g. B3)</label>
-              <input type="text" id="simGuess" placeholder="e.g. B3" maxlength="8" class="input-field" />
-            </div>
-          </div>
-          <div class="sim-buttons">
-            <button id="btnSimulateGuess" class="btn-primary">Submit Guess</button>
-            <button id="btnSimulateWin" class="btn-secondary">🎯 Simulate Correct Guess</button>
-            <button id="btnSimulateRandom" class="btn-secondary">🎲 Random Guess</button>
-          </div>
-        </div>
-
-        <!-- 5. Deep Game Configuration (Odd One Out Category & Level) -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">
-              <span>🎯 Odd One Out — Deep Settings</span>
-              <span class="tag tag-yellow">Rules &amp; Difficulty</span>
-            </div>
-          </div>
-          <div class="sim-grid">
-            <div class="form-group">
-              <label for="selectLevel">Level Mode</label>
-              <select id="selectLevel" class="select-field">
-                <option value="auto">Auto (Increases with Streak)</option>
-                <option value="1">Level 1 - Easy</option>
-                <option value="2">Level 2 - Medium</option>
-                <option value="3">Level 3 - Hard</option>
-                <option value="4">Level 4 - Expert</option>
-                <option value="5">Level 5 - Chaos</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="selectCategory">Category</label>
-              <select id="selectCategory" class="select-field">
-                <option value="random">Random (Auto)</option>
-                <option value="fruit">🍓 Fruit</option>
-                <option value="bear">🐻 Bear</option>
-                <option value="cloud">☁️ Cloud</option>
-                <option value="flower">🌸 Flower</option>
-                <option value="boba">🧋 Boba</option>
-                <option value="cupcake">🧁 Cupcake</option>
-                <option value="controller">🎮 Controller</option>
-                <option value="star">⭐ Star</option>
-                <option value="pizza">🍕 Pizza</option>
-                <option value="donut">🍩 Donut</option>
-                <option value="cat">🐱 Cat</option>
-                <option value="diamond">💎 Diamond</option>
-                <option value="coffee">☕ Coffee</option>
-                <option value="icecream">🍦 Ice Cream</option>
-                <option value="avocado">🥑 Avocado</option>
-                <option value="cookie">🍪 Cookie</option>
-                <option value="ghost">👻 Ghost</option>
-                <option value="crown">👑 Crown</option>
-                <option value="planet">🪐 Planet</option>
-                <option value="balloon">🎈 Balloon</option>
-                <option value="butterfly">🦋 Butterfly</option>
-                <option value="mushroom">🍄 Mushroom</option>
-                <option value="camera">📷 Camera</option>
-                <option value="heart">💖 Heart</option>
-              </select>
-            </div>
-          </div>
-          <div style="margin-top:4px">
-            <button id="btnApplySettings" class="btn-primary" style="width:100%">Apply Game Settings</button>
-          </div>
-        </div>
-
-        <!-- 6. Complete Stream Overlay Browser Sources Directory -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">
-              <span>📺 Stream Overlay Browser Sources Directory</span>
-              <span class="tag tag-sky">1080 &times; 1920 (9:16)</span>
-            </div>
-          </div>
-          <p class="card-desc">
-            Copy these links into TikTok Live Studio as Browser Sources.
-          </p>
-
-          <div class="overlay-links-list">
-            <div class="link-item highlight">
-              <div>
-                <div class="link-title">🌟 Universal Stream Overlay (Recommended)</div>
-                <div class="link-desc">Automatically switches to whichever game is active!</div>
-                <code id="linkUniversal">https://ally.mrddubs.com/overlay</code>
+                <button type="button" id="btnSaveLikersSettings" class="btn-primary" style="width:100%">
+                  💾 Save Top Likers Settings
+                </button>
               </div>
-              <button class="btn-primary copy-btn" data-copy="linkUniversal">Copy Link</button>
+
+              <!-- Session Controls & Simulator -->
+              <div class="card card-sky">
+                <div class="card-header">
+                  <div class="card-title">
+                    <span>⚙️ Session Controls &amp; Live Test</span>
+                    <span class="tag tag-sky">Browser Source</span>
+                  </div>
+                </div>
+
+                <div class="link-item" style="margin:0">
+                  <div>
+                    <div class="link-title">❤️ Top Likers Overlay URL</div>
+                    <code id="linkTopLikersSettings">https://ally.mrddubs.com/top-likers</code>
+                  </div>
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <button type="button" class="btn-secondary copy-btn" data-copy="linkTopLikersSettings">Copy</button>
+                    <a href="/top-likers" target="_blank" class="btn-chip-link">↗ Open</a>
+                  </div>
+                </div>
+
+                <div class="sim-grid">
+                  <div class="form-group">
+                    <label for="inputSimLikerName">Test Username</label>
+                    <input type="text" id="inputSimLikerName" value="SunbeamAlly" class="input-field" />
+                  </div>
+                  <div class="form-group">
+                    <label for="inputSimLikerCount">Likes to Add</label>
+                    <input type="number" id="inputSimLikerCount" min="1" max="500" value="25" class="input-field" />
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="button" id="btnSimulateLike" class="btn-secondary" style="flex:1">❤️ Simulate Likes</button>
+                  <button type="button" id="btnResetTopLikers" class="btn-danger">🔄 Reset Session Likes</button>
+                </div>
+              </div>
             </div>
 
-            <div class="link-item">
-              <div>
-                <div class="link-title">🖼️ Live Slideshow &amp; Banner Overlay (with TTS)</div>
-                <div class="link-desc">Rotating stream banner with TikTok voice speech!</div>
-                <code id="linkSlideshow">https://ally.mrddubs.com/slideshow</code>
+            <div class="admin-col">
+              <!-- Live Widget Preview -->
+              <div class="card card-leaf">
+                <div class="card-header">
+                  <div class="card-title">
+                    <span>👁️ Live Widget Preview</span>
+                    <span id="adminLikersTotalBadge" class="tag tag-leaf">❤️ 0 Total Likes</span>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Real-time preview of your Top Likers Browser Source on a transparent backdrop.
+                </p>
+                <div class="likers-preview-stage">
+                  <iframe id="topLikersPreviewIframe" class="likers-preview-iframe" data-src="/top-likers" title="Top Likers Preview"></iframe>
+                </div>
               </div>
-              <button class="btn-secondary copy-btn" data-copy="linkSlideshow">Copy Link</button>
-            </div>
-
-            <div class="link-item">
-              <div>
-                <div class="link-title">🎵 Spotify Winamp Overlay</div>
-                <div class="link-desc">Winamp Now Playing + chat song request queue!</div>
-                <code id="linkSpotify">https://ally.mrddubs.com/spotify</code>
-              </div>
-              <button class="btn-secondary copy-btn" data-copy="linkSpotify">Copy Link</button>
-            </div>
-
-            <div class="link-item">
-              <div>
-                <div class="link-title">🏆 Standalone Community Leaderboard</div>
-                <code id="linkLeaderboard">https://ally.mrddubs.com/leaderboard</code>
-              </div>
-              <button class="btn-secondary copy-btn" data-copy="linkLeaderboard">Copy Link</button>
-            </div>
-
-            <div class="link-item">
-              <div>
-                <div class="link-title">📱 Mobile Full Screen Layout</div>
-                <code id="linkMobile">https://ally.mrddubs.com/mobile</code>
-              </div>
-              <button class="btn-secondary copy-btn" data-copy="linkMobile">Copy Link</button>
-            </div>
-
-            <div class="link-item">
-              <div>
-                <div class="link-title">🧩 Odd One Out (Dedicated)</div>
-                <code id="linkOddOne">https://ally.mrddubs.com/games/odd-one-out/overlay.html</code>
-              </div>
-              <button class="btn-secondary copy-btn" data-copy="linkOddOne">Copy Link</button>
-            </div>
-
-            <div class="link-item">
-              <div>
-                <div class="link-title">💡 Think Like Ally (Dedicated)</div>
-                <code id="linkThinkLikeAlly">https://ally.mrddubs.com/games/think-like-ally/overlay.html</code>
-              </div>
-              <button class="btn-secondary copy-btn" data-copy="linkThinkLikeAlly">Copy Link</button>
-            </div>
-
-            <div class="link-item">
-              <div>
-                <div class="link-title">💜 Think &amp; Link (Dedicated)</div>
-                <code id="linkThinkAndLink">https://ally.mrddubs.com/games/think-and-link/overlay.html</code>
-              </div>
-              <button class="btn-secondary copy-btn" data-copy="linkThinkAndLink">Copy Link</button>
-            </div>
-
-            <div class="link-item">
-              <div>
-                <div class="link-title">🔍 Word Finder (Dedicated)</div>
-                <code id="linkWordFinder">https://ally.mrddubs.com/games/word-finder/overlay.html</code>
-              </div>
-              <button class="btn-secondary copy-btn" data-copy="linkWordFinder">Copy Link</button>
-            </div>
-
-            <div class="link-item">
-              <div>
-                <div class="link-title">⚔️ Chat Feud (Dedicated)</div>
-                <code id="linkCrowdSays">https://ally.mrddubs.com/games/crowd-says/overlay.html</code>
-              </div>
-              <button class="btn-secondary copy-btn" data-copy="linkCrowdSays">Copy Link</button>
-            </div>
-
-            <div class="link-item">
-              <div>
-                <div class="link-title">🔤 Unscramble (Dedicated)</div>
-                <code id="linkUnscramble">https://ally.mrddubs.com/games/unscramble/overlay.html</code>
-              </div>
-              <button class="btn-secondary copy-btn" data-copy="linkUnscramble">Copy Link</button>
-            </div>
-
-            <div class="link-item">
-              <div>
-                <div class="link-title">🎭 Ally's Rebus (Dedicated)</div>
-                <code id="linkRebus">https://ally.mrddubs.com/games/rebus/overlay.html</code>
-              </div>
-              <button class="btn-secondary copy-btn" data-copy="linkRebus">Copy Link</button>
-            </div>
-
-            <div class="link-item">
-              <div>
-                <div class="link-title">🧙‍♂️ Ally's Riddles (Dedicated)</div>
-                <code id="linkRiddle">https://ally.mrddubs.com/games/riddle/overlay.html</code>
-              </div>
-              <button class="btn-secondary copy-btn" data-copy="linkRiddle">Copy Link</button>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- 7. TikFinity Connection Settings (Alternative) -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">
-              <span>⚙️ TikFinity Connection (Fallback)</span>
-              <span id="badgeTikfinityCard" class="tag tag-sky">Disconnected</span>
+        <!-- SECTION 3: Misc -->
+        <section class="admin-section" id="section-misc" data-section="misc">
+          <div class="admin-grid">
+            <!-- Left Misc Column -->
+            <div class="admin-col">
+              <!-- 1. Avatar Speech Bubble Messages Manager -->
+              <div class="card card-sunflower">
+                <div class="card-header">
+                  <div class="card-title">
+                    <span>💬 Avatar Speech Bubble Messages</span>
+                    <span class="tag tag-yellow">Header Talking Head</span>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Messages Ally speaks in the overlay header. Viewers see these cycle sequentially in real-time.
+                </p>
+
+                <!-- Live Speech Bubble Preview -->
+                <div class="speech-preview-box">
+                  <div class="speech-preview-avatar">
+                    <img src="/ally-avatar.png" alt="Ally" onerror="this.outerHTML='🌻'">
+                  </div>
+                  <div class="avatar-speech-bubble" id="speechPreviewBubble">
+                    <span class="speech-bubble-text" id="speechPreviewText">Welcome to the show! 💜</span>
+                  </div>
+                </div>
+
+                <!-- Add New Message Form -->
+                <div class="speech-add-form">
+                  <input type="text" id="inputNewSpeechMsg" placeholder="Type a new speech message..." maxlength="100" class="input-field" />
+                  <button id="btnAddSpeechMsg" class="btn-primary">➕ Add</button>
+                </div>
+
+                <!-- Settings Row: Cycle Interval -->
+                <div class="cycle-interval-row">
+                  <label for="inputSpeechCycleSeconds">Rotate every:</label>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <input type="number" id="inputSpeechCycleSeconds" min="3" max="60" value="8" class="input-mini" />
+                    <span style="font-size:12px;color:var(--fg-muted)">seconds</span>
+                    <button id="btnSaveCycleSeconds" class="btn-secondary">Save</button>
+                  </div>
+                </div>
+
+                <!-- Message Items List -->
+                <div class="speech-messages-list" id="speechMessagesList">
+                  <!-- Dynamically populated via admin.js -->
+                </div>
+              </div>
+
+              <!-- 2. Live Stream Banner & Slideshow Builder with TikTok TTS -->
+              <div class="card card-sky">
+                <div class="card-header">
+                  <div class="card-title">
+                    <span>🖼️ Banner &amp; Slideshow Builder</span>
+                    <span class="tag tag-sky">TikTok TTS Voice</span>
+                  </div>
+                  <a href="/slideshow" target="_blank" class="btn-chip-link">
+                    📺 Open Overlay ↗
+                  </a>
+                </div>
+                <p class="card-desc">
+                  Configure rotating stream banners, custom animations, backgrounds, and speak text aloud with TikTok TTS voice when each slide displays.
+                </p>
+
+                <!-- Slides List Container -->
+                <div id="slideshowBuilderList" class="slideshow-list">
+                  <!-- Dynamically populated via admin.js -->
+                </div>
+
+                <!-- Bottom Action Buttons -->
+                <div class="slideshow-actions">
+                  <button id="btnAddSlide" class="btn-secondary">
+                    ➕ Add New Slide
+                  </button>
+                  <button id="btnSaveSlideshow" class="btn-primary">
+                    💾 Save &amp; Broadcast Banner
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Misc Column -->
+            <div class="admin-col">
+              <!-- 3. Live Test Simulator -->
+              <div class="card card-leaf">
+                <div class="card-header">
+                  <div class="card-title">
+                    <span>🧪 Live Test Simulator</span>
+                    <span class="tag tag-leaf">Dev &amp; Testing</span>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Simulate chat viewer guesses and test win detection locally before going live on TikTok.
+                </p>
+                <div class="sim-grid">
+                  <div class="form-group">
+                    <label for="simUser">Simulated User</label>
+                    <input type="text" id="simUser" value="TikTokFan" class="input-field" />
+                  </div>
+                  <div class="form-group">
+                    <label for="simGuess">Guess (e.g. B3)</label>
+                    <input type="text" id="simGuess" placeholder="e.g. B3" maxlength="8" class="input-field" />
+                  </div>
+                </div>
+                <div class="sim-buttons">
+                  <button id="btnSimulateGuess" class="btn-primary">Submit Guess</button>
+                  <button id="btnSimulateWin" class="btn-secondary">🎯 Simulate Correct Guess</button>
+                  <button id="btnSimulateRandom" class="btn-secondary">🎲 Random Guess</button>
+                </div>
+              </div>
+
+              <!-- 4. Deep Game Configuration (Odd One Out Category & Level) -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">
+                    <span>🎯 Odd One Out — Deep Settings</span>
+                    <span class="tag tag-yellow">Rules &amp; Difficulty</span>
+                  </div>
+                </div>
+                <div class="sim-grid">
+                  <div class="form-group">
+                    <label for="selectLevel">Level Mode</label>
+                    <select id="selectLevel" class="select-field">
+                      <option value="auto">Auto (Increases with Streak)</option>
+                      <option value="1">Level 1 - Easy</option>
+                      <option value="2">Level 2 - Medium</option>
+                      <option value="3">Level 3 - Hard</option>
+                      <option value="4">Level 4 - Expert</option>
+                      <option value="5">Level 5 - Chaos</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="selectCategory">Category</label>
+                    <select id="selectCategory" class="select-field">
+                      <option value="random">Random (Auto)</option>
+                      <option value="fruit">🍓 Fruit</option>
+                      <option value="bear">🐻 Bear</option>
+                      <option value="cloud">☁️ Cloud</option>
+                      <option value="flower">🌸 Flower</option>
+                      <option value="boba">🧋 Boba</option>
+                      <option value="cupcake">🧁 Cupcake</option>
+                      <option value="controller">🎮 Controller</option>
+                      <option value="star">⭐ Star</option>
+                      <option value="pizza">🍕 Pizza</option>
+                      <option value="donut">🍩 Donut</option>
+                      <option value="cat">🐱 Cat</option>
+                      <option value="diamond">💎 Diamond</option>
+                      <option value="coffee">☕ Coffee</option>
+                      <option value="icecream">🍦 Ice Cream</option>
+                      <option value="avocado">🥑 Avocado</option>
+                      <option value="cookie">🍪 Cookie</option>
+                      <option value="ghost">👻 Ghost</option>
+                      <option value="crown">👑 Crown</option>
+                      <option value="planet">🪐 Planet</option>
+                      <option value="balloon">🎈 Balloon</option>
+                      <option value="butterfly">🦋 Butterfly</option>
+                      <option value="mushroom">🍄 Mushroom</option>
+                      <option value="camera">📷 Camera</option>
+                      <option value="heart">💖 Heart</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="margin-top:4px">
+                  <button id="btnApplySettings" class="btn-primary" style="width:100%">Apply Game Settings</button>
+                </div>
+              </div>
+
+              <!-- 5. TikFinity Connection Settings (Fallback) -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">
+                    <span>⚙️ TikFinity Connection (Fallback)</span>
+                    <span id="badgeTikfinityCard" class="tag tag-sky">Disconnected</span>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Optional: Connect to the TikFinity desktop application via WebSocket if you prefer not using direct TikTok connection.
+                </p>
+                <div class="form-group">
+                  <label for="inputTikfinityUrl">WebSocket URL</label>
+                  <div class="tikfinity-row">
+                    <input type="text" id="inputTikfinityUrl" value="ws://localhost:21213/" class="input-field" style="flex:1" />
+                    <button id="btnConnectTikfinity" class="btn-primary">CONNECT</button>
+                    <button id="btnDisconnectTikfinity" class="btn-danger">DISCONNECT</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <p class="card-desc">
-            Optional: Connect to the TikFinity desktop application via WebSocket if you prefer not using direct TikTok connection.
-          </p>
-          <div class="form-group">
-            <label for="inputTikfinityUrl">WebSocket URL</label>
-            <div class="tikfinity-row">
-              <input type="text" id="inputTikfinityUrl" value="ws://localhost:21213/" class="input-field" style="flex:1" />
-              <button id="btnConnectTikfinity" class="btn-primary">CONNECT</button>
-              <button id="btnDisconnectTikfinity" class="btn-danger">DISCONNECT</button>
-            </div>
-          </div>
-        </div>
+        </section>
 
-      </section>
-
-    </main>
+      </main>
+    </div>
   </div>
 
   <!-- Toast Notification -->

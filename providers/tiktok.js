@@ -7,19 +7,22 @@ import { TikTokLiveConnection } from "tiktok-live-connector";
  * @param {Object} options
  * @param {string} options.username - TikTok username (without @ or with @)
  * @param {Function} options.onChat - Callback receiving ({ username, nickname, text, avatar, isSubscriber, msgId, raw })
+ * @param {Function} [options.onLike] - Callback receiving ({ username, nickname, avatar, likeCount, totalLikeCount, raw })
  * @param {Function} [options.onLog] - Callback for logging messages
  * @param {Function} [options.onStatusChange] - Callback receiving ({ connected, connecting, nickname, avatar, username })
  * @returns {Object} Control handle with disconnect(), reconnect(), getStreamerInfo()
  */
-export function connectTikTokLive({ username, onChat, onLog, onStatusChange }) {
+export function connectTikTokLive({ username, onChat, onLike, onLog, onStatusChange }) {
   const cleanUsername = String(username || "").replace(/^@/, "").trim();
   let tiktokConn = null;
   let isClosedExplicitly = false;
   let reconnectTimer = null;
   const processedMessageIds = new Set();
+  const processedLikeIds = new Set();
 
   let streamerNickname = "";
   let streamerAvatar = "";
+  let currentRoomId = "";
 
   const log = (msg) => {
     if (onLog) onLog(msg);
@@ -33,7 +36,8 @@ export function connectTikTokLive({ username, onChat, onLog, onStatusChange }) {
       connecting: isClosedExplicitly ? false : connecting,
       nickname: (connected && !isClosedExplicitly) ? (streamerNickname || cleanUsername) : "",
       avatar: (connected && !isClosedExplicitly) ? streamerAvatar : "",
-      username: isClosedExplicitly ? "" : cleanUsername
+      username: isClosedExplicitly ? "" : cleanUsername,
+      roomId: (connected && !isClosedExplicitly) ? currentRoomId : ""
     });
   };
 
@@ -65,7 +69,8 @@ export function connectTikTokLive({ username, onChat, onLog, onStatusChange }) {
         tiktokConn = null;
         return;
       }
-      log(`Connected to room ID: ${state?.roomId || "unknown"}`);
+      currentRoomId = String(state?.roomId || "");
+      log(`Connected to room ID: ${currentRoomId || "unknown"}`);
 
       // Extract streamer information
       const rawRoomInfo = state?.roomInfo || tiktokConn.roomInfo;
@@ -144,6 +149,66 @@ export function connectTikTokLive({ username, onChat, onLog, onStatusChange }) {
 
         log(`[Chat Received] @${chatPayload.nickname} (${chatPayload.username}): "${chatPayload.text}"`);
         onChat?.(chatPayload);
+      });
+
+      // Listen for like bursts (with msgId deduplication & stable userId)
+      tiktokConn.on("like", (data) => {
+        if (!data || !onLike) return;
+
+        const likeMsgId = data.msgId || data.common?.msgId;
+        if (likeMsgId) {
+          if (processedLikeIds.has(likeMsgId)) return;
+          processedLikeIds.add(likeMsgId);
+          if (processedLikeIds.size > 500) {
+            const firstKey = processedLikeIds.values().next().value;
+            processedLikeIds.delete(firstKey);
+          }
+        }
+
+        const user = data.user || {};
+        const avatarUrl =
+          user.profilePictureUrl ||
+          user.avatarUrl ||
+          (user.avatarThumb && user.avatarThumb.urlList && user.avatarThumb.urlList[0]) ||
+          (user.avatarMedium && user.avatarMedium.urlList && user.avatarMedium.urlList[0]) ||
+          (user.avatarLarge && user.avatarLarge.urlList && user.avatarLarge.urlList[0]) ||
+          (data.avatarThumb && data.avatarThumb.urlList && data.avatarThumb.urlList[0]) ||
+          "";
+
+        const userId = String(user.userId || user.id || data.userId || "").trim();
+        const likerUsername = String(
+          user.displayId ||
+          user.uniqueId ||
+          data.displayId ||
+          data.uniqueId ||
+          userId ||
+          user.nickname ||
+          "viewer"
+        ).trim();
+
+        const likerNickname = String(
+          user.nickname ||
+          data.nickname ||
+          likerUsername ||
+          "Viewer"
+        ).trim();
+
+        const rawLikeCount = parseInt(data.count ?? data.likeCount, 10);
+        const safeLikeCount = Number.isFinite(rawLikeCount) && rawLikeCount > 0
+          ? Math.min(500, rawLikeCount)
+          : 1;
+
+        const rawTotalLikes = Number(data.total ?? data.totalLikeCount ?? 0);
+
+        onLike({
+          userId: userId || null,
+          username: likerUsername,
+          nickname: likerNickname,
+          avatar: avatarUrl || null,
+          likeCount: safeLikeCount,
+          totalLikeCount: Number.isFinite(rawTotalLikes) ? rawTotalLikes : 0,
+          raw: data
+        });
       });
 
       // Handle stream disconnection

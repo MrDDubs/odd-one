@@ -30,8 +30,12 @@ const streamSetupEnvBadge = document.getElementById("streamSetupEnvBadge");
 const setupUrlOverlay = document.getElementById("setupUrlOverlay");
 const setupUrlSpotify = document.getElementById("setupUrlSpotify");
 const setupUrlSlideshow = document.getElementById("setupUrlSlideshow");
+const setupUrlTopLikers = document.getElementById("setupUrlTopLikers");
 
 // Viewport & Phone Mockup
+const btnStyleFlat = document.getElementById("btnStyleFlat");
+const btnStyle3d = document.getElementById("btnStyle3d");
+const selectOverlayBg3d = document.getElementById("selectOverlayBg3d");
 const btnVpPhone = document.getElementById("btnVpPhone");
 const btnVpFit = document.getElementById("btnVpFit");
 const btnReloadFrame = document.getElementById("btnReloadFrame");
@@ -86,6 +90,8 @@ let currentActiveGameId = "odd-one-out";
 let currentGameState = null;
 let currentVolume = 100;
 let currentMuted = false;
+let currentOverlayStyle = "flat";
+let currentOverlayBg = "sunflower";
 let isPaused = false;
 let lastTikTokStatus = { connected: false, connecting: false, nickname: "", avatar: "", username: "" };
 
@@ -206,6 +212,7 @@ function populateStreamSetupUrls() {
   if (setupUrlOverlay) setupUrlOverlay.textContent = `${origin}/overlay`;
   if (setupUrlSpotify) setupUrlSpotify.textContent = `${origin}/spotify`;
   if (setupUrlSlideshow) setupUrlSlideshow.textContent = `${origin}/slideshow`;
+  if (setupUrlTopLikers) setupUrlTopLikers.textContent = `${origin}/top-likers`;
 }
 
 btnStreamSetup?.addEventListener("click", () => {
@@ -373,7 +380,52 @@ function renderState(data) {
     if (typeof data.audioSettings.muted === "boolean") currentMuted = !!data.audioSettings.muted;
     renderAudioUI(currentVolume, currentMuted);
   }
+
+  // Overlay visual style & 3D background from server
+  if (data.overlayStyle === "3d" || data.overlayStyle === "flat") {
+    renderOverlayStyleUI(data.overlayStyle);
+  }
+  if (data.overlayBg) {
+    renderOverlayBgUI(data.overlayBg);
+  }
 }
+
+function renderOverlayStyleUI(style) {
+  currentOverlayStyle = style === "3d" ? "3d" : "flat";
+  btnStyleFlat?.classList.toggle("active", currentOverlayStyle === "flat");
+  btnStyle3d?.classList.toggle("active", currentOverlayStyle === "3d");
+  selectOverlayBg3d?.classList.toggle("is-flat-dimmed", currentOverlayStyle !== "3d");
+}
+
+function renderOverlayBgUI(bg3d) {
+  if (!bg3d) return;
+  currentOverlayBg = bg3d;
+  if (selectOverlayBg3d && selectOverlayBg3d.value !== bg3d) {
+    selectOverlayBg3d.value = bg3d;
+  }
+}
+
+btnStyleFlat?.addEventListener("click", () => {
+  if (currentOverlayStyle === "flat") return;
+  renderOverlayStyleUI("flat");
+  socket.emit("setOverlayStyle", { style: "flat" });
+  showToast("🎨 Switched Stream Overlay to 2D Flat Look");
+});
+
+btnStyle3d?.addEventListener("click", () => {
+  if (currentOverlayStyle === "3d") return;
+  renderOverlayStyleUI("3d");
+  socket.emit("setOverlayStyle", { style: "3d" });
+  showToast("🧊 Switched Stream Overlay to 3D Look");
+});
+
+selectOverlayBg3d?.addEventListener("change", () => {
+  const bg3d = selectOverlayBg3d.value;
+  renderOverlayBgUI(bg3d);
+  socket.emit("setOverlayBg", { bg3d });
+  const label = selectOverlayBg3d.options[selectOverlayBg3d.selectedIndex]?.textContent || bg3d;
+  showToast(`🖼️ 3D Background: ${label}`);
+});
 
 // --------------------------------------------------------------------------
 // Round Action Buttons
@@ -683,6 +735,18 @@ socket.on("audioSettings", (settings) => {
     if (typeof settings.volume === "number") currentVolume = settings.volume;
     if (typeof settings.muted === "boolean") currentMuted = !!settings.muted;
     renderAudioUI(currentVolume, currentMuted);
+  }
+});
+
+socket.on("overlayStyleChanged", ({ style }) => {
+  if (style === "3d" || style === "flat") {
+    renderOverlayStyleUI(style);
+  }
+});
+
+socket.on("overlayBgChanged", ({ bg3d }) => {
+  if (bg3d) {
+    renderOverlayBgUI(bg3d);
   }
 });
 

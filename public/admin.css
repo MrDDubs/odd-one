@@ -174,14 +174,211 @@ body {
   filter: brightness(1.08);
 }
 
-/* ── Main Grid ── */
+/* ── Sidebar + Section Workspace Layout ── */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 20px;
+  padding: 0 20px;
+  align-items: start;
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 16px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-card);
+  border-radius: 16px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.sidebar-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--fg-muted);
+  padding: 0 8px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--fg-secondary);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.sidebar-nav-btn:hover {
+  background: rgba(97, 136, 185, 0.14);
+  color: #fff;
+}
+
+.sidebar-nav-btn.active {
+  background: linear-gradient(135deg, rgba(254, 198, 0, 0.2), rgba(97, 136, 185, 0.22));
+  border-color: rgba(254, 198, 0, 0.55);
+  color: var(--sunflower-cream);
+  box-shadow: 0 2px 12px rgba(254, 198, 0, 0.16);
+}
+
+.sidebar-nav-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.admin-content {
+  min-width: 0;
+}
+
+.admin-section {
+  display: none;
+}
+
+.admin-section.active {
+  display: block;
+}
+
+/* ── Embedded Spotify Studio Container ── */
+.spotify-studio-embed-wrap {
+  background: var(--card-bg);
+  border: 1.5px solid var(--leaf-green-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.spotify-embed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #151c28;
+  border-bottom: 1.5px solid var(--border-card);
+}
+
+.spotify-studio-iframe {
+  width: 100%;
+  height: calc(100vh - 175px);
+  min-height: 640px;
+  border: none;
+  display: block;
+  background: #111620;
+}
+
+/* ── Top Likers Settings Section ── */
+.likers-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.likers-theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-card);
+  background: var(--card-inner);
+  color: var(--fg-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.likers-theme-btn:hover {
+  border-color: var(--sky-blue);
+  color: #fff;
+}
+
+.likers-theme-btn.active {
+  background: rgba(254, 198, 0, 0.16);
+  border-color: var(--sunflower-yellow);
+  color: var(--sunflower-cream);
+}
+
+.likers-theme-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
+.likers-preview-stage {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.24), transparent 55%),
+    repeating-conic-gradient(#1b2232 0% 25%, #151b28 0% 50%) 50% / 20px 20px;
+  border: 1.5px solid var(--border-card);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.likers-preview-iframe {
+  width: 310px;
+  height: 410px;
+  border: none;
+  background: transparent;
+  display: block;
+}
+
+/* ── Main Grid (inside Misc section) ── */
 .admin-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
-  padding: 0 20px;
+  padding: 0;
 }
 @media (max-width: 1000px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .admin-sidebar {
+    position: static;
+    padding: 10px;
+  }
+  .sidebar-label {
+    display: none;
+  }
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .sidebar-nav-btn {
+    width: auto;
+    flex: 1;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 13px;
+  }
   .admin-grid { grid-template-columns: 1fr; }
 }
 

@@ -93,6 +93,18 @@
           <span class="tag-palette">1:1 REAL-TIME SYNC</span>
         </div>
         <div class="preview-controls">
+          <div class="style-toggle-group" title="Switch Stream Overlay look between Flat and 3D">
+            <button class="btn-vp-toggle active" id="btnStyleFlat" data-style="flat">2D Flat</button>
+            <button class="btn-vp-toggle" id="btnStyle3d" data-style="3d">🧊 3D Look</button>
+          </div>
+          <select id="selectOverlayBg3d" class="bg3d-select" title="Select 3D Background Theme">
+            <option value="sunflower">🌻 Sunflower Meadow</option>
+            <option value="twilight">🌙 Twilight Sunflower</option>
+            <option value="pastel">🌸 Pastel Blossom</option>
+            <option value="arcade">🎮 Neon Arcade</option>
+            <option value="bedroom">💜 Purple Bedroom</option>
+            <option value="lilac">🪻 Lilac Field</option>
+          </select>
           <button class="btn-vp-toggle active" id="btnVpPhone" title="Phone 9:16 vertical view">9:16 Phone</button>
           <button class="btn-vp-toggle" id="btnVpFit" title="Fit height to screen">Fit Height</button>
           <button class="btn-vp-toggle" id="btnReloadFrame" title="Reload live preview frame">🔄</button>
@@ -142,7 +154,7 @@
           <button class="game-cute-btn" data-game="think-and-link">
             <span class="game-icon">💜</span>
             <span class="game-name">Think Link</span>
-            <span class="game-count">995</span>
+            <span class="game-count">995 • 3D</span>
           </button>
           <button class="game-cute-btn" data-game="word-finder">
             <span class="game-icon">🔍</span>
@@ -730,6 +742,21 @@
             <code id="setupUrlSlideshow"></code>
             <button class="btn-setup-copy" data-target="setupUrlSlideshow" title="Copy URL">📋 Copy</button>
             <a id="setupOpenSlideshow" href="/slideshow" target="_blank" class="btn-setup-open" title="Open in browser">↗</a>
+          </div>
+        </div>
+
+        <div class="stream-setup-card" style="margin-top:10px;">
+          <div class="stream-setup-card-header">
+            <div>
+              <div class="stream-setup-card-title">❤️ Top Likers Mini Overlay</div>
+              <div class="stream-setup-card-desc">Compact transparent Top Likers widget for TikTok Live Studio (supports <code>?limit=5</code> &amp; <code>?theme=sunflower</code>).</div>
+            </div>
+            <span class="stream-setup-tag">300 &times; 220</span>
+          </div>
+          <div class="stream-setup-url-bar">
+            <code id="setupUrlTopLikers"></code>
+            <button class="btn-setup-copy" data-target="setupUrlTopLikers" title="Copy URL">📋 Copy</button>
+            <a id="setupOpenTopLikers" href="/top-likers" target="_blank" class="btn-setup-open" title="Open in browser">↗</a>
           </div>
         </div>
       </div>

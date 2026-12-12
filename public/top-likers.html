@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Top Likers — Compact Stream Overlay</title>
+  <meta name="referrer" content="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/socket.io/socket.io.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.socket.io/4.7.5/socket.io.min.js';document.head.appendChild(s);"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+      font-family: 'Fredoka', 'Outfit', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      padding: 8px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .likers-widget {
+      width: 276px;
+      background: linear-gradient(155deg, rgba(28, 18, 56, 0.90), rgba(55, 29, 108, 0.88));
+      border: 2px solid rgba(216, 180, 254, 0.55);
+      border-radius: 18px;
+      padding: 9px 10px 10px;
+      box-shadow: 0 10px 28px rgba(10, 4, 24, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+    }
+
+    body.theme-sunflower .likers-widget {
+      background: linear-gradient(155deg, rgba(254, 249, 195, 0.94), rgba(253, 224, 71, 0.92));
+      border-color: #0b0f19;
+      color: #0b0f19;
+      box-shadow: 0 6px 0 #0b0f19, 0 12px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    body.theme-lilac .likers-widget {
+      background: linear-gradient(155deg, rgba(245, 243, 255, 0.95), rgba(233, 213, 255, 0.94));
+      border-color: #0b0f19;
+      color: #0b0f19;
+      box-shadow: 0 6px 0 #0b0f19, 0 12px 24px rgba(109, 40, 217, 0.28);
+    }
+
+    body.theme-dark .likers-widget {
+      background: linear-gradient(155deg, rgba(15, 18, 28, 0.92), rgba(24, 24, 38, 0.90));
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .widget-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px 7px;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 7px;
+    }
+
+    body.theme-sunflower .widget-header,
+    body.theme-lilac .widget-header {
+      border-bottom-color: rgba(11, 15, 25, 0.16);
+    }
+
+    .widget-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #f5d0fe;
+    }
+
+    body.theme-sunflower .widget-title {
+      color: #451a03;
+    }
+    body.theme-lilac .widget-title {
+      color: #4c1d95;
+    }
+    body.theme-dark .widget-title {
+      color: #f8fafc;
+    }
+
+    .heart-pulse {
+      display: inline-block;
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      45% { transform: scale(1); }
+      65% { transform: scale(1.12); }
+    }
+
+    .total-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(244, 63, 94, 0.25);
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      color: #ffe4e6;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    body.theme-sunflower .total-pill {
+      background: #fb7185;
+      border-color: #0b0f19;
+      color: #ffffff;
+    }
+    body.theme-lilac .total-pill {
+      background: #7c3aed;
+      border-color: #0b0f19;
+      color: #ffffff;
+    }
+
+    .likers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .liker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 5px 8px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+    }
+
+    body.theme-sunflower .liker-row,
+    body.theme-lilac .liker-row {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #0b0f19;
+    }
+
+    .liker-row.rank-1 {
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.26), rgba(255, 255, 255, 0.12));
+      border-color: rgba(250, 204, 21, 0.6);
+    }
+
+    body.theme-sunflower .liker-row.rank-1,
+    body.theme-lilac .liker-row.rank-1 {
+      background: #ffffff;
+    }
+
+    .liker-row.bump {
+      animation: rowBump 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes rowBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    .rank-badge {
+      width: 20px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .liker-row.rank-1 .avatar-wrap {
+      border-color: #fbbf24;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .liker-name {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .liker-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(244, 63, 94, 0.22);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    body.theme-sunflower .liker-count {
+      background: #ffe4e6;
+      border-color: #fb7185;
+      color: #9f1239;
+    }
+    body.theme-lilac .liker-count {
+      background: #f3e8ff;
+      border-color: #7c3aed;
+      color: #5b21b6;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 12px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+  </style>
+</head>
+<body>
+  <div class="likers-widget">
+    <div class="widget-header">
+      <div class="widget-title">
+        <span class="heart-pulse">❤️</span>
+        <span id="widgetTitleText">Top Likers</span>
+      </div>
+      <div class="total-pill" id="totalLikesPill">❤️ 0</div>
+    </div>
+    <div class="likers-list" id="likersList">
+      <div class="empty-state">Tap the screen to be #1! 💕</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const urlHasLimit = params.has('limit');
+      const urlHasTheme = params.has('theme');
+      let limit = Math.max(1, Math.min(10, parseInt(params.get('limit') || '3', 10) || 3));
+      let activeTheme = params.get('theme') || 'purple';
+      let lastData = null;
+
+      function setThemeClass(theme) {
+        document.body.classList.remove('theme-sunflower', 'theme-lilac', 'theme-dark');
+        if (theme === 'sunflower') document.body.classList.add('theme-sunflower');
+        else if (theme === 'lilac') document.body.classList.add('theme-lilac');
+        else if (theme === 'dark') document.body.classList.add('theme-dark');
+      }
+      setThemeClass(activeTheme);
+
+      const socket = window.io();
+      const elList = document.getElementById('likersList');
+      const elTotal = document.getElementById('totalLikesPill');
+      const elTitle = document.getElementById('widgetTitleText');
+      const prevCounts = new Map();
+
+      function applySettings(settings) {
+        if (!settings) return;
+        if (!urlHasTheme && settings.theme) {
+          activeTheme = settings.theme;
+          setThemeClass(activeTheme);
+        }
+        if (!urlHasLimit && settings.limit) {
+          limit = Math.max(1, Math.min(10, parseInt(settings.limit, 10) || 3));
+        }
+        if (elTitle && settings.title) {
+          elTitle.textContent = settings.title;
+        }
+        if (elTotal) {
+          elTotal.style.display = settings.showTotal === false ? 'none' : 'inline-flex';
+        }
+        if (lastData) render(lastData, true);
+      }
+
+      function fmtCount(n) {
+        const num = Number(n || 0);
+        if (num >= 1000000) return `${(num / 1000000).toFixed(1).replace(/\.0$/, '')}M`;
+        if (num >= 1000) return `${(num / 1000).toFixed(1).replace(/\.0$/, '')}K`;
+        return String(num);
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      const RANK_ICONS = ['🥇', '🥈', '🥉'];
+
+      function render(data, skipSettings = false) {
+        if (!data) return;
+        lastData = data;
+        if (!skipSettings && data.settings) {
+          applySettings(data.settings);
+        }
+        const total = Number(data.totalLikes || 0);
+        if (elTotal) elTotal.textContent = `❤️ ${fmtCount(total)}`;
+
+        const list = Array.isArray(data.topLikers) ? data.topLikers.slice(0, limit) : [];
+        if (list.length === 0) {
+          elList.innerHTML = '<div class="empty-state">Tap the screen to be #1! 💕</div>';
+          return;
+        }
+
+        elList.innerHTML = list.map((item, idx) => {
+          const name = item.nickname || item.username || 'Viewer';
+          const key = String(item.username || name).toLowerCase();
+          const likes = Number(item.likes || 0);
+          const bumped = prevCounts.has(key) && prevCounts.get(key) < likes;
+          prevCounts.set(key, likes);
+
+          const initial = esc(name.replace(/^@/, '').charAt(0).toUpperCase() || 'V');
+          const avatarHtml = item.avatar
+            ? `<img src="${esc(item.avatar)}" alt="${esc(name)}" onerror="this.outerHTML='${initial}'">`
+            : initial;
+
+          const rankLabel = RANK_ICONS[idx] || `#${idx + 1}`;
+          return `
+            <div class="liker-row rank-${idx + 1}${bumped ? ' bump' : ''}">
+              <span class="rank-badge">${rankLabel}</span>
+              <div class="avatar-wrap">${avatarHtml}</div>
+              <span class="liker-name">${esc(name)}</span>
+              <span class="liker-count">❤️ ${fmtCount(likes)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      socket.on('topLikersUpdated', (data) => render(data, false));
+      socket.on('topLikersSettingsChanged', applySettings);
+      socket.on('connect', () => socket.emit('getTopLikers'));
+      socket.emit('getTopLikers');
+    })();
+  </script>
+</body>
+</html>

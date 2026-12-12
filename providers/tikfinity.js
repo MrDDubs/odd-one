@@ -8,10 +8,11 @@ import WebSocket from "ws";
  * @param {string} options.wsUrl - TikFinity WebSocket URL (e.g., ws://localhost:21213/)
  * @param {string} [options.token] - Optional API token
  * @param {Function} options.onChat - Callback receiving ({ username, nickname, text, avatar, raw })
+ * @param {Function} [options.onLike] - Callback receiving ({ username, nickname, avatar, likeCount, totalLikeCount, raw })
  * @param {Function} [options.onLog] - Callback for logging status messages
  * @param {Function} [options.onStatusChange] - Callback receiving boolean isConnected
  */
-export function connectTikFinity({ wsUrl, token, onChat, onLog, onStatusChange }) {
+export function connectTikFinity({ wsUrl, token, onChat, onLike, onLog, onStatusChange }) {
   let ws = null;
   let retryTimer = null;
   let isClosedExplicitly = false;
@@ -77,6 +78,32 @@ export function connectTikFinity({ wsUrl, token, onChat, onLog, onStatusChange }
 
           const lower = (v) => (typeof v === "string" ? v.toLowerCase() : v);
           const t = lower(evt.type || evt.event || evt.Event || evt.eventType || "");
+          const d = evt?.data || evt?.payload || evt?.Payload || evt;
+
+          // Handle TikFinity like events
+          if (t === "like" || t === "likes") {
+            if (onLike) {
+              const lUser = String(
+                d?.displayId || d?.user?.displayId || d?.uniqueId || d?.username ||
+                d?.user?.uniqueId || d?.user?.username || evt?.uniqueId || evt?.username || "viewer"
+              ).trim();
+              const lNick = String(
+                d?.nickname || d?.user?.nickname || d?.nickName || evt?.nickname || lUser || "Viewer"
+              ).trim();
+              const lAvatar =
+                d?.profilePictureUrl || d?.avatarUrl || d?.user?.profilePictureUrl ||
+                d?.user?.avatarUrl || d?.user?.avatarThumb?.urlList?.[0] || evt?.profilePictureUrl || null;
+              onLike({
+                username: lUser,
+                nickname: lNick,
+                avatar: lAvatar,
+                likeCount: Math.max(1, Number(d?.likeCount || evt?.likeCount || 1)),
+                totalLikeCount: Number(d?.totalLikeCount || evt?.totalLikeCount || 0),
+                raw: evt
+              });
+            }
+            continue;
+          }
 
           // Check if event is chat-related
           const isChatLike =
@@ -92,8 +119,6 @@ export function connectTikFinity({ wsUrl, token, onChat, onLog, onStatusChange }
             evt?.Payload?.Message;
 
           if (!isChatLike) continue;
-
-          const d = evt?.data || evt?.payload || evt?.Payload || evt;
 
           const text = String(
             d?.comment ||
