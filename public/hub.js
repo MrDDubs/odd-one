@@ -39,8 +39,10 @@ const selectOverlayBg3d = document.getElementById("selectOverlayBg3d");
 const btnVpPhone = document.getElementById("btnVpPhone");
 const btnVpFit = document.getElementById("btnVpFit");
 const btnReloadFrame = document.getElementById("btnReloadFrame");
+const chkShowPreview = document.getElementById("chkShowPreview");
 const phoneMockup = document.getElementById("phoneMockup");
 const liveOverlayIframe = document.getElementById("liveOverlayIframe");
+const previewPausedState = document.getElementById("previewPausedState");
 const obsUrlCode = document.getElementById("obsUrlCode");
 const btnCopyObsCode = document.getElementById("btnCopyObsCode");
 
@@ -170,11 +172,57 @@ btnVpFit?.addEventListener("click", () => {
   phoneMockup?.classList.add("mode-fit");
 });
 
-btnReloadFrame?.addEventListener("click", () => {
+const PREVIEW_STORAGE_KEY = "ally_cockpit_show_preview";
+const PREVIEW_IFRAME_SRC = liveOverlayIframe?.dataset.src || "/overlay?admin=true";
+
+function setPreviewEnabled(enabled, announce = false) {
+  const isEnabled = Boolean(enabled);
+  try {
+    localStorage.setItem(PREVIEW_STORAGE_KEY, String(isEnabled));
+  } catch (e) {}
+
+  if (chkShowPreview) chkShowPreview.checked = isEnabled;
+  if (btnReloadFrame) btnReloadFrame.disabled = !isEnabled;
+
   if (liveOverlayIframe) {
-    const currentSrc = liveOverlayIframe.src;
+    if (isEnabled) {
+      liveOverlayIframe.style.display = "";
+      if (!liveOverlayIframe.getAttribute("src") || liveOverlayIframe.getAttribute("src") === "about:blank") {
+        liveOverlayIframe.src = PREVIEW_IFRAME_SRC;
+      }
+    } else {
+      liveOverlayIframe.src = "about:blank";
+      liveOverlayIframe.style.display = "none";
+    }
+  }
+
+  if (previewPausedState) {
+    previewPausedState.style.display = isEnabled ? "none" : "flex";
+  }
+
+  if (announce) {
+    showToast(isEnabled ? "📺 Cockpit Preview Enabled" : "⚡ Cockpit Preview Off (GPU Saved)");
+  }
+}
+
+let initialShowPreview = true;
+try {
+  initialShowPreview = localStorage.getItem(PREVIEW_STORAGE_KEY) !== "false";
+} catch (e) {}
+setPreviewEnabled(initialShowPreview, false);
+
+chkShowPreview?.addEventListener("change", () => {
+  setPreviewEnabled(chkShowPreview.checked, true);
+});
+
+btnReloadFrame?.addEventListener("click", () => {
+  if (!chkShowPreview?.checked) return;
+  if (liveOverlayIframe) {
+    const currentSrc = PREVIEW_IFRAME_SRC;
     liveOverlayIframe.src = "about:blank";
-    setTimeout(() => { liveOverlayIframe.src = currentSrc; }, 80);
+    setTimeout(() => {
+      if (chkShowPreview?.checked) liveOverlayIframe.src = currentSrc;
+    }, 80);
     showToast("🔄 Reloaded Stream Viewport");
   }
 });

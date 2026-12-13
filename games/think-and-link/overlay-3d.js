@@ -405,11 +405,10 @@ import * as THREE from 'three';
   }
   fitCamera();
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'default' });
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.18;
   container.appendChild(renderer.domElement);
@@ -419,15 +418,7 @@ import * as THREE from 'three';
 
   const keyLight = new THREE.DirectionalLight(0xfffbeb, 1.85);
   keyLight.position.set(5, 10, 8);
-  keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(512, 512);
-  keyLight.shadow.camera.near = 1;
-  keyLight.shadow.camera.far = 30;
-  const sDim = 10;
-  keyLight.shadow.camera.left = -sDim;
-  keyLight.shadow.camera.right = sDim;
-  keyLight.shadow.camera.top = sDim;
-  keyLight.shadow.camera.bottom = -sDim;
+  keyLight.castShadow = false;
   scene.add(keyLight);
 
   const rimLight = new THREE.DirectionalLight(0xfbbf24, 0.65);
@@ -1892,11 +1883,16 @@ import * as THREE from 'three';
   const VEC_ONE = new THREE.Vector3(1, 1, 1);
   const VEC_TINY = new THREE.Vector3(0.01, 0.01, 0.01);
   const VEC_CROWN_TARGET = new THREE.Vector3();
+  const TARGET_FRAME_MS = 1000 / 30;
+  let lastRenderTime = 0;
   let animFrameId = null;
 
-  function animate() {
+  function animate(now) {
     animFrameId = requestAnimationFrame(animate);
-    const dt = Math.min(clock.getDelta(), 0.05);
+    if (document.hidden) return;
+    if (now - lastRenderTime < TARGET_FRAME_MS) return;
+    lastRenderTime = now;
+    const dt = Math.min(clock.getDelta(), 0.06);
     const dt60 = dt * 60;
     const elapsed = clock.getElapsedTime();
 
@@ -2091,7 +2087,7 @@ import * as THREE from 'three';
   latestSlots = INITIAL_SLOTS;
   buildTiles(INITIAL_SLOTS);
   updateHeaderBoards({ round: 1, category: 'FOOD & DRINK', topic: 'PIZZA', emoji: '🍕', time: 30, foundCount: 0, totalWords: 8 });
-  animate();
+  requestAnimationFrame(animate);
 
   window.addEventListener('beforeunload', () => {
     if (animFrameId !== null) cancelAnimationFrame(animFrameId);

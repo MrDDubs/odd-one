@@ -70,6 +70,7 @@ const GAME_OVERLAYS = {
   },
   "word-finder": {
     path: "/games/word-finder/overlay.html",
+    path3d: "/games/word-finder/overlay-3d.html",
     name: "Ally's Word Finder",
     icon: "🔍"
   },

@@ -108,6 +108,10 @@
           <button class="btn-vp-toggle active" id="btnVpPhone" title="Phone 9:16 vertical view">9:16 Phone</button>
           <button class="btn-vp-toggle" id="btnVpFit" title="Fit height to screen">Fit Height</button>
           <button class="btn-vp-toggle" id="btnReloadFrame" title="Reload live preview frame">🔄</button>
+          <label class="preview-toggle-label" title="Uncheck to disable the Cockpit preview and save GPU while live in TikTok Live Studio">
+            <input type="checkbox" id="chkShowPreview" checked>
+            <span>Show Preview</span>
+          </label>
         </div>
       </div>
 
@@ -115,7 +119,12 @@
         <!-- Phone Frame with real live overlay iframe -->
         <div class="phone-mockup" id="phoneMockup">
           <div class="phone-notch"></div>
-          <iframe id="liveOverlayIframe" src="/overlay?admin=true" allow="autoplay"></iframe>
+          <iframe id="liveOverlayIframe" src="about:blank" data-src="/overlay?admin=true" allow="autoplay"></iframe>
+          <div id="previewPausedState" class="preview-paused-state" style="display:none;">
+            <div class="preview-paused-icon">📺</div>
+            <div class="preview-paused-title">Cockpit Preview Off</div>
+            <div class="preview-paused-sub">Your overlay is still running live in TikTok Live Studio. Re-check <strong>Show Preview</strong> above anytime to view it here.</div>
+          </div>
         </div>
       </div>
 
@@ -159,7 +168,7 @@
           <button class="game-cute-btn" data-game="word-finder">
             <span class="game-icon">🔍</span>
             <span class="game-name">Word Finder</span>
-            <span class="game-count">995</span>
+            <span class="game-count">995 • 3D</span>
           </button>
           <button class="game-cute-btn" data-game="crowd-says">
             <span class="game-icon">⚔️</span>
